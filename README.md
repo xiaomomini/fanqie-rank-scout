@@ -19,7 +19,12 @@ fanqie · fanqienovel · webnovel · rank tracker · webnovel data
 口径按接口字段对齐过，没有跨窗口相除：**14 天收藏率 = 14 天新增书架 ÷ 14 天在读**（分子分母同窗口）；
 「累计读过」实际是 `reader_uv_sum_daily`，逐日 UV 相加的**人次**不是人数；接口里的 `all_bookshelf_count` 与 `add_shelf_count_14d` 逐本相同，
 拿不到「当前书架总数」——想要真·累计加书架只能用 `shelf_cnt_history`。
-机器可读：`/data/latest.json`（分类热度）、`/data/api/latest.json`（10 榜 TOP50 精确字段）。
+日增列只在**有第二份快照之后**才出现，页面上标的是真实间隔（如「相隔 24.1 小时」），不是写死的「24 小时」；
+同一天多次重建只保留**当天第一份**快照做基线，否则明天的差值实际只有几小时却被当成一天。
+另有一张「掉出 TOP50」表：昨天在榜、今天不在任何一个榜的书 —— 只看涨跌榜会漏掉它们（跌得最狠的往往已经掉榜），
+但平台各榜返回条数并不固定（30–50 条），掉榜也可能是该榜这次少给了条数，别当唯一证据。
+机器可读：`/data/latest.json`（分类热度）、`/data/api/latest.json`（10 榜 TOP50 精确字段）、
+`/data/api/delta.json`（`gap_hours` + `up`/`down`/`dropped`，有基线后才有）。
 
 说明：CLI 与 MCP Server 本身只用公开榜单页（零依赖、匿名、谁都能跑）；网页版里带精确整数的几列由本地采样整理，
 不复现也不分发任何签名实现。

@@ -127,33 +127,87 @@ def load_api():
 
 
 def load_api_prev():
-    """上一份接口快照 → {book_id: read/shelf}，用于算每本书的日增量。"""
+    """上一份接口快照 → (日期, {book_id: (read, shelf, title)}, generated_at)。"""
     if not os.path.isdir(API_HIST):
-        return None, {}
+        return None, {}, None
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d") + ".json"
     files = sorted(f for f in os.listdir(API_HIST) if f.endswith(".json") and f != today)
     if not files:
-        return None, {}
+        return None, {}, None
     try:
         with open(os.path.join(API_HIST, files[-1]), encoding="utf-8") as fh:
             d = json.load(fh)
     except Exception:
-        return None, {}
+        return None, {}, None
     idx = {}
     books = d.get("books")
     if isinstance(books, dict):          # 紧凑格式 {id: [read, shelf, title]}
         for bid, v in books.items():
             if isinstance(v, list) and v:
-                idx[bid] = (v[0], v[1] if len(v) > 1 else None)
-        return d.get("generated_at", "")[:10], idx
+                idx[bid] = (v[0], v[1] if len(v) > 1 else None,
+                            v[2] if len(v) > 2 else None,
+                            v[3] if len(v) > 3 else None,
+                            v[4] if len(v) > 4 else None)
+        return d.get("generated_at", "")[:10], idx, d.get("generated_at", "")
     for b in d.get("boards", []):        # 旧格式（整份 rows）
         for r in b.get("rows", []):
             if r.get("id"):
-                idx[r["id"]] = (r.get("read"), r.get("shelf"))
-    return d.get("generated_at", "")[:10], idx
+                idx[r["id"]] = (r.get("read"), r.get("shelf"), r.get("title"),
+                                b.get("algo"), r.get("rank"))
+    return d.get("generated_at", "")[:10], idx, d.get("generated_at", "")
 
 
-def render_api(api, prev_day, prev_idx):
+def _gap_hours(cur_at, prev_at):
+    try:
+        a = datetime.strptime(cur_at, "%Y-%m-%dT%H:%M:%SZ")
+        b = datetime.strptime(prev_at, "%Y-%m-%dT%H:%M:%SZ")
+        return (a - b).total_seconds() / 3600.0
+    except Exception:
+        return None
+
+
+def delta_payload(api, prev_idx, dropped_floor=10000, dropped_rank=25):
+    """同一本书 read_count 的差值 + 掉榜名单（昨日在榜、今日不在任何一个榜）。
+
+    掉榜只认「上次名次 <= dropped_rank」的书：平台各榜返回条数会变（完本 46→40、听书 38→30），
+    名次本来就贴着榜尾的书消失多半是榜单变短，不是真掉榜。
+    """
+    board_name = {b.get("algo"): b.get("name") for b in api.get("boards", [])}
+    up, down, cur = [], [], {}
+    for b in api.get("boards", []):
+        for r in b.get("rows", []):
+            bid = r.get("id")
+            if not bid or bid in cur:
+                continue
+            cur[bid] = r
+            old = prev_idx.get(bid)
+            if not old or old[0] is None or r.get("read") is None:
+                continue
+            d = r["read"] - old[0]
+            if d == 0:
+                continue
+            item = {"id": bid, "title": r.get("title"), "board": b.get("name"),
+                    "read": r["read"], "shelf": r.get("shelf"), "delta": d}
+            (up if d > 0 else down).append(item)
+    up.sort(key=lambda x: -x["delta"])
+    down.sort(key=lambda x: x["delta"])
+    dropped = []
+    for bid, v in prev_idx.items():
+        if bid in cur or (v[0] or 0) < dropped_floor:
+            continue
+        rank = v[4] if len(v) > 4 else None
+        if rank is not None and rank > dropped_rank:
+            continue          # 榜尾消失，先当成榜单变短，不报掉榜
+        algo = v[3] if len(v) > 3 else None
+        dropped.append({"id": bid, "title": (v[2] if len(v) > 2 else None) or bid,
+                        "read": v[0], "shelf": v[1] if len(v) > 1 else None,
+                        "board": board_name.get(algo) or (("榜%s" % algo) if algo else None),
+                        "last_rank": rank})
+    dropped.sort(key=lambda x: -(x["read"] or 0))
+    return {"up": up, "down": down, "dropped": dropped[:20]}
+
+
+def render_api(api, prev_day, prev_idx, prev_at=None):
     """精确字段区：10 个榜 × TOP50，含 14 天在读 / 累计阅读人次 / 加书架 / 收藏率，以及日增量榜。
 
     口径（2026-11-28 用 12 本书对 detail 接口逐项核对过）：
@@ -170,6 +224,8 @@ def render_api(api, prev_day, prev_idx):
     for b in boards:
         trs = []
         for r in b.get("rows", []):
+            if not (r.get("title") or "").strip():   # 平台偶发空行（短篇榜见过一条 rank=2 无书名无在读）
+                continue
             words = r.get("words") or 0
             wc = words / 10000.0 if words else 0
             ratio = (r["read"] / (words / 10000.0)) if (r.get("read") and words) else None
@@ -203,44 +259,50 @@ def render_api(api, prev_day, prev_idx):
             "<th>#</th><th>书名</th><th>作者</th><th>14天在读</th><th>累计人次</th><th>14天书架</th>"
             "<th>累计加书架</th><th>14天收藏率</th><th>万字</th><th>在读/万字</th><th>评分</th><th>状态</th><th>日增</th>"
             "</tr></thead><tbody>%s</tbody></table></section>" % (
-                b["algo"], esc(b["name"]), len(b.get("rows", [])), "".join(trs)))
+                b["algo"], esc(b["name"]), len(trs), "".join(trs)))
 
-    movers = []
+    movers = ""
     if prev_idx:
-        seen = {}
-        for b in boards:
-            for r in b.get("rows", []):
-                old = prev_idx.get(r.get("id"))
-                if not old or old[0] is None or r.get("read") is None:
-                    continue
-                d = r["read"] - old[0]
-                if r["id"] in seen or d == 0:
-                    continue
-                seen[r["id"]] = 1
-                movers.append((d, r, b["name"]))
-        movers.sort(key=lambda x: -x[0])
-        pos = [m for m in movers if m[0] > 0][:20]
-        neg = [m for m in movers if m[0] < 0][-10:][::-1]
-        def mrows(items):
+        pay = delta_payload(api, prev_idx)
+        gap = _gap_hours(api.get("generated_at", ""), prev_at or "")
+        win = ("相隔 %.1f 小时" % gap) if gap else ("与 %s 快照" % esc(prev_day))
+        def mrows(items, sign):
             out = []
-            for d, r, bn in items:
-                out.append("<tr><td class='t'>%s</td><td class=a>%s</td><td class=r>%s</td><td class=r>%s</td>"
-                           "<td class='r %s'>%s%s</td></tr>" % (
-                               esc(r.get("title")), esc(bn),
-                               "{:,}".format(r["read"]),
-                               "%.1f%%" % (r["shelf"] * 100.0 / r["read"]) if (r.get("shelf") and r.get("read")) else "-",
-                               "up" if d > 0 else "down", "+" if d > 0 else "−", "{:,}".format(abs(d))))
+            for it in items:
+                rate = ("%.1f%%" % (it["shelf"] * 100.0 / it["read"])) if (it.get("shelf") and it.get("read")) else "-"
+                if sign:
+                    d = it["delta"]
+                    tail = "<td class='r %s'>%s%s</td>" % (
+                        "up" if d > 0 else "down", "+" if d > 0 else "−", "{:,}".format(abs(d)))
+                    where = esc(it.get("board"))
+                else:
+                    tail = "<td class=r>#%s</td>" % it.get("last_rank", "-")
+                    where = esc(it.get("board"))
+                out.append("<tr><td class='t'>%s</td><td class=a>%s</td><td class=r>%s</td>"
+                           "<td class=r>%s</td>%s</tr>" % (
+                               esc(it.get("title")), where,
+                               "{:,}".format(it["read"]), rate, tail))
             return "".join(out)
-        if pos or neg:
+        cards = ""
+        if pay["up"]:
+            cards += ('<div class=card><h3>涨得最多</h3><table><thead><tr><th>书名</th><th>榜</th>'
+                      "<th>在读</th><th>收藏率</th><th>增量</th></tr></thead><tbody>%s</tbody></table></div>"
+                      % mrows(pay["up"][:20], True))
+        if pay["down"]:
+            cards += ('<div class=card><h3>跌得最多</h3><table><thead><tr><th>书名</th><th>榜</th>'
+                      "<th>在读</th><th>收藏率</th><th>增量</th></tr></thead><tbody>%s</tbody></table></div>"
+                      % mrows(pay["down"][:10], True))
+        if pay["dropped"]:
+            cards += ('<div class=card><h3>掉出榜单（上次前 25）</h3><table><thead><tr><th>书名</th>'
+                      "<th>上次榜</th><th>上次在读</th><th>收藏率</th><th>名次</th></tr></thead>"
+                      "<tbody>%s</tbody></table></div>" % mrows(pay["dropped"][:12], False))
+        if cards:
             movers = (
-                '<h2>24 小时在读增量 <small>· 与 %s 快照对比（同一本书的 read_count 差值）</small></h2>'
-                '<div class=grid><div class=card><h3>涨得最多</h3><table><thead><tr><th>书名</th><th>榜</th>'
-                "<th>在读</th><th>收藏率</th><th>日增</th></tr></thead><tbody>%s</tbody></table></div>"
-                '<div class=card><h3>跌得最多</h3><table><thead><tr><th>书名</th><th>榜</th><th>在读</th>'
-                "<th>收藏率</th><th>日增</th></tr></thead><tbody>%s</tbody></table></div></div>" % (
-                    esc(prev_day), mrows(pos), mrows(neg)))
-    else:
-        movers = ""
+                "<h2>在读增量 <small>· %s（同一本书 read_count 差值，10 榜去重后 %d 本）</small></h2>"
+                "<div class=grid>%s</div>"
+                '<p class=note>「掉出榜单」= 上一份快照名次在前 25、本次不在任何一个榜（榜尾消失的多半是'
+                "榜单变短，已排除）。仍可能受平台返回条数波动影响，别当唯一证据。</p>" % (
+                    win, len({x["id"] for x in pay["up"]} | {x["id"] for x in pay["down"]}), cards))
 
     note = ("接口原始整数 · 14天在读 / 累计人次 / 加书架同源"
             if not prev_day else "接口原始整数 · 日增对比 %s 快照" % esc(prev_day))
@@ -419,19 +481,38 @@ def main():
     api = load_api()
     api_html = ""
     if api:
-        api_prev_day, api_prev_idx = load_api_prev()
-        api_html = render_api(api, api_prev_day, api_prev_idx)
+        api_prev_day, api_prev_idx, api_prev_at = load_api_prev()
+        api_html = render_api(api, api_prev_day, api_prev_idx, api_prev_at)
         os.makedirs(API_HIST, exist_ok=True)
         # 历史只存 {id: [read, shelf, title]}（一天约 20KB）；整份 rows 一天 240KB，会把仓库撑大
         hist_api = os.path.join(API_HIST, api["generated_at"][:10] + ".json")
         compact = {"generated_at": api["generated_at"],
-                   "books": {r["id"]: [r.get("read"), r.get("shelf"), r.get("title")]
-                             for b in api["boards"] for r in b["rows"] if r.get("id")}}
-        with open(hist_api, "w", encoding="utf-8") as fh:
-            json.dump(compact, fh, ensure_ascii=False, indent=0)
+                   "books": {r["id"]: [r.get("read"), r.get("shelf"), r.get("title"),
+                                       b.get("algo"), r.get("rank")]
+                             for b in api["boards"] for r in b["rows"]
+                             if r.get("id") and (r.get("title") or "").strip()}}
+        # 一天只留第一份快照：同一天多次重建若覆盖基线，明天的「日增」实际只剩几小时却仍标成 24h
+        if os.path.isfile(hist_api):
+            print("api: 今日快照已存在，保留首份（%s）" % hist_api)
+        else:
+            with open(hist_api, "w", encoding="utf-8") as fh:
+                json.dump(compact, fh, ensure_ascii=False, indent=0)
         print("api: %d 榜 / %d 行 · 日增对比 %s · 历史 %d 本" % (
             len(api["boards"]), sum(len(b["rows"]) for b in api["boards"]),
             api_prev_day or "无", len(compact["books"])))
+        if api_prev_idx:
+            pay = delta_payload(api, api_prev_idx)
+            gap = _gap_hours(api["generated_at"], api_prev_at or "")
+            with open(os.path.join(DATA, "api", "delta.json"), "w", encoding="utf-8") as fh:
+                json.dump({"generated_at": api["generated_at"],
+                           "prev_generated_at": api_prev_at,
+                           "gap_hours": round(gap, 2) if gap else None,
+                           "up": pay["up"][:50], "down": pay["down"][:50],
+                           "dropped": pay["dropped"]},
+                          fh, ensure_ascii=False, indent=1)
+            print("delta.json: up=%d down=%d dropped=%d · 间隔 %s" % (
+                len(pay["up"]), len(pay["down"]), len(pay["dropped"]),
+                ("%.1fh" % gap) if gap else "?"))
     else:
         sys.stderr.write("没有接口快照，只出公开页口径\n")
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fh:
