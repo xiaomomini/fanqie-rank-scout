@@ -97,6 +97,135 @@ def load_prev():
     return d.get("generated_at", "")[:10], idx
 
 
+API_LATEST = os.path.join(DATA, "api", "latest.json")
+API_HIST = os.path.join(DATA, "api", "history")
+
+
+def load_api():
+    """读本地接口快照（10 榜 × TOP50 精确字段）；没有就跳过整段。"""
+    if not os.path.isfile(API_LATEST):
+        return None
+    try:
+        with open(API_LATEST, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception as exc:
+        sys.stderr.write("api latest 读取失败: %s\n" % exc)
+        return None
+    return d if d.get("boards") else None
+
+
+def load_api_prev():
+    """上一份接口快照 → {book_id: read/shelf}，用于算每本书的日增量。"""
+    if not os.path.isdir(API_HIST):
+        return None, {}
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d") + ".json"
+    files = sorted(f for f in os.listdir(API_HIST) if f.endswith(".json") and f != today)
+    if not files:
+        return None, {}
+    try:
+        with open(os.path.join(API_HIST, files[-1]), encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception:
+        return None, {}
+    idx = {}
+    books = d.get("books")
+    if isinstance(books, dict):          # 紧凑格式 {id: [read, shelf, title]}
+        for bid, v in books.items():
+            if isinstance(v, list) and v:
+                idx[bid] = (v[0], v[1] if len(v) > 1 else None)
+        return d.get("generated_at", "")[:10], idx
+    for b in d.get("boards", []):        # 旧格式（整份 rows）
+        for r in b.get("rows", []):
+            if r.get("id"):
+                idx[r["id"]] = (r.get("read"), r.get("shelf"))
+    return d.get("generated_at", "")[:10], idx
+
+
+def render_api(api, prev_day, prev_idx):
+    """精确字段区：10 个榜 × TOP50，含累计读过 / 书架收藏 / 收藏率，以及日增量榜。"""
+    boards = api.get("boards", [])
+    nav = "".join('<a href="#b-%d">%s</a>' % (b["algo"], esc(b["name"])) for b in boards)
+    sections = []
+    for b in boards:
+        trs = []
+        for r in b.get("rows", []):
+            words = r.get("words") or 0
+            wc = words / 10000.0 if words else 0
+            ratio = (r["read"] / words * 10000 / 1.0) if (r.get("read") and words) else None
+            ratio = (r["read"] / (words / 10000.0)) if (r.get("read") and words) else None
+            shelf_rate = (r["shelf"] * 100.0 / r["read_all"]) if (r.get("shelf") and r.get("read_all")) else None
+            d = None
+            if prev_idx and r.get("id") in prev_idx:
+                old = prev_idx[r["id"]][0]
+                if old is not None and r.get("read") is not None:
+                    d = r["read"] - old
+            dcell = "<td class='r flat'>—</td>" if d is None else (
+                "<td class='r flat'>0</td>" if d == 0 else
+                "<td class='r %s'>%s%s</td>" % ("up" if d > 0 else "down",
+                                                "+" if d > 0 else "−", "{:,}".format(abs(d))))
+            trs.append(
+                "<tr><td class=n>%d</td><td class=t>%s</td><td class=a>%s</td>"
+                "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td><td class=r>%s</td>"
+                "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td><td class=s>%s</td>%s</tr>" % (
+                    r.get("rank", 0), esc(r.get("title")), esc(r.get("author")),
+                    "{:,}".format(r["read"]) if r.get("read") else "-",
+                    wan(r.get("read_all")), wan(r.get("shelf")),
+                    ("%.1f%%" % shelf_rate) if shelf_rate is not None else "-",
+                    ("%.1f" % wc) if wc else "-",
+                    ("%.0f" % ratio) if ratio else "-",
+                    (("%.1f" % r["score"]) if r.get("score") else "-"),
+                    esc(r.get("status") or "-"),
+                    dcell))
+        sections.append(
+            '<section id="b-%d"><h2>%s <small>· TOP%d · 精确口径</small></h2><table class=wide><thead><tr>'
+            "<th>#</th><th>书名</th><th>作者</th><th>在读</th><th>累计读过</th><th>书架</th><th>收藏率</th>"
+            "<th>万字</th><th>在读/万字</th><th>评分</th><th>状态</th><th>日增</th>"
+            "</tr></thead><tbody>%s</tbody></table></section>" % (
+                b["algo"], esc(b["name"]), len(b.get("rows", [])), "".join(trs)))
+
+    movers = []
+    if prev_idx:
+        seen = {}
+        for b in boards:
+            for r in b.get("rows", []):
+                old = prev_idx.get(r.get("id"))
+                if not old or old[0] is None or r.get("read") is None:
+                    continue
+                d = r["read"] - old[0]
+                if r["id"] in seen or d == 0:
+                    continue
+                seen[r["id"]] = 1
+                movers.append((d, r, b["name"]))
+        movers.sort(key=lambda x: -x[0])
+        pos = [m for m in movers if m[0] > 0][:20]
+        neg = [m for m in movers if m[0] < 0][-10:][::-1]
+        def mrows(items):
+            out = []
+            for d, r, bn in items:
+                out.append("<tr><td class='t'>%s</td><td class=a>%s</td><td class=r>%s</td><td class=r>%s</td>"
+                           "<td class='r %s'>%s%s</td></tr>" % (
+                               esc(r.get("title")), esc(bn),
+                               "{:,}".format(r["read"]),
+                               ("%.1f%%" % (r["shelf"] * 100.0 / r["read_all"])) if (r.get("shelf") and r.get("read_all")) else "-",
+                               "up" if d > 0 else "down", "+" if d > 0 else "−", "{:,}".format(abs(d))))
+            return "".join(out)
+        if pos or neg:
+            movers = (
+                '<h2>24 小时在读增量 <small>· 与 %s 快照对比（同一本书的 read_count 差值）</small></h2>'
+                '<div class=grid><div class=card><h3>涨得最多</h3><table><thead><tr><th>书名</th><th>榜</th>'
+                "<th>在读</th><th>收藏率</th><th>日增</th></tr></thead><tbody>%s</tbody></table></div>"
+                '<div class=card><h3>跌得最多</h3><table><thead><tr><th>书名</th><th>榜</th><th>在读</th>'
+                "<th>收藏率</th><th>日增</th></tr></thead><tbody>%s</tbody></table></div></div>" % (
+                    esc(prev_day), mrows(pos), mrows(neg)))
+    else:
+        movers = ""
+
+    note = ("榜单 TOP50 精确字段（在读为整数、累计读过与书架收藏为平台原始值）"
+            if not prev_day else "榜单 TOP50 精确字段 · 日增对比 %s 快照" % esc(prev_day))
+    return ("<h2 id=exact>榜单精确数据 <small>· %d 榜 × TOP50 · %s</small></h2>"
+            "<div class=nav>%s</div>%s%s" % (len(boards), note, nav, movers, "".join(sections)))
+
+
 def wan(v):
     if not v:
         return "-"
@@ -107,7 +236,7 @@ def esc(s):
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def render(data):
+def render(data, api_html=""):
     day = data["generated_at"][:10]
     parts = []
     for b in data["boards"]:
@@ -122,7 +251,7 @@ def render(data):
                     ("%.1f" % r["word_count_wan"]) if r.get("word_count_wan") else "-",
                     ("%.2f" % r["ratio"]) if r.get("ratio") else "-"))
         parts.append(
-            '<section><h2>%s <small>· %s</small></h2><table><thead><tr>'
+            '<section><h2>%s <small>· %s · 公开页口径 TOP10（CLI 自取，可复现）</small></h2><table><thead><tr>'
             "<th>#</th><th>书名</th><th>作者</th><th>在读</th><th>万字</th><th>在读/万字</th>"
             "</tr></thead><tbody>%s</tbody></table></section>" % (
                 esc(b["board"]), esc(b["category"]), "".join(trs)))
@@ -153,9 +282,9 @@ def render(data):
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>番茄小说榜单数据 · %(day)s · 每日快照</title>
-<meta name="description" content="番茄小说四大榜单 TOP10 与各分类在读热度，每天自动更新。看哪个分类还有流量、在读/字数比多少，判断题材还值不值得写。">
+<meta name="description" content="番茄小说 10 个榜单各 TOP50、74 个分类在读热度，每天自动更新。每本书给在读、累计读过、书架收藏、收藏率、在读/万字与 24 小时增量，判断题材还值不值得写。">
 <meta property="og:title" content="番茄小说榜单数据 · 每日快照">
-<meta property="og:description" content="四大榜单 TOP10 + 74 个分类的在读中位数与日变化，含「在读/万字」读者密度。">
+<meta property="og:description" content="10 榜 × TOP50 精确数据 + 74 个分类在读中位数与日变化，含「收藏率」与「在读/万字」读者密度。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -163,7 +292,7 @@ def render(data):
 :root{--bg:#0f1115;--fg:#e6e6e6;--dim:#8b949e;--line:#232830;--acc:#4ea1ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:28px 16px 60px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 60px}
 h1{font-size:22px;margin:0 0 6px}
 .sub{color:var(--dim);font-size:13px;margin-bottom:22px}
 h2{font-size:17px;margin:28px 0 10px;border-left:3px solid var(--acc);padding-left:9px}
@@ -176,6 +305,13 @@ td.n{color:var(--dim);width:28px}
 td.t{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 td.a{color:var(--dim);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 td.r{text-align:right;font-variant-numeric:tabular-nums}
+td.s{color:var(--dim);font-size:12.5px;white-space:nowrap}
+table.wide td.t{max-width:200px}
+table.wide td.a{max-width:96px}
+table.wide th,table.wide td{padding:5px 6px}
+.left{text-overflow:ellipsis;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.nav a{font-size:13px;padding:3px 9px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--acc)}
 .up{color:#3fb950}.down{color:#f85149}.flat{color:var(--dim)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .card{background:#14181f;border:1px solid var(--line);border-radius:8px;padding:14px}
@@ -184,25 +320,29 @@ a{color:var(--acc)}
 </style></head><body><div class=wrap>
 <h1>番茄小说榜单数据</h1>
 <div class=sub>%(day)s 生成 · 每天刷新一次快照 · 数据取自番茄小说公开榜单页（无需登录），在读为平台口径</div>
+%(api)s
 %(boards)s
 <h2>分类热度 <small>· 前 10 在读中位数，看哪个分类还有流量（%(prevnote)s）</small></h2>
 <div class=grid>%(heat)s</div>
 <footer>
 在读/万字 = 在读人数 ÷ 字数（万），越高说明这个题材用更少的字数拿到更多读者。<br>
+收藏率 = 书架收藏人数 ÷ 累计读过人数，衡量「看完想追」的比例；连载状态与连更天数来自平台原值。<br>
 数据来源：<a href="https://github.com/xiaomomini/fanqie-rank-scout">xiaomomini/fanqie-rank-scout</a>
 （同名 CLI / MCP Server，可本地跑、可让模型调用）。
-本页每天刷新一版快照，机器可读数据：<a href="data/latest.json">data/latest.json</a>。
+本页每天刷新一版快照，机器可读数据：<a href="data/latest.json">data/latest.json</a>（分类热度）、
+<a href="data/api/latest.json">data/api/latest.json</a>（10 榜 TOP50 精确字段）。
 </footer></div></body></html>
-""" % {"day": day, "boards": "".join(parts), "heat": "".join(heat), "prevnote": prev_note}
+""" % {"day": day, "boards": "".join(parts), "heat": "".join(heat), "prevnote": prev_note, "api": api_html}
     return html
 
 
-def main():
+def collect():
+    """抓公开榜单页 → {boards, scans}；失败返回 None。"""
     html = frs.http_get("%s/rank/1_2_262" % frs.BASE)
     menu = frs.parse_menu(html)
     if not menu:
         sys.stderr.write("导航解析失败\n")
-        return 1
+        return None
     data = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "source": "https://fanqienovel.com/rank", "boards": [], "scans": []}
     for key in BOARD_ORDER:
@@ -221,7 +361,7 @@ def main():
             sys.stderr.write("scan %s failed: %s\n" % (key, exc))
     if not data["boards"]:
         sys.stderr.write("没有任何榜单数据，放弃写入\n")
-        return 1
+        return None
 
     prev_day, prev_idx = load_prev()
     if prev_day:
@@ -232,10 +372,44 @@ def main():
                 r["delta"] = (r["median_read"] - old) if (old and r["median_read"]) else None
         print("delta vs %s: %d category rows" % (
             prev_day, sum(1 for s in data["scans"] for r in s["rows"] if r.get("delta") is not None)))
+    return data
+
+
+def main():
+    data = None
+    if "--reuse" in sys.argv:
+        try:
+            with open(os.path.join(DATA, "latest.json"), encoding="utf-8") as fh:
+                data = json.load(fh)
+            print("reuse docs/data/latest.json（跳过公开页抓取）")
+        except Exception as exc:
+            sys.stderr.write("reuse 失败，改抓网络: %s\n" % exc)
+    if data is None:
+        data = collect()
+    if data is None:
+        return 1
 
     os.makedirs(os.path.join(DATA, "history"), exist_ok=True)
+    api = load_api()
+    api_html = ""
+    if api:
+        api_prev_day, api_prev_idx = load_api_prev()
+        api_html = render_api(api, api_prev_day, api_prev_idx)
+        os.makedirs(API_HIST, exist_ok=True)
+        # 历史只存 {id: [read, shelf, title]}（一天约 20KB）；整份 rows 一天 240KB，会把仓库撑大
+        hist_api = os.path.join(API_HIST, api["generated_at"][:10] + ".json")
+        compact = {"generated_at": api["generated_at"],
+                   "books": {r["id"]: [r.get("read"), r.get("shelf"), r.get("title")]
+                             for b in api["boards"] for r in b["rows"] if r.get("id")}}
+        with open(hist_api, "w", encoding="utf-8") as fh:
+            json.dump(compact, fh, ensure_ascii=False, indent=0)
+        print("api: %d 榜 / %d 行 · 日增对比 %s · 历史 %d 本" % (
+            len(api["boards"]), sum(len(b["rows"]) for b in api["boards"]),
+            api_prev_day or "无", len(compact["books"])))
+    else:
+        sys.stderr.write("没有接口快照，只出公开页口径\n")
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(render(data))
+        fh.write(render(data, api_html))
     with open(os.path.join(DATA, "latest.json"), "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
     hist = os.path.join(DATA, "history", data["generated_at"][:10] + ".json")
