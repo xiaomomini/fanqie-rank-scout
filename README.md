@@ -10,6 +10,8 @@ fanqie · fanqienovel · webnovel · rank tracker · webnovel data
 
 **不用登录、不用 Cookie、不用 Playwright、不用任何第三方库，只要 Python 3.8+。**
 
+[![mcpservers.org](https://img.shields.io/badge/mcpservers.org-listed-3fb950?style=flat-square)](https://mcpservers.org/servers/xiaomomini/fanqie-rank-scout)
+
 ## 先看网页版：每日榜单数据
 
 不想装东西？直接看 **[番茄小说榜单数据 · 每日更新](https://xiaomomini.github.io/fanqie-rank-scout/)** ——
