@@ -154,7 +154,16 @@ def load_api_prev():
 
 
 def render_api(api, prev_day, prev_idx):
-    """精确字段区：10 个榜 × TOP50，含累计读过 / 书架收藏 / 收藏率，以及日增量榜。"""
+    """精确字段区：10 个榜 × TOP50，含 14 天在读 / 累计阅读人次 / 加书架 / 收藏率，以及日增量榜。
+
+    口径（2026-11-28 用 12 本书对 detail 接口逐项核对过）：
+      read=read_count=reader_uv_14day（14 天在读 UV，不是瞬时在读数）
+      read_all=read_count_all=reader_uv_sum_daily（日 UV 累加的人次，不是人数）
+      shelf=all_bookshelf_count，实测逐本等于 add_shelf_count_14d（14 天新增书架；平台没给「当前书架总数」）
+      shelf_hist=shelf_cnt_history（历史累计加书架人次，删书架不减）
+    所以收藏率只能同窗口算：shelf ÷ read（14 天/14 天）。
+    旧版拿 shelf ÷ read_all 把它压低了两个量级——分子 14 天、分母历史人次，是错的。
+    """
     boards = api.get("boards", [])
     nav = "".join('<a href="#b-%d">%s</a>' % (b["algo"], esc(b["name"])) for b in boards)
     sections = []
@@ -163,9 +172,9 @@ def render_api(api, prev_day, prev_idx):
         for r in b.get("rows", []):
             words = r.get("words") or 0
             wc = words / 10000.0 if words else 0
-            ratio = (r["read"] / words * 10000 / 1.0) if (r.get("read") and words) else None
             ratio = (r["read"] / (words / 10000.0)) if (r.get("read") and words) else None
-            shelf_rate = (r["shelf"] * 100.0 / r["read_all"]) if (r.get("shelf") and r.get("read_all")) else None
+            # 14 天收藏率：分子分母同为 14 天窗口
+            shelf_rate = (r["shelf"] * 100.0 / r["read"]) if (r.get("shelf") and r.get("read")) else None
             d = None
             if prev_idx and r.get("id") in prev_idx:
                 old = prev_idx[r["id"]][0]
@@ -178,10 +187,11 @@ def render_api(api, prev_day, prev_idx):
             trs.append(
                 "<tr><td class=n>%d</td><td class=t>%s</td><td class=a>%s</td>"
                 "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td><td class=r>%s</td>"
-                "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td><td class=s>%s</td>%s</tr>" % (
+                "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td><td class=r>%s</td>"
+                "<td class=s>%s</td>%s</tr>" % (
                     r.get("rank", 0), esc(r.get("title")), esc(r.get("author")),
                     "{:,}".format(r["read"]) if r.get("read") else "-",
-                    wan(r.get("read_all")), wan(r.get("shelf")),
+                    wan(r.get("read_all")), wan(r.get("shelf")), wan(r.get("shelf_hist")),
                     ("%.1f%%" % shelf_rate) if shelf_rate is not None else "-",
                     ("%.1f" % wc) if wc else "-",
                     ("%.0f" % ratio) if ratio else "-",
@@ -189,9 +199,9 @@ def render_api(api, prev_day, prev_idx):
                     esc(r.get("status") or "-"),
                     dcell))
         sections.append(
-            '<section id="b-%d"><h2>%s <small>· TOP%d · 精确口径</small></h2><table class=wide><thead><tr>'
-            "<th>#</th><th>书名</th><th>作者</th><th>在读</th><th>累计读过</th><th>书架</th><th>收藏率</th>"
-            "<th>万字</th><th>在读/万字</th><th>评分</th><th>状态</th><th>日增</th>"
+            '<section id="b-%d"><h2>%s <small>· TOP%d · 接口精确字段</small></h2><table class=wide><thead><tr>'
+            "<th>#</th><th>书名</th><th>作者</th><th>14天在读</th><th>累计人次</th><th>14天书架</th>"
+            "<th>累计加书架</th><th>14天收藏率</th><th>万字</th><th>在读/万字</th><th>评分</th><th>状态</th><th>日增</th>"
             "</tr></thead><tbody>%s</tbody></table></section>" % (
                 b["algo"], esc(b["name"]), len(b.get("rows", [])), "".join(trs)))
 
@@ -218,7 +228,7 @@ def render_api(api, prev_day, prev_idx):
                            "<td class='r %s'>%s%s</td></tr>" % (
                                esc(r.get("title")), esc(bn),
                                "{:,}".format(r["read"]),
-                               ("%.1f%%" % (r["shelf"] * 100.0 / r["read_all"])) if (r.get("shelf") and r.get("read_all")) else "-",
+                               "%.1f%%" % (r["shelf"] * 100.0 / r["read"]) if (r.get("shelf") and r.get("read")) else "-",
                                "up" if d > 0 else "down", "+" if d > 0 else "−", "{:,}".format(abs(d))))
             return "".join(out)
         if pos or neg:
@@ -232,8 +242,8 @@ def render_api(api, prev_day, prev_idx):
     else:
         movers = ""
 
-    note = ("榜单 TOP50 精确字段（在读为整数、累计读过与书架收藏为平台原始值）"
-            if not prev_day else "榜单 TOP50 精确字段 · 日增对比 %s 快照" % esc(prev_day))
+    note = ("接口原始整数 · 14天在读 / 累计人次 / 加书架同源"
+            if not prev_day else "接口原始整数 · 日增对比 %s 快照" % esc(prev_day))
     return ("<h2 id=exact>榜单精确数据 <small>· %d 榜 × TOP50 · %s</small></h2>"
             "<div class=nav>%s</div>%s%s" % (len(boards), note, nav, movers, "".join(sections)))
 
@@ -294,9 +304,9 @@ def render(data, api_html=""):
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>番茄小说榜单数据 · %(day)s · 每日快照</title>
-<meta name="description" content="番茄小说 10 个榜单各 TOP50、74 个分类在读热度，每天自动更新。每本书给在读、累计读过、书架收藏、收藏率、在读/万字与 24 小时增量，判断题材还值不值得写。">
+<meta name="description" content="番茄小说 10 个榜单各 TOP50、74 个分类在读热度，每天自动更新。每本书给 14 天在读人数、累计阅读人次、14 天新增书架与同窗口收藏率、在读/万字与 24 小时增量，判断题材还值不值得写。">
 <meta property="og:title" content="番茄小说榜单数据 · 每日快照">
-<meta property="og:description" content="10 榜 × TOP50 精确数据 + 74 个分类在读中位数与日变化，含「收藏率」与「在读/万字」读者密度。">
+<meta property="og:description" content="10 榜 × TOP50 精确数据 + 74 个分类在读中位数与日变化，含 14 天收藏率、累计加书架与「在读/万字」读者密度。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -337,8 +347,12 @@ a{color:var(--acc)}
 <h2>分类热度 <small>· 前 10 在读中位数，看哪个分类还有流量（%(prevnote)s）</small></h2>
 <div class=grid>%(heat)s</div>
 <footer>
-在读/万字 = 在读人数 ÷ 字数（万），越高说明这个题材用更少的字数拿到更多读者。<br>
-收藏率 = 书架收藏人数 ÷ 累计读过人数，衡量「看完想追」的比例；连载状态与连更天数来自平台原值。<br>
+在读/万字 = 14 天在读人数 ÷ 字数（万），越高说明这个题材用更少的字数拿到更多读者。<br>
+口径（接口原始字段，2026-11-28 用 12 本书逐项核对）：<b>14天在读</b>=<code>reader_uv_14day</code>；
+<b>累计人次</b>=<code>reader_uv_sum_daily</code>，是逐日 UV 相加的<b>人次</b>不是人数；
+<b>14天书架</b>=<code>add_shelf_count_14d</code>（接口里 <code>all_bookshelf_count</code> 与它逐本相同，拿不到「当前书架总数」）；
+<b>累计加书架</b>=<code>shelf_cnt_history</code>（删书架不减）。<br>
+<b>14天收藏率 = 14天书架 ÷ 14天在读</b>，分子分母同窗口；跨窗口相除（如拿 14 天书架除以累计人次）会把比率压低两个量级，本页不做。<br>
 数据来源：<a href="https://github.com/xiaomomini/fanqie-rank-scout">xiaomomini/fanqie-rank-scout</a>
 （同名 CLI / MCP Server，可本地跑、可让模型调用）。
 本页每天刷新一版快照，机器可读数据：<a href="data/latest.json">data/latest.json</a>（分类热度）、
