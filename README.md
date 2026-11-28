@@ -13,8 +13,13 @@ fanqie · fanqienovel · webnovel · rank tracker · webnovel data
 ## 先看网页版：每日榜单数据
 
 不想装东西？直接看 **[番茄小说榜单数据 · 每日更新](https://xiaomomini.github.io/fanqie-rank-scout/)** ——
-四大榜单 TOP10 + 74 个分类的在读中位数，含「在读/万字」读者密度，每天刷新一版快照。
-机器可读：`https://xiaomomini.github.io/fanqie-rank-scout/data/latest.json`。
+**10 个榜单各 TOP50**（推荐/新书/阅读/追更/黑马/完本/巅峰/口碑/听书/短篇）+ 74 个分类的在读中位数，每天刷新一版快照。
+每本书除了在读，还给 **累计读过、书架收藏数、收藏率（书架 ÷ 累计读过）、在读/万字、评分、连载状态、24 小时在读增量** ——
+这几列是从平台原始字段整理的，光看榜单页看不到，用来判断「这本书是真火还是被推的」比排名本身有用。
+机器可读：`/data/latest.json`（分类热度）、`/data/api/latest.json`（10 榜 TOP50 精确字段）。
+
+说明：CLI 与 MCP Server 本身只用公开榜单页（零依赖、匿名、谁都能跑）；网页版里带精确整数的几列由本地采样整理，
+不复现也不分发任何签名实现。
 
 [![榜单数据页预览](https://xiaomomini.github.io/fanqie-rank-scout/preview.png)](https://xiaomomini.github.io/fanqie-rank-scout/)
 
