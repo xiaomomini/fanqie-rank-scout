@@ -22,3 +22,11 @@ git -c user.name=xiaomomini -c user.email=xiaomomini@users.noreply.github.com \
     commit -q -m "rank: $(date -u +%Y-%m-%d) snapshot"
 git push -q origin HEAD
 echo "published $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+# 国内镜像：github.io 在国内不可达，同步一份到 http://byaway.cc.cd/rank/
+# 失败只告警，不影响 GitHub 发布（镜像不是唯一入口）。
+if [ -x scripts/mirror_to_vps.sh ]; then
+  bash scripts/mirror_to_vps.sh > /tmp/rank-mirror.log 2>&1 \
+    && echo "mirrored $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+    || echo "warn: 镜像同步失败，见 /tmp/rank-mirror.log"
+fi

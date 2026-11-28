@@ -26,6 +26,8 @@ fanqie · fanqienovel · webnovel · rank tracker · webnovel data
 机器可读：`/data/latest.json`（分类热度）、`/data/api/latest.json`（10 榜 TOP50 精确字段）、
 `/data/api/delta.json`（`gap_hours` + `up`/`down`/`dropped`，有基线后才有）。
 
+国内镜像：**http://byaway.cc.cd/rank/** —— `github.io` 在国内多数网络不可达，这份由同一构建每日本地同步，内容与 Pages 逐字节一致（每次发布后 `scripts/mirror_to_vps.sh` 校验 md5）。
+
 说明：CLI 与 MCP Server 本身只用公开榜单页（零依赖、匿名、谁都能跑）；网页版里带精确整数的几列由本地采样整理，
 不复现也不分发任何签名实现。
 
