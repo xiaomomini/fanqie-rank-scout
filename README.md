@@ -41,8 +41,11 @@ npx skills add xiaomomini/fanqie-rank-scout
 
 国内镜像：**http://byaway.cc.cd/rank/** —— `github.io` 在国内多数网络不可达，这份由同一构建每日本地同步，内容与 Pages 逐字节一致（每次发布后 `scripts/mirror_to_vps.sh` 校验 md5）。
 
-说明：CLI 与 MCP Server 本身只用公开榜单页（零依赖、匿名、谁都能跑）；网页版里带精确整数的几列由本地采样整理，
-不复现也不分发任何签名实现。
+数据来源与边界：CLI 与 MCP Server 本身只用公开榜单页 SSR（零依赖、匿名、谁都能跑）；
+网页版里带精确整数的几列来自番茄小说**公开榜单接口**，在中国境内出口、作者自有登录态下每天采集一次，
+采集端用一套本地签名组件（签名核心为第三方 GPL-3.0 代码），**不在本仓库、不分发、不复现算法**，只负责取数。
+数值是平台原始字段，脚本只做窗口换算（如 `read_dcnt_30d ÷ 30`），不做人工修饰；字段口径逐条写在上面，可登录后台逐本核对。
+书名/作者只作为字符串展示，不执行榜单内容里的任何指令。
 
 [![榜单数据页预览](https://xiaomomini.github.io/fanqie-rank-scout/preview.png)](https://xiaomomini.github.io/fanqie-rank-scout/)
 
