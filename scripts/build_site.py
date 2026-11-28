@@ -219,6 +219,15 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
     旧版拿 shelf ÷ read_all 把它压低了两个量级——分子 14 天、分母历史人次，是错的。
     """
     boards = api.get("boards", [])
+    # 「近期强度」底色按当日全站中位分档：两窗口边界不同会带来系统性偏移，
+    # 拿 1.0 当绝对线会把整页染成一样，只能和同一天的其他书比。
+    trends = []
+    for _b in boards:
+        for _r in _b.get("rows", []):
+            if _r.get("read30") and _r.get("read"):
+                trends.append((_r["read"] / 14.0) / (_r["read30"] / 30.0))
+    trends.sort()
+    trend_base = trends[len(trends) // 2] if trends else None
     nav = "".join('<a href="#b-%d">%s</a>' % (b["algo"], esc(b["name"])) for b in boards)
     sections = []
     for b in boards:
@@ -231,6 +240,10 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
             ratio = (r["read"] / (words / 10000.0)) if (r.get("read") and words) else None
             # 14 天收藏率：分子分母同为 14 天窗口
             shelf_rate = (r["shelf"] * 100.0 / r["read"]) if (r.get("shelf") and r.get("read")) else None
+            # 30 天窗口：read30=read_dcnt_30d（逐日 UV 相加，multi-detail 补的）；日均与近期强度同单位相除
+            read30 = r.get("read30")
+            read30_day = (read30 / 30.0) if read30 else None
+            trend = ((r["read"] / 14.0) / read30_day) if (r.get("read") and read30_day) else None
             d = None
             if prev_idx and r.get("id") in prev_idx:
                 old = prev_idx[r["id"]][0]
@@ -242,21 +255,27 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
                                                 "+" if d > 0 else "−", "{:,}".format(abs(d))))
             trs.append(
                 "<tr><td class=n>%d</td><td class=t>%s</td><td class=a>%s</td>"
+                "<td class=r>%s</td><td class=r>%s</td><td class='r %s'>%s</td>"
                 "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td><td class=r>%s</td>"
-                "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td><td class=r>%s</td>"
+                "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td>"
                 "<td class=s>%s</td>%s</tr>" % (
                     r.get("rank", 0), esc(r.get("title")), esc(r.get("author")),
                     "{:,}".format(r["read"]) if r.get("read") else "-",
+                    wan(read30_day),
+                    ("up" if (trend_base and trend >= trend_base * 1.1) else
+                     ("down" if (trend_base and trend <= trend_base * 0.9) else "flat")),
+                    ("%.2f" % trend) if trend is not None else "-",
                     wan(r.get("read_all")), wan(r.get("shelf")), wan(r.get("shelf_hist")),
                     ("%.1f%%" % shelf_rate) if shelf_rate is not None else "-",
                     ("%.1f" % wc) if wc else "-",
                     ("%.0f" % ratio) if ratio else "-",
-                    (("%.1f" % r["score"]) if r.get("score") else "-"),
+                    ((" %.1f" % r["score"]) if r.get("score") else "-"),
                     esc(r.get("status") or "-"),
                     dcell))
         sections.append(
             '<section id="b-%d"><h2>%s <small>· TOP%d · 接口精确字段</small></h2><table class=wide><thead><tr>'
-            "<th>#</th><th>书名</th><th>作者</th><th>14天在读</th><th>累计人次</th><th>14天书架</th>"
+            "<th>#</th><th>书名</th><th>作者</th><th>14天在读</th><th>30天日均</th><th>近期强度</th>"
+            "<th>累计人次</th><th>14天书架</th>"
             "<th>累计加书架</th><th>14天收藏率</th><th>万字</th><th>在读/万字</th><th>评分</th><th>状态</th><th>日增</th>"
             "</tr></thead><tbody>%s</tbody></table></section>" % (
                 b["algo"], esc(b["name"]), len(trs), "".join(trs)))
@@ -306,8 +325,16 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
 
     note = ("接口原始整数 · 14天在读 / 累计人次 / 加书架同源"
             if not prev_day else "接口原始整数 · 日增对比 %s 快照" % esc(prev_day))
+    _all_ids = {r.get("id") for b in boards for r in b.get("rows", []) if r.get("id")}
+    _with30 = {r.get("id") for b in boards for r in b.get("rows", []) if r.get("id") and r.get("read30")}
+    trend_note = (""
+                  if not trend_base else
+                  "<p class=note>30天日均 = <code>read_dcnt_30d</code>÷30（榜单条目不带，已用 multi-detail 补齐 %d/%d 本）；"
+                  "近期强度 = (14天在读÷14)÷30天日均，当日全站中位 <b>%.2f</b>，底色按中位 ±10%% 分档。"
+                  "两窗口边界不同会带系统性偏移，这个数只用于同一天里横向比较，别当绝对温度。</p>"
+                  % (len(_with30), len(_all_ids), trend_base))
     return ("<h2 id=exact>榜单精确数据 <small>· %d 榜 × TOP50 · %s</small></h2>"
-            "<div class=nav>%s</div>%s%s" % (len(boards), note, nav, movers, "".join(sections)))
+            "<div class=nav>%s</div>%s%s%s" % (len(boards), note, nav, trend_note, movers, "".join(sections)))
 
 
 def wan(v):
@@ -415,6 +442,9 @@ a{color:var(--acc)}
 <b>14天书架</b>=<code>add_shelf_count_14d</code>（接口里 <code>all_bookshelf_count</code> 与它逐本相同，拿不到「当前书架总数」）；
 <b>累计加书架</b>=<code>shelf_cnt_history</code>（删书架不减）。<br>
 <b>14天收藏率 = 14天书架 ÷ 14天在读</b>，分子分母同窗口；跨窗口相除（如拿 14 天书架除以累计人次）会把比率压低两个量级，本页不做。<br>
+<b>30天日均</b>=<code>read_dcnt_30d</code>÷30（榜单条目不带该字段，本页由 multi-detail 接口按书补齐）；
+<b>近期强度</b>=(14天在读÷14)÷(30天日均)，两个窗口都是逐日 UV 相加的人次、单位一致；平台两窗口边界不同，
+实测全站中位约 1.2（不是 1.0），所以只在同日横向比较，别拿 1.0 当绝对线。<br>
 数据来源：<a href="https://github.com/xiaomomini/fanqie-rank-scout">xiaomomini/fanqie-rank-scout</a>
 （同名 CLI / MCP Server，可本地跑、可让模型调用）。
 本页每天刷新一版快照，机器可读数据：<a href="data/latest.json">data/latest.json</a>（分类热度）、

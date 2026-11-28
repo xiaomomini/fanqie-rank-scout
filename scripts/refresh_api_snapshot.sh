@@ -28,6 +28,11 @@ fi
 echo "dump: $BOARDS -> $TMP"
 ( cd "$KIT_DIR" && "$BUN" run dump_rank.ts "$TMP" "$BOARDS" )
 
+# 榜单条目不带 read_dcnt_30d（30 天窗口），由 multi-detail 按书补齐；失败不阻塞（页面按缺失渲染 -）。
+if [ -f "$KIT_DIR/enrich_read30d.ts" ]; then
+  ( cd "$KIT_DIR" && "$BUN" run enrich_read30d.ts "$TMP" 20 ) || echo "warn: 30 天字段补齐失败，本次快照无 30天日均"
+fi
+
 python3 - "$TMP" "$OUT" <<'PY'
 import json, os, sys
 src, dst = sys.argv[1], sys.argv[2]
