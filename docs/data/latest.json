@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T17:24:33Z",
+ "generated_at": "2026-11-28T17:38:57Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -482,18 +482,6 @@
     },
     {
      "rank": 9,
-     "title": "出府后，小夫妻的市井谋生录",
-     "author": "宸落长安",
-     "read_text": "2.5万",
-     "status": "连载中",
-     "last_chapter": "第67章 娘子说我是猪，我就是猪~",
-     "last_update": "2026-11-28 12:58",
-     "word_count_wan": 13.5,
-     "read_num": 25000,
-     "ratio": 0.19
-    },
-    {
-     "rank": 10,
      "title": "一吻破戒，清贵名士步步沉沦",
      "author": "魏殊",
      "read_text": "2.5万",
@@ -502,6 +490,18 @@
      "last_update": "2026-11-28 23:24",
      "word_count_wan": 22.0,
      "read_num": 25000,
+     "ratio": 0.11
+    },
+    {
+     "rank": 10,
+     "title": "开局宛城，天幕曝光她是顶级谋主",
+     "author": "我有一只小白猫",
+     "read_text": "2.2万",
+     "status": "连载中",
+     "last_chapter": "第96章 天幕：不错",
+     "last_update": "2026-11-28 08:48",
+     "word_count_wan": 19.3,
+     "read_num": 22000,
      "ratio": 0.11
     }
    ]
@@ -584,8 +584,8 @@
     {
      "category": "都市种田",
      "median_read": 254000,
-     "sum_read": 2759000,
-     "top_read": 381000,
+     "sum_read": 2758000,
+     "top_read": 358000,
      "delta": 11000
     },
     {
@@ -598,7 +598,7 @@
     {
      "category": "抗战谍战",
      "median_read": 240500,
-     "sum_read": 2622000,
+     "sum_read": 2620000,
      "top_read": 462000,
      "delta": 3500
     },
@@ -688,7 +688,7 @@
      "category": "历史脑洞",
      "median_read": 126000,
      "sum_read": 1430000,
-     "top_read": 225000,
+     "top_read": 206000,
      "delta": -4000
     },
     {
@@ -715,21 +715,21 @@
     {
      "category": "游戏体育",
      "median_read": 73000,
-     "sum_read": 844000,
+     "sum_read": 836000,
      "top_read": 172000,
      "delta": 2000
     },
     {
      "category": "抗战谍战",
      "median_read": 67000,
-     "sum_read": 996000,
+     "sum_read": 995000,
      "top_read": 379000,
      "delta": 6000
     },
     {
      "category": "都市种田",
      "median_read": 64000,
-     "sum_read": 948000,
+     "sum_read": 940000,
      "top_read": 185000,
      "delta": -2500
     },
@@ -748,18 +748,18 @@
      "delta": 1000
     },
     {
-     "category": "西方奇幻",
-     "median_read": 56500,
-     "sum_read": 712000,
-     "top_read": 175000,
-     "delta": -2000
-    },
-    {
      "category": "都市修真",
      "median_read": 52000,
      "sum_read": 623000,
      "top_read": 103000,
      "delta": -1000
+    },
+    {
+     "category": "西方奇幻",
+     "median_read": 50500,
+     "sum_read": 669000,
+     "top_read": 175000,
+     "delta": -8000
     },
     {
      "category": "历史古代",
@@ -770,10 +770,10 @@
     },
     {
      "category": "悬疑灵异",
-     "median_read": 31500,
-     "sum_read": 1102000,
+     "median_read": 30500,
+     "sum_read": 1093000,
      "top_read": 744000,
-     "delta": 1500
+     "delta": 500
     },
     {
      "category": "战神赘婿",
@@ -942,7 +942,7 @@
     {
      "category": "快穿",
      "median_read": 103500,
-     "sum_read": 1158000,
+     "sum_read": 1145000,
      "top_read": 227000,
      "delta": -3000
     },
@@ -977,7 +977,7 @@
     {
      "category": "玄幻言情",
      "median_read": 54000,
-     "sum_read": 882000,
+     "sum_read": 879000,
      "top_read": 282000,
      "delta": 500
     },
@@ -991,7 +991,7 @@
     {
      "category": "种田",
      "median_read": 44500,
-     "sum_read": 564000,
+     "sum_read": 565000,
      "top_read": 132000,
      "delta": 500
     },
@@ -1012,7 +1012,7 @@
     {
      "category": "古风世情",
      "median_read": 34000,
-     "sum_read": 415000,
+     "sum_read": 412000,
      "top_read": 78000,
      "delta": -1000
     },
@@ -1026,7 +1026,7 @@
     {
      "category": "游戏体育",
      "median_read": 23500,
-     "sum_read": 308000,
+     "sum_read": 306000,
      "top_read": 59000,
      "delta": 1500
     },
