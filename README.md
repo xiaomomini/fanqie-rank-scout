@@ -10,6 +10,14 @@ fanqie · fanqienovel · webnovel · rank tracker · webnovel data
 
 **不用登录、不用 Cookie、不用 Playwright、不用任何第三方库，只要 Python 3.8+。**
 
+一条命令装成 agent skill（自动适配 Claude Code / Codex / Cursor / Copilot 等 20 个客户端）：
+
+```bash
+npx skills add xiaomomini/fanqie-rank-scout
+```
+
+装好后直接说「扫一下番茄男频新书榜，哪个分类还有读者」。
+
 [![mcpservers.org](https://img.shields.io/badge/mcpservers.org-listed-3fb950?style=flat-square)](https://mcpservers.org/servers/xiaomomini/fanqie-rank-scout)
 
 ## 先看网页版：每日榜单数据
