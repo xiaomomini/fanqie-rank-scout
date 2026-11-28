@@ -111,7 +111,19 @@ def load_api():
     except Exception as exc:
         sys.stderr.write("api latest 读取失败: %s\n" % exc)
         return None
-    return d if d.get("boards") else None
+    if not d.get("boards"):
+        return None
+    # 快照过期就别发：宁可少一段，也不能把昨天的精确数字顶着今天的日期发出去
+    ts = d.get("generated_at", "")
+    try:
+        age_h = (datetime.now(timezone.utc)
+                 - datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 3600.0
+    except Exception:
+        age_h = None
+    if age_h is not None and age_h > 26:
+        sys.stderr.write("api 快照过期 %.1fh（%s），跳过精确数据段\n" % (age_h, ts))
+        return None
+    return d
 
 
 def load_api_prev():
