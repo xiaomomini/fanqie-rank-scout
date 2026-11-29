@@ -428,9 +428,12 @@ table.wide th,table.wide td{padding:5px 6px}
 .card{background:#14181f;border:1px solid var(--line);border-radius:8px;padding:14px}
 footer{margin-top:36px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
 a{color:var(--acc)}
+.ins{margin:0 0 18px;font-size:13px;color:var(--dim)}
+.ins code{background:#1b2028;border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:var(--fg);font-size:12.5px}
 </style></head><body><div class=wrap>
 <h1>番茄小说榜单数据</h1>
 <div class=sub>%(day)s 生成 · 每天刷新一次快照 · 数据取自番茄小说公开榜单页（无需登录），在读为平台口径</div>
+<div class=ins>装进你的 AI agent：<code>npx skills add xiaomomini/fanqie-rank-scout</code> · <a href="https://www.skills.sh/xiaomomini/fanqie-rank-scout/fanqie-rank-scan">skills.sh 收录页</a>（Claude Code / Codex / Cursor 等，装完直接问「这个题材还有读者吗」）</div>
 %(api)s
 %(boards)s
 <h2>分类热度 <small>· 前 10 在读中位数，看哪个分类还有流量（%(prevnote)s）</small></h2>
@@ -512,6 +515,11 @@ def main():
     api_html = ""
     if api:
         api_prev_day, api_prev_idx, api_prev_at = load_api_prev()
+        # 同一份快照（或间隔不足 1 小时）不算「日增」：否则页面会把 0 当成一天没涨，
+        # 实际是两次构建用了同一个 generated_at（UTC 跨日时会遇到）。
+        _g0 = _gap_hours(api.get("generated_at", ""), api_prev_at or "")
+        if _g0 is None or _g0 < 1.0:
+            api_prev_day, api_prev_idx, api_prev_at = None, {}, None
         api_html = render_api(api, api_prev_day, api_prev_idx, api_prev_at)
         os.makedirs(API_HIST, exist_ok=True)
         # 历史只存 {id: [read, shelf, title]}（一天约 20KB）；整份 rows 一天 240KB，会把仓库撑大
