@@ -174,6 +174,7 @@ def delta_payload(api, prev_idx, dropped_floor=10000, dropped_rank=25):
     """
     board_name = {b.get("algo"): b.get("name") for b in api.get("boards", [])}
     up, down, cur = [], [], {}
+    compared, pcts = 0, []
     for b in api.get("boards", []):
         for r in b.get("rows", []):
             bid = r.get("id")
@@ -183,9 +184,12 @@ def delta_payload(api, prev_idx, dropped_floor=10000, dropped_rank=25):
             old = prev_idx.get(bid)
             if not old or old[0] is None or r.get("read") is None:
                 continue
+            compared += 1
             d = r["read"] - old[0]
             if d == 0:
                 continue
+            if old[0]:
+                pcts.append(100.0 * d / old[0])
             item = {"id": bid, "title": r.get("title"), "board": b.get("name"),
                     "read": r["read"], "shelf": r.get("shelf"), "delta": d}
             (up if d > 0 else down).append(item)
@@ -204,7 +208,14 @@ def delta_payload(api, prev_idx, dropped_floor=10000, dropped_rank=25):
                         "board": board_name.get(algo) or (("榜%s" % algo) if algo else None),
                         "last_rank": rank})
     dropped.sort(key=lambda x: -(x["read"] or 0))
-    return {"up": up, "down": down, "dropped": dropped[:20]}
+    pcts.sort()
+    stats = {"compared": compared, "n_up": len(up), "n_down": len(down),
+             "n_total": compared}
+    if pcts:
+        stats["median_pct"] = round(pcts[len(pcts) // 2], 2)
+        stats["p90_pct"] = round(pcts[min(len(pcts) - 1, int(len(pcts) * 0.9))], 2)
+        stats["n_pct_ge_10"] = sum(1 for x in pcts if x >= 10.0)
+    return {"up": up, "down": down, "dropped": dropped[:20], "stats": stats}
 
 
 def render_api(api, prev_day, prev_idx, prev_at=None):
@@ -545,12 +556,13 @@ def main():
                 json.dump({"generated_at": api["generated_at"],
                            "prev_generated_at": api_prev_at,
                            "gap_hours": round(gap, 2) if gap else None,
+                           "stats": pay.get("stats"),
                            "up": pay["up"][:50], "down": pay["down"][:50],
                            "dropped": pay["dropped"]},
                           fh, ensure_ascii=False, indent=1)
-            print("delta.json: up=%d down=%d dropped=%d · 间隔 %s" % (
+            print("delta.json: up=%d down=%d dropped=%d · 间隔 %s · 对齐 %d 本" % (
                 len(pay["up"]), len(pay["down"]), len(pay["dropped"]),
-                ("%.1fh" % gap) if gap else "?"))
+                ("%.1fh" % gap) if gap else "?", (pay.get("stats") or {}).get("compared", -1)))
     else:
         sys.stderr.write("没有接口快照，只出公开页口径\n")
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fh:
