@@ -492,6 +492,7 @@ footer{margin-top:48px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
 
 @media(max-width:900px){
   .tablewrap{max-height:none}
+  .grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   h1{font-size:27px}
