@@ -6,54 +6,133 @@
 <title>番茄题材体检 · 这个题材现在还能不能写</title>
 <meta name="description" content="输入题材，看到真实在读、14天加架率、24小时增量，一句话判断现在进场是早还是晚。数据来自番茄公开榜单，每天更新。">
 <style>
-:root{--bg:#0f1115;--card:#171a21;--line:#252a35;--fg:#e8eaed;--dim:#9aa4b2;--up:#22c55e;--down:#ef4444;--warn:#f59e0b}
+:root{
+  --bg:#08090a;--panel:rgba(255,255,255,.02);--panel2:rgba(255,255,255,.04);
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.05);
+  --fg:#f7f8f8;--body:#d0d6e0;--dim:#8a8f98;--dim2:#62666d;
+  --acc:#5e6ad2;--acc2:#7170ff;--up:#3fb950;--down:#f85149;--warn:#d29922;--r:12px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:24px;margin:0 0 6px}
-.sub{color:var(--dim);font-size:14px;margin-bottom:22px}
-input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:17px;outline:none}
-input:focus{border-color:#3b82f6}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
-.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:13px;cursor:pointer}
-.chip:hover{color:var(--fg);border-color:#3b82f6}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
-.verdict{font-size:22px;font-weight:700;margin:2px 0 10px}
-.reason{color:var(--dim);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-.metric{background:#11141a;border-radius:12px;padding:12px 14px}
-.metric b{display:block;font-size:22px;margin-top:2px}
-.metric span{color:var(--dim);font-size:12px}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
-th{color:var(--dim);font-weight:500;font-size:12px}
-td.r{text-align:right;font-variant-numeric:tabular-nums}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);overflow-x:hidden;
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"cv01","ss03"}
+a{color:var(--acc2);text-decoration:none}
+a:hover{color:#828fff}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 96px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(8,9,10,.82);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.top .inner{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:590;color:var(--fg)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--up)}
+.top .meta{margin-left:auto;color:var(--dim2);font-size:12.5px;display:flex;gap:18px}
+.top .meta a{color:var(--dim)}
+.top .meta a:hover{color:var(--fg)}
+
+.hero{padding:56px 0 8px}
+.kicker{color:var(--dim);font-size:11px;letter-spacing:.14em;font-weight:590;text-transform:uppercase}
+h1{font-size:38px;line-height:1.12;margin:14px 0 12px;letter-spacing:-1.1px;font-weight:590;color:var(--fg)}
+.lede{color:var(--dim);font-size:15px;line-height:1.65;max-width:56ch;margin:0}
+
+.search{margin:26px 0 0}
+input{width:100%;padding:14px 16px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(255,255,255,.02);color:var(--fg);font-size:16px;outline:none;
+  transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:var(--dim2)}
+input:focus{border-color:rgba(113,112,255,.6);box-shadow:0 0 0 3px rgba(94,106,210,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.chip{padding:6px 12px;border-radius:9999px;border:1px solid var(--line);background:transparent;
+  color:var(--dim);font-size:12.5px;font-weight:510;cursor:pointer;transition:all .15s}
+.chip:hover{color:var(--fg);background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+.chip.on{color:#fff;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.26);font-weight:590}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:18px 0}
+.verdict{font-size:24px;font-weight:590;letter-spacing:-.5px;margin:0 0 8px;color:var(--fg)}
+.verdict.up{color:var(--up)}.verdict.down{color:var(--down)}.verdict.warn{color:var(--warn)}
+.reason{color:var(--dim);font-size:14px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.metric{background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:10px;padding:14px}
+.metric span{display:block;color:var(--dim2);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.metric b{display:block;font-size:22px;font-weight:590;letter-spacing:-.4px;margin-top:6px;color:var(--fg);font-variant-numeric:tabular-nums}
+.metric b.up{color:var(--up)}.metric b.down{color:var(--down)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+thead th{text-align:left;color:var(--dim2);font-weight:510;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:11px 8px;border-bottom:1px solid var(--line2);color:var(--body)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.t{color:var(--fg);font-weight:510;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .up{color:var(--up)}.down{color:var(--down)}.warn{color:var(--warn)}
-.foot{color:#5b6472;font-size:12px;margin-top:26px;line-height:1.8}
-a{color:#60a5fa;text-decoration:none}
+
+.empty{color:var(--dim);font-size:14px;padding:22px 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:18px 0}
+details summary{cursor:pointer;color:var(--dim);font-size:13px;font-weight:510}
+details[open] summary{margin-bottom:10px;color:var(--fg)}
+details p{color:var(--dim);font-size:13px;line-height:1.8;margin:6px 0}
+code{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:4px;padding:1px 6px;font-size:12px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--body)}
+.foot{color:var(--dim2);font-size:12.5px;margin-top:52px;border-top:1px solid var(--line2);padding-top:18px;line-height:1.9}
 .hide{display:none}
+
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:6px}
+*::-webkit-scrollbar-track{background:transparent}
+
+@media(max-width:760px){
+  h1{font-size:29px;letter-spacing:-.7px}
+  .hero{padding:36px 0 4px}
+  .wrap{padding:0 16px 64px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .verdict{font-size:21px}
+  td.t{max-width:170px}
+}
 </style>
 </head>
 <body>
+
+<div class="top"><div class="inner">
+  <div class="brand"><span class="dot"></span>小墨实验室</div>
+  <div class="meta">
+    <a href="./index.html">完整榜单</a>
+    <a href="https://github.com/xiaomomini/fanqie-rank-scout">GitHub</a>
+  </div>
+</div></div>
+
 <div class="wrap">
-  <h1>番茄题材体检</h1>
-  <div class="sub">输入题材，看真实在读、14 天加架率、24 小时增量 —— 一句话判断现在进场是早还是晚。</div>
+  <div class="hero">
+    <div class="kicker">番茄小说 · 题材体检</div>
+    <h1>这个题材，现在还能不能写</h1>
+    <p class="lede">输入题材，看真实在读、14 天加架率、24 小时增量。一句话判断：现在进场是早还是晚。</p>
+  </div>
 
-  <input id="q" placeholder="输入题材，比如：都市脑洞 / 玄幻 / 古言" autocomplete="off">
-  <div class="chips" id="chips"></div>
+  <div class="search">
+    <input id="q" placeholder="输入题材，比如：都市脑洞 / 玄幻 / 古言" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
 
-  <div id="out" class="hide"></div>
+  <div id="out"></div>
+
+  <details>
+    <summary>判定规则（点开）</summary>
+    <p><b>在涨，可以进</b>：24 小时在读在增，且 14 天加架率中位 ≥ 5%。读者不只点进来，还愿意收藏。</p>
+    <p><b>有量但留不住</b>：在读在涨，但加架率 &lt; 3%。榜单在推，读者不认。</p>
+    <p><b>在退，别进</b>：在读在降，加架率也低。</p>
+    <p><b>横盘</b>：涨跌不明显；加架率还行算慢热，偏低就是冷。</p>
+    <p>加架率 = 14 天加书架 ÷ 14 天在读，分子分母同窗口。增量来自相邻两次快照对比，只有存在两天数据时才算得出。</p>
+  </details>
 
   <div class="foot">
-    数据：番茄小说公开榜单，每天自动更新；在读为 14 天口径，加架率为 14 天加书架 ÷ 14 天在读。<br>
-    「24 小时增量」来自相邻两次快照对比，只在有两天数据时显示。<br>
-    <a href="./index.html">← 返回完整榜单</a>
+    数据：番茄小说公开榜单，每天自动更新；在读为 14 天口径。
   </div>
 </div>
 
 <script>
-const fmt = n => n==null ? '-' : (n>=10000 ? (n/10000).toFixed(1)+'万' : n.toLocaleString());
+const fmt = n => n==null ? '-' : (Math.abs(n)>=10000 ? (n/10000).toFixed(1)+'万' : n.toLocaleString());
 const pct = x => x==null ? '-' : (x*100).toFixed(1)+'%';
+const dl = n => n==null ? '-' : (n>0?'+':'') + n.toLocaleString();
 
 async function load() {
   const latest = await (await fetch('./data/api/latest.json')).json();
@@ -69,7 +148,6 @@ function rowsOf(d){
   if (!d) return [];
   const out = [];
   if (Array.isArray(d.books)) return d.books;
-  // 历史快照格式：{ books: { id: [read, shelf, title, algo, rank] } }
   if (d.books && typeof d.books === 'object') {
     for (const [id, arr] of Object.entries(d.books)) {
       if (Array.isArray(arr)) out.push({id, read: arr[0], shelf: arr[1], title: arr[2], rank: arr[4]});
@@ -115,8 +193,8 @@ function build(data) {
 function verdict(s) {
   const d = s.delta, rt = s.rateMed;
   if (d==null) return {t:'数据不足', c:'warn', r:'需要两天以上的快照才能算增量'};
-  if (d > 0 && rt >= 0.05) return {t:'在涨，可以进', c:'up', r:'在读在增，加架率也高，说明不只是榜单推的'};
-  if (d > 0 && rt < 0.03) return {t:'有量但留不住', c:'warn', r:'在读在涨，但加架率低 —— 读者点进来不收藏，慎入'};
+  if (d > 0 && rt >= 0.05) return {t:'在涨，可以进', c:'up', r:'在读在增，加架率也高——不只是榜单推的'};
+  if (d > 0 && rt < 0.03) return {t:'有量但留不住', c:'warn', r:'在读在涨，但加架率低：读者点进来不收藏，慎入'};
   if (d <= 0 && rt < 0.03) return {t:'在退，别进', c:'down', r:'在读在降、加架率也低，进场大概率陪跑'};
   if (d <= 0) return {t:'横盘偏冷', c:'warn', r:'在读没涨，但加架率还行，属于慢热型'};
   return {t:'横盘', c:'warn', r:'涨跌不明显'};
@@ -125,35 +203,39 @@ function verdict(s) {
 let DATA = null;
 
 function show(g) {
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c.dataset.g===g));
   const s = DATA.stats[g];
-  if (!s) { document.getElementById('out').classList.add('hide'); return; }
+  const out = document.getElementById('out');
+  if (!s) {
+    out.innerHTML = `<div class="card"><div class="empty">没有「${g}」这个题材。试试上面的标签，或换成更宽的说法（如「都市」「玄幻」）。</div></div>`;
+    return;
+  }
   const v = verdict(s);
   const top = s.rows.slice().sort((a,b)=>(b.read||0)-(a.read||0)).slice(0,5);
   const rows = top.map(r=>{
     const o = (DATA.prevIdx||{})[r.id];
     const d = (o && o.read!=null && r.read!=null) ? r.read - o.read : null;
     const rate = (r.shelf&&r.read)? r.shelf/r.read : null;
-    return `<tr><td>${r.title||''}</td><td class="r">${fmt(r.read)}</td>
-      <td class="r ${d>0?'up':(d<0?'down':'')}">${d==null?'-':(d>0?'+':'')+fmt(d)}</td>
+    return `<tr><td class="t">${r.title||''}</td><td class="r">${fmt(r.read)}</td>
+      <td class="r ${d>0?'up':(d<0?'down':'')}">${dl(d)}</td>
       <td class="r">${pct(rate)}</td></tr>`;
   }).join('');
-  document.getElementById('out').innerHTML = `
+  out.innerHTML = `
     <div class="card">
       <div class="verdict ${v.c}">${g}：${v.t}</div>
       <div class="reason">${v.r}</div>
       <div class="grid">
-        <div class="metric"><span>在榜书数</span><b>${s.count}</b></div>
-        <div class="metric"><span>在读中位数</span><b>${fmt(s.med)}</b></div>
-        <div class="metric"><span>24 小时增量（全题材）</span><b class="${s.delta>0?'up':(s.delta<0?'down':'')}">${s.delta==null?'-':(s.delta>0?'+':'')+fmt(s.delta)}</b></div>
-        <div class="metric"><span>14 天加架率中位</span><b>${pct(s.rateMed)}</b></div>
+        <div class="metric"><span>在榜书数</span><b>${s.count}<small style="font-size:13px;color:var(--dim);font-weight:400"> 本</small></b></div>
+        <div class="metric"><span>14 天在读中位</span><b>${fmt(s.med)}</b></div>
+        <div class="metric"><span>24h 增量</span><b class="${s.delta>0?'up':(s.delta<0?'down':'')}">${dl(s.delta)}</b></div>
+        <div class="metric"><span>14 天加架率</span><b>${pct(s.rateMed)}</b></div>
       </div>
     </div>
     <div class="card">
-      <div class="reason" style="margin-bottom:6px">这个题材里在读最高的 5 本</div>
+      <div class="reason" style="margin-bottom:4px">这个题材里在读最高的 5 本</div>
       <table><thead><tr><th>书名</th><th class="r">14天在读</th><th class="r">24h 增量</th><th class="r">加架率</th></tr></thead>
       <tbody>${rows}</tbody></table>
     </div>`;
-  document.getElementById('out').classList.remove('hide');
 }
 
 (async () => {
@@ -169,9 +251,9 @@ function show(g) {
 
   document.getElementById('q').addEventListener('input', e => {
     const q = e.target.value.trim();
-    if (!q) { document.getElementById('out').classList.add('hide'); return; }
+    if (!q) { document.getElementById('out').innerHTML=''; return; }
     const hit = names.find(n => n.includes(q)) || names.find(n => q.includes(n));
-    if (hit) show(hit); else document.getElementById('out').classList.add('hide');
+    if (hit) show(hit); else show(q);
   });
 
   if (names[0]) show(names[0]);
