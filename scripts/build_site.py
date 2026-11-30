@@ -279,16 +279,16 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
                     wan(r.get("read_all")), wan(r.get("shelf")), wan(r.get("shelf_hist")),
                     ("%.1f%%" % shelf_rate) if shelf_rate is not None else "-",
                     ("%.1f" % wc) if wc else "-",
-                    ("%.0f" % ratio) if ratio else "-",
+                    ("{:,.0f}".format(ratio)) if ratio else "-",
                     ((" %.1f" % r["score"]) if r.get("score") else "-"),
                     esc(r.get("status") or "-"),
                     dcell))
         sections.append(
-            '<section id="b-%d"><h2>%s <small>· TOP%d · 接口精确字段</small></h2><table class=wide><thead><tr>'
+            '<section id="b-%d"><h2>%s <small>· TOP%d · 接口精确字段</small></h2><div class=\'tablewrap\'><table class=wide><thead><tr>'
             "<th>#</th><th>书名</th><th>作者</th><th>14天在读</th><th>30天日均</th><th>近期强度</th>"
             "<th>累计人次</th><th>14天书架</th>"
             "<th>累计加书架</th><th>14天收藏率</th><th>万字</th><th>在读/万字</th><th>评分</th><th>状态</th><th>日增</th>"
-            "</tr></thead><tbody>%s</tbody></table></section>" % (
+            "</tr></thead><tbody>%s</tbody></table></div><p class=note>近期强度：绿=高于当日中位 10%%以上，红=低于 10%%以上，灰=持平。</p></section>" % (
                 b["algo"], esc(b["name"]), len(trs), "".join(trs)))
 
     movers = ""
@@ -345,13 +345,13 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
                   "两窗口边界不同会带系统性偏移，这个数只用于同一天里横向比较，别当绝对温度。</p>"
                   % (len(_with30), len(_all_ids), trend_base))
     return ("<h2 id=exact>榜单精确数据 <small>· %d 榜 × TOP50 · %s</small></h2>"
-            "<div class=nav>%s</div>%s%s%s" % (len(boards), note, nav, trend_note, movers, "".join(sections)))
+            "<div class=\"boardbar\"><div class=\"nav\">%s</div></div>%s%s%s" % (len(boards), note, nav, trend_note, movers, "".join(sections)))
 
 
 def wan(v):
     if not v:
         return "-"
-    return ("%.1f万" % (v / 10000.0)) if v >= 10000 else str(v)
+    return ("%.1f万" % (v / 10000.0)) if v >= 10000 else "{:,.0f}".format(v)
 
 
 def esc(s):
@@ -373,9 +373,9 @@ def render(data, api_html=""):
                     ("%.1f" % r["word_count_wan"]) if r.get("word_count_wan") else "-",
                     ("%.2f" % r["ratio"]) if r.get("ratio") else "-"))
         parts.append(
-            '<section><h2>%s <small>· %s · 公开页口径 TOP10（CLI 自取，可复现）</small></h2><table><thead><tr>'
+            '<section><h2>%s <small>· %s · 公开页口径 TOP10（CLI 自取，可复现）</small></h2><div class=\'tablewrap\'><table><thead><tr>'
             "<th>#</th><th>书名</th><th>作者</th><th>在读</th><th>万字</th><th>在读/万字</th>"
-            "</tr></thead><tbody>%s</tbody></table></section>" % (
+            "</tr></thead><tbody>%s</tbody></table></div><p class=note>近期强度：绿=高于当日中位 10%%以上，红=低于 10%%以上，灰=持平。</p></section>" % (
                 esc(b["board"]), esc(b["category"]), "".join(trs)))
 
     heat = []
@@ -403,67 +403,158 @@ def render(data, api_html=""):
     html = """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>番茄小说榜单数据 · %(day)s · 每日快照</title>
-<meta name="description" content="番茄小说 10 个榜单各 TOP50、74 个分类在读热度，每天自动更新。每本书给 14 天在读人数、累计阅读人次、14 天新增书架与同窗口收藏率、在读/万字与 24 小时增量，判断题材还值不值得写。">
-<meta property="og:title" content="番茄小说榜单数据 · 每日快照">
-<meta property="og:description" content="10 榜 × TOP50 精确数据 + 74 个分类在读中位数与日变化，含 14 天收藏率、累计加书架与「在读/万字」读者密度。">
+<title>番茄榜单 · %(day)s · 每日快照</title>
+<meta name="description" content="番茄小说 10 个榜单各 TOP50、74 个分类在读热度，每天自动更新。每本书给 14 天在读、14 天加架率、24 小时增量。">
+<meta property="og:title" content="番茄榜单 · 每日快照">
+<meta property="og:description" content="10 榜 × TOP50 精确数据 + 74 个分类在读中位数与日变化。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--bg:#0f1115;--fg:#e6e6e6;--dim:#8b949e;--line:#232830;--acc:#4ea1ff}
+:root{
+  --bg:#0a0d13;--panel:#11151d;--panel2:#161b25;--line:#222938;
+  --fg:#e9edf5;--dim:#9aa6bb;--dim2:#78849a;
+  --acc:#5b8cff;--up:#2fbf71;--down:#ef5350;--r:14px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 60px}
-h1{font-size:22px;margin:0 0 6px}
-.sub{color:var(--dim);font-size:13px;margin-bottom:22px}
-h2{font-size:17px;margin:28px 0 10px;border-left:3px solid var(--acc);padding-left:9px}
-h2 small{color:var(--dim);font-weight:400;font-size:13px}
-h3{font-size:14px;margin:0 0 8px;color:var(--acc)}
-table{width:100%%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;color:var(--dim);font-weight:500;border-bottom:1px solid var(--line);padding:6px 8px}
-td{padding:6px 8px;border-bottom:1px solid #191d24}
-td.n{color:var(--dim);width:28px}
-td.t{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-td.a{color:var(--dim);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-td.r{text-align:right;font-variant-numeric:tabular-nums}
+html{-webkit-text-size-adjust:100%%}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-x:hidden;
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(10,13,19,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.2px}
+.dot{width:8px;height:8px;border-radius:50%%;background:var(--up);box-shadow:0 0 10px var(--up)}
+.top .meta{margin-left:auto;color:var(--dim);font-size:12.5px;display:flex;gap:16px;align-items:center}
+.top .meta a{color:var(--dim)}
+.top .meta a:hover{color:var(--fg)}
+
+.hero{padding:40px 0 4px}
+.kicker{color:var(--acc);font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+h1{font-size:36px;line-height:1.22;margin:12px 0 10px;letter-spacing:-.6px}
+.lede{color:var(--dim);font-size:15px;max-width:58ch;margin:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:14px;font-weight:600}
+.btn.primary{background:linear-gradient(180deg,#5b8cff,#3f6fe6);border-color:#5b8cff;color:#fff}
+.btn:hover{text-decoration:none;border-color:#3a4762}
+
+.boardbar{position:sticky;top:53px;z-index:15;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);background:rgba(10,13,19,.93);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0}
+.nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;margin:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;padding:9px 16px;border-radius:99px;border:1px solid var(--line);
+  color:var(--dim);font-size:13.5px;white-space:nowrap}
+.nav a:hover{color:var(--fg);border-color:#33405a;text-decoration:none}
+.nav a.on{background:#1c2434;color:#fff;border-color:#3a4762;font-weight:600}
+
+h2{font-size:21px;margin:36px 0 12px;letter-spacing:-.3px;scroll-margin-top:120px}
+h2 small{display:block;color:var(--dim);font-weight:400;font-size:12.5px;margin-top:5px;letter-spacing:0}
+section{scroll-margin-top:120px}
+section h2{font-size:17px;margin:30px 0 10px}
+
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:74vh}
+table{width:100%%;border-collapse:collapse;font-size:14px}
+thead th{position:sticky;top:0;z-index:5;background:var(--panel2);color:var(--dim);font-weight:600;font-size:11.5px;
+  letter-spacing:.5px;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:12px;border-bottom:1px solid #1a202c;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#141924}
+td.n{color:var(--dim2);width:36px;font-variant-numeric:tabular-nums}
+td.t{font-weight:600;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.a{color:var(--dim);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.s{color:var(--dim);font-size:12.5px;white-space:nowrap}
-table.wide td.t{max-width:200px}
-table.wide td.a{max-width:96px}
-table.wide th,table.wide td{padding:5px 6px}
-.left{text-overflow:ellipsis;white-space:nowrap}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
-.nav a{font-size:13px;padding:3px 9px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--acc)}
-.up{color:#3fb950}.down{color:#f85149}.flat{color:var(--dim)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{background:#14181f;border:1px solid var(--line);border-radius:8px;padding:14px}
-footer{margin-top:36px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
-a{color:var(--acc)}
-.ins{margin:0 0 18px;font-size:13px;color:var(--dim)}
-.ins code{background:#1b2028;border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:var(--fg);font-size:12.5px}
-</style></head><body><div class=wrap>
-<h1>番茄小说榜单数据</h1>
-<div class=sub>%(day)s 生成 · 每天刷新一次快照 · 数据取自番茄小说公开榜单页（无需登录），在读为平台口径</div>
-<div class=ins>装进你的 AI agent：<code>npx skills add xiaomomini/fanqie-rank-scout</code> · <a href="https://www.skills.sh/xiaomomini/fanqie-rank-scout/fanqie-rank-scan">skills.sh 收录页</a>（Claude Code / Codex / Cursor 等，装完直接问「这个题材还有读者吗」）</div>
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--dim2)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;overflow-x:auto}
+.card h3{margin:0 0 10px;font-size:14px}
+.card table{font-size:12.5px;width:100%%}
+.card th{padding:6px 8px;font-size:11px}
+.card td{padding:8px}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:16px 0}
+details summary{cursor:pointer;color:var(--dim);font-size:13.5px;font-weight:600}
+details[open] summary{margin-bottom:10px}
+details p{color:var(--dim);font-size:13px;line-height:1.8;margin:6px 0}
+code{background:#1a2030;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px}
+footer{margin-top:48px;color:var(--dim2);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px;line-height:1.9}
+.note{color:var(--dim);font-size:12.5px}
+
+@media(max-width:900px){
+  .tablewrap{max-height:none}
+}
+@media(max-width:760px){
+  h1{font-size:27px}
+  .wrap{padding:0 14px 60px}
+  .hero{padding:26px 0 0}
+  td.t{max-width:190px}
+  .top .hide-s{display:none}
+}
+</style></head><body>
+
+<div class="top"><div class="inner">
+  <div class="brand"><span class="dot"></span>小墨实验室</div>
+  <div class="meta">
+    <span>%(day)s</span>
+    <a href="check.html">题材体检</a>
+    <a class="hide-s" href="https://github.com/xiaomomini/fanqie-rank-scout">GitHub</a>
+  </div>
+</div></div>
+
+<div class="wrap">
+<div class="hero">
+  <div class="kicker">番茄小说 · 每日榜单快照</div>
+  <h1>今天，多少人在读这些书</h1>
+  <p class="lede">10 个榜单、每榜 TOP50，按真实在读排序。每本书给出 14 天在读、14 天加架率、24 小时增量——这几列在榜单页上看不到。</p>
+  <div class="cta">
+    <a class="btn primary" href="check.html">查一个题材还能不能写 →</a>
+    <a class="btn" href="data/api/latest.json">下载原始数据</a>
+  </div>
+</div>
 %(api)s
 %(boards)s
-<h2>分类热度 <small>· 前 10 在读中位数，看哪个分类还有流量（%(prevnote)s）</small></h2>
-<div class=grid>%(heat)s</div>
+<h2>分类热度 <small>前 10 在读中位数，看哪个分类还有流量 · %(prevnote)s</small></h2>
+<div class="grid">%(heat)s</div>
+
+<details>
+  <summary>口径与方法（点开）</summary>
+  <p>在读/万字 = 14 天在读人数 ÷ 字数（万），越高说明这个题材用更少的字数拿到更多读者。</p>
+  <p>口径（接口原始字段）：<b>14天在读</b>=<code>reader_uv_14day</code>；<b>累计人次</b>=<code>reader_uv_sum_daily</code>，是逐日 UV 相加的<b>人次</b>不是人数；<b>14天书架</b>=<code>add_shelf_count_14d</code>（接口里 <code>all_bookshelf_count</code> 与它逐本相同，拿不到「当前书架总数」）；<b>累计加书架</b>=<code>shelf_cnt_history</code>（删书架不减）。</p>
+  <p><b>14天加架率 = 14天书架 ÷ 14天在读</b>，分子分母同窗口；跨窗口相除（如拿 14 天书架除以累计人次）会把比率压低两个量级，本页不做。</p>
+  <p><b>30天日均</b>=<code>read_dcnt_30d</code>÷30；<b>近期强度</b>=(14天在读÷14)÷(30天日均)，两窗口都是逐日 UV 相加的人次、单位一致。平台两窗口边界不同，实测全站中位约 1.2（不是 1.0），所以只在同日横向比较。</p>
+</details>
+
+<details>
+  <summary>怎么把这套数据装进你的 AI agent</summary>
+  <p><code>npx skills add xiaomomini/fanqie-rank-scout</code> · <a href="https://www.skills.sh/xiaomomini/fanqie-rank-scout/fanqie-rank-scan">skills.sh 收录页</a>（Claude Code / Codex / Cursor 等，装完直接问「这个题材还有读者吗」）。</p>
+  <p>同名 CLI 与 MCP Server 在 <a href="https://github.com/xiaomomini/fanqie-rank-scout">GitHub</a>，可本地跑、可让模型调用。</p>
+</details>
+
 <footer>
-在读/万字 = 14 天在读人数 ÷ 字数（万），越高说明这个题材用更少的字数拿到更多读者。<br>
-口径（接口原始字段，2026-11-28 用 12 本书逐项核对）：<b>14天在读</b>=<code>reader_uv_14day</code>；
-<b>累计人次</b>=<code>reader_uv_sum_daily</code>，是逐日 UV 相加的<b>人次</b>不是人数；
-<b>14天书架</b>=<code>add_shelf_count_14d</code>（接口里 <code>all_bookshelf_count</code> 与它逐本相同，拿不到「当前书架总数」）；
-<b>累计加书架</b>=<code>shelf_cnt_history</code>（删书架不减）。<br>
-<b>14天收藏率 = 14天书架 ÷ 14天在读</b>，分子分母同窗口；跨窗口相除（如拿 14 天书架除以累计人次）会把比率压低两个量级，本页不做。<br>
-<b>30天日均</b>=<code>read_dcnt_30d</code>÷30（榜单条目不带该字段，本页由 multi-detail 接口按书补齐）；
-<b>近期强度</b>=(14天在读÷14)÷(30天日均)，两个窗口都是逐日 UV 相加的人次、单位一致；平台两窗口边界不同，
-实测全站中位约 1.2（不是 1.0），所以只在同日横向比较，别拿 1.0 当绝对线。<br>
-数据来源：<a href="https://github.com/xiaomomini/fanqie-rank-scout">xiaomomini/fanqie-rank-scout</a>
-（同名 CLI / MCP Server，可本地跑、可让模型调用）。
-本页每天刷新一版快照，机器可读数据：<a href="data/latest.json">data/latest.json</a>（分类热度）、
-<a href="data/api/latest.json">data/api/latest.json</a>（10 榜 TOP50 精确字段）。
-</footer></div></body></html>
+数据取自番茄小说公开榜单页（无需登录），在读为平台口径，每天刷新一版快照。<br>
+机器可读：<a href="data/latest.json">data/latest.json</a>（分类热度）· <a href="data/api/latest.json">data/api/latest.json</a>（10 榜 TOP50 精确字段）
+</footer>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  function upd(){
+    var y=window.scrollY+170,cur=secs[0];
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s; });
+    links.forEach(function(a){ a.classList.toggle('on', cur && a.getAttribute('href')==='#'+cur.id); });
+  }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
+</body></html>
 """ % {"day": day, "boards": "".join(parts), "heat": "".join(heat), "prevnote": prev_note, "api": api_html}
     return html
 
