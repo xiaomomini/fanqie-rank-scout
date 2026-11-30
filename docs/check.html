@@ -47,7 +47,7 @@ input:focus{border-color:rgba(113,112,255,.6);box-shadow:0 0 0 3px rgba(94,106,2
 .chip:hover{color:var(--fg);background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
 .chip.on{color:#fff;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.26);font-weight:590}
 
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:18px 0;overflow-x:auto}
 .verdict{font-size:24px;font-weight:590;letter-spacing:-.5px;margin:0 0 8px;color:var(--fg)}
 .verdict.up{color:var(--up)}.verdict.down{color:var(--down)}.verdict.warn{color:var(--warn)}
 .reason{color:var(--dim);font-size:14px;line-height:1.7}
@@ -87,7 +87,9 @@ code{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radiu
   .wrap{padding:0 16px 64px}
   .grid{grid-template-columns:repeat(2,1fr)}
   .verdict{font-size:21px}
-  td.t{max-width:170px}
+  td.t{max-width:140px}
+  thead th,tbody td{padding:9px 6px}
+  table{font-size:12.5px}
 }
 </style>
 </head>
