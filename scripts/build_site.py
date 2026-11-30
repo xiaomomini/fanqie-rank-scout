@@ -319,7 +319,7 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
                       "<th>在读</th><th>收藏率</th><th>增量</th></tr></thead><tbody>%s</tbody></table></div>"
                       % mrows(pay["up"][:20], True))
         if pay["down"]:
-            cards += ('<div class=card><h3>跌得最多</h3><table><thead><tr><th>书名</th><th>榜</th>'
+            cards += ('<div class=card><h3>跌得最多</h3><table class=mv><thead><tr><th>书名</th><th>榜</th>'
                       "<th>在读</th><th>收藏率</th><th>增量</th></tr></thead><tbody>%s</tbody></table></div>"
                       % mrows(pay["down"][:10], True))
         if pay["dropped"]:
