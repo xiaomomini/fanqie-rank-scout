@@ -315,7 +315,7 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
             return "".join(out)
         cards = ""
         if pay["up"]:
-            cards += ('<div class=card><h3>涨得最多</h3><table><thead><tr><th>书名</th><th>榜</th>'
+            cards += ('<div class=card><h3>涨得最多</h3><table class=mv><thead><tr><th>书名</th><th>榜</th>'
                       "<th>在读</th><th>收藏率</th><th>增量</th></tr></thead><tbody>%s</tbody></table></div>"
                       % mrows(pay["up"][:20], True))
         if pay["down"]:
@@ -495,6 +495,10 @@ footer{margin-top:48px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
   .grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
+  .mv th:nth-child(2),.mv td:nth-child(2){display:none}
+  .mv th,.mv td{padding:7px 5px;font-size:12px}
+  .mv td.t{max-width:140px}
+
   h1{font-size:27px}
   .wrap{padding:0 14px 60px}
   .hero{padding:26px 0 0}
