@@ -303,7 +303,7 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
                 if sign:
                     d = it["delta"]
                     tail = "<td class='r %s'>%s%s</td>" % (
-                        "up" if d > 0 else "down", "+" if d > 0 else "−", "{:,}".format(abs(d)))
+                        "up" if d > 0 else "down", "+" if d > 0 else "−", wan(abs(d)))
                     where = esc(it.get("board"))
                 else:
                     tail = "<td class=r>#%s</td>" % it.get("last_rank", "-")
@@ -334,15 +334,14 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
                 "榜单变短，已排除）。仍可能受平台返回条数波动影响，别当唯一证据。</p>" % (
                     win, len({x["id"] for x in pay["up"]} | {x["id"] for x in pay["down"]}), cards))
 
-    note = ("接口原始整数 · 14天在读 / 累计人次 / 加书架同源"
+    note = ("接口原值 · 同源口径"
             if not prev_day else "接口原始整数 · 日增对比 %s 快照" % esc(prev_day))
     _all_ids = {r.get("id") for b in boards for r in b.get("rows", []) if r.get("id")}
     _with30 = {r.get("id") for b in boards for r in b.get("rows", []) if r.get("id") and r.get("read30")}
     trend_note = (""
                   if not trend_base else
-                  "<p class=note>30天日均 = <code>read_dcnt_30d</code>÷30（榜单条目不带，已用 multi-detail 补齐 %d/%d 本）；"
-                  "近期强度 = (14天在读÷14)÷30天日均，当日全站中位 <b>%.2f</b>，底色按中位 ±10%% 分档。"
-                  "两窗口边界不同会带系统性偏移，这个数只用于同一天里横向比较，别当绝对温度。</p>"
+                  "<p class=note>30 天日均已按书补齐 %d/%d 本；近期强度 = 日均在读 ÷ 30 天日均，当日中位 <b>%.2f</b>，"
+                  "±10%% 分档。两个统计窗口边界不同，这个数只在同一天里横向比较。</p>"
                   % (len(_with30), len(_all_ids), trend_base))
     return ("<h2 id=exact>榜单精确数据 <small>· %d 榜 × TOP50 · %s</small></h2>"
             "<div class=\"boardbar\"><div class=\"nav\">%s</div></div>%s%s%s" % (len(boards), note, nav, trend_note, movers, "".join(sections)))
@@ -434,9 +433,9 @@ a:hover{text-decoration:underline}
 .top .meta a{color:var(--dim)}
 .top .meta a:hover{color:var(--fg)}
 
-.hero{padding:40px 0 4px}
+.hero{padding:30px 0 2px}
 .kicker{color:var(--acc);font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
-h1{font-size:36px;line-height:1.22;margin:12px 0 10px;letter-spacing:-.6px}
+h1{font-size:30px;line-height:1.25;margin:10px 0 8px;letter-spacing:-.4px}
 .lede{color:var(--dim);font-size:15px;max-width:58ch;margin:0}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;
@@ -479,6 +478,10 @@ td.s{color:var(--dim);font-size:12.5px;white-space:nowrap}
 .card th{padding:6px 8px;font-size:11px}
 .card td{padding:8px}
 
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:#2a3344;border-radius:6px}
+*::-webkit-scrollbar-thumb:hover{background:#3a4762}
+*::-webkit-scrollbar-track{background:transparent}
 details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:16px 0}
 details summary{cursor:pointer;color:var(--dim);font-size:13.5px;font-weight:600}
 details[open] summary{margin-bottom:10px}
