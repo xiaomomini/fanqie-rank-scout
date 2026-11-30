@@ -444,7 +444,7 @@ h1{font-size:36px;line-height:1.22;margin:12px 0 10px;letter-spacing:-.6px}
 .btn.primary{background:linear-gradient(180deg,#5b8cff,#3f6fe6);border-color:#5b8cff;color:#fff}
 .btn:hover{text-decoration:none;border-color:#3a4762}
 
-.boardbar{position:sticky;top:53px;z-index:15;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);background:rgba(10,13,19,.93);
+.boardbar{position:sticky;top:53px;z-index:15;-webkit-mask-image:linear-gradient(90deg,#000 92%%,transparent);mask-image:linear-gradient(90deg,#000 92%%,transparent);background:rgba(10,13,19,.93);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0}
 .nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;margin:0}
 .nav::-webkit-scrollbar{display:none}
