@@ -417,6 +417,31 @@ def render(data, api_html=""):
                     "<th>在读中位</th><th>日变化</th><th>榜首在读</th></tr></thead><tbody>%s</tbody></table></div>"
                     % (esc(s["board"]), "".join(trs)))
 
+    pay_path = os.path.join(OUT, "assets", "pay.png")
+    if os.path.exists(pay_path):
+        pay_html = (
+            '<div class="pay">'
+            '<div class="pay-l">'
+            '<div class="pay-k">订阅 · 每日定制选题</div>'
+            '<div class="pay-t">9.9 元 / 月</div>'
+            '<div class="pay-d">每天一封：<b>你这个题材</b>里正在涨、加架率高、你还没推过的 3 本书，各带一句口播角度。退订回邮件即可。</div>'
+            '<div class="pay-s">扫码付款，备注写「题材 + 邮箱」，24 小时内开通。</div>'
+            '</div>'
+            '<div class="pay-r"><img src="assets/pay.png" alt="收款码" width="168" height="168"></div>'
+            '</div>'
+        )
+    else:
+        pay_html = (
+            '<div class="pay pay-soon">'
+            '<div class="pay-l">'
+            '<div class="pay-k">订阅 · 每日定制选题</div>'
+            '<div class="pay-t">9.9 元 / 月</div>'
+            '<div class="pay-d">每天一封：<b>你这个题材</b>里正在涨、加架率高、你还没推过的 3 本书，各带一句口播角度。</div>'
+            '<div class="pay-s">内测中，暂未开放收款。想先试用，发邮件到 xiaomo_mini@foxmail.com，写清题材和更新频率。</div>'
+            '</div>'
+            '</div>'
+        )
+
     prev_day = data.get("prev_day")
     prev_note = ("与 %s 对比" % esc(prev_day)) if prev_day else "首份快照，明日起显示日变化"
 
@@ -508,6 +533,16 @@ td.s{color:var(--dim2);font-size:12px;white-space:nowrap}
 .card th{padding:7px 8px;font-size:10px;background:transparent}
 .card td{padding:9px 8px}
 
+.pay{display:flex;gap:24px;align-items:center;justify-content:space-between;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:20px 0}
+.pay-k{color:var(--dim2);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.pay-t{color:var(--fg);font-size:26px;font-weight:590;letter-spacing:-.5px;margin:6px 0 8px}
+.pay-d{color:var(--dim);font-size:13.5px;line-height:1.7;max-width:52ch}
+.pay-d b{color:var(--body)}
+.pay-s{color:var(--dim2);font-size:12.5px;margin-top:8px}
+.pay-r{flex:0 0 auto;background:#fff;border-radius:10px;padding:6px}
+.pay-soon{opacity:.9}
+@media(max-width:760px){.pay{flex-direction:column;align-items:flex-start}}
 details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:16px 0}
 details summary{cursor:pointer;color:var(--dim);font-size:13px;font-weight:510}
 details[open] summary{margin-bottom:10px;color:var(--fg)}
@@ -575,6 +610,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
 <h2>分类热度 <small>前 10 在读中位数，看哪个分类还有流量 · %(prevnote)s</small></h2>
 <div class="grid">%(heat)s</div>
 
+%(pay)s
 <details>
   <summary>口径与方法（点开）</summary>
   <p>在读/万字 = 14 天在读人数 ÷ 字数（万），越高说明这个题材用更少的字数拿到更多读者。</p>
@@ -607,7 +643,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
 })();
 </script>
 </body></html>
-""" % {"day": day, "boards": "".join(parts), "heat": "".join(heat), "prevnote": prev_note, "api": api_html}
+""" % {"day": day, "boards": "".join(parts), "heat": "".join(heat), "prevnote": prev_note, "api": api_html, "pay": pay_html}
     return html
 
 
