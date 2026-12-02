@@ -604,6 +604,10 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
     <b>题材诊断 · 内测免费</b>发一封邮件，写清：你在写的题材、目前字数、目标平台。我按当天榜单数据回你一份判断——这个题材现在是在涨还是在退、竞品密度、以及一句「该不该继续」。限前 20 份 · <a href="mailto:xiaomo_mini@foxmail.com">xiaomo_mini@foxmail.com</a><br>
     <span class="svc-n">页面与开源工具永久免费；诊断是人工判断，不是数据订阅。</span>
   </div>
+  <div class="svc">
+    <b>给工具作者</b>全量 JSON/CSV 与每日历史快照（10 榜 × TOP50，含 24h 增量与掉榜）可直接接进你的工具，开源项目免费。需要定制监控或私有部署，来信说明用途与频率：<a href="mailto:xiaomo_mini@foxmail.com?subject=数据接入">xiaomo_mini@foxmail.com</a><br>
+    <span class="svc-n">只有平台公开展示的计数（在读、书架、评分、字数），不含正文。</span>
+  </div>
 </div>
 %(api)s
 %(boards)s
