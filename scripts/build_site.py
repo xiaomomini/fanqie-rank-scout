@@ -276,7 +276,7 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
                 "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td><td class=r>%s</td>"
                 "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td>"
                 "<td class=s>%s</td>%s</tr>" % (
-                    r.get("rank", 0), esc(r.get("title")), esc(r.get("author")),
+                    r.get("rank", 0), book_link(r), esc(r.get("author")),
                     "{:,}".format(r["read"]) if r.get("read") else "-",
                     wan(read30_day),
                     ("up" if (trend_base and trend >= trend_base * 1.1) else
@@ -368,6 +368,15 @@ def wan(v):
 def esc(s):
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
+def book_link(r):
+    """书名链接到番茄书页；没有 id 就返回纯文本。"""
+    title = esc(r.get("title"))
+    bid = str(r.get("id") or "")
+    if not bid:
+        return title
+    return ('<a href="https://fanqienovel.com/page/%s" target=_blank rel=noopener>%s</a>'
+            % (esc(bid), title))
+
 
 def render(data, api_html=""):
     day = data["generated_at"][:10]
@@ -379,7 +388,7 @@ def render(data, api_html=""):
             trs.append(
                 "<tr><td class=n>%d</td><td class=t>%s</td><td class=a>%s</td>"
                 "<td class=r>%s</td><td class=r>%s</td><td class=r>%s</td></tr>" % (
-                    r["rank"], esc(r["title"]), esc(r["author"]),
+                    r["rank"], book_link(r), esc(r["author"]),
                     esc(r.get("read_text") or "-"),
                     ("%.1f" % r["word_count_wan"]) if r.get("word_count_wan") else "-",
                     ("%.2f" % r["ratio"]) if r.get("ratio") else "-"))
@@ -480,6 +489,8 @@ tbody td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:m
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:rgba(255,255,255,.02)}
 td.n{color:var(--dim2);width:38px;font-variant-numeric:tabular-nums;font-size:12.5px}
+td.t a{color:var(--fg);text-decoration:none}
+td.t a:hover{color:var(--acc2);text-decoration:underline}
 td.t{font-weight:510;color:var(--fg);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.1px}
 td.a{color:var(--dim);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
 td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}

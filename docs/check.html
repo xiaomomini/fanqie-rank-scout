@@ -64,6 +64,8 @@ tbody td{padding:11px 8px;border-bottom:1px solid var(--line2);color:var(--body)
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:rgba(255,255,255,.02)}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.t a{color:var(--fg);text-decoration:none}
+td.t a:hover{color:var(--acc2);text-decoration:underline}
 td.t{color:var(--fg);font-weight:510;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .up{color:var(--up)}.down{color:var(--down)}.warn{color:var(--warn)}
 
@@ -218,7 +220,7 @@ function show(g) {
     const o = (DATA.prevIdx||{})[r.id];
     const d = (o && o.read!=null && r.read!=null) ? r.read - o.read : null;
     const rate = (r.shelf&&r.read)? r.shelf/r.read : null;
-    return `<tr><td class="t">${r.title||''}</td><td class="r">${fmt(r.read)}</td>
+    return `<tr><td class="t"><a href="https://fanqienovel.com/page/${r.id}" target="_blank" rel="noopener">${r.title||''}</a></td><td class="r">${fmt(r.read)}</td>
       <td class="r ${d>0?'up':(d<0?'down':'')}">${dl(d)}</td>
       <td class="r">${pct(rate)}</td></tr>`;
   }).join('');
