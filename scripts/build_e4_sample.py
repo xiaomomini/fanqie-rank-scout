@@ -178,7 +178,7 @@ def main():
 
 - 每日 JSON/CSV（10 榜 × TOP50）+ 历史快照（任意两天可回算增量）
 - 定制监控：新上榜 / 掉榜 / 单日涨幅阈值，邮件或 webhook 推送
-- 199 元/月起，首周样例免费
+- 先给 7 天免费样例；订阅与定制按需报价
 - 联系：xiaomo_mini@foxmail.com
 
 公开页面（免费）：http://byaway.cc.cd/rank/ · https://xiaomomini.github.io/fanqie-rank-scout/
