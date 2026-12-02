@@ -435,9 +435,9 @@ def render(data, api_html=""):
             '<div class="pay pay-soon">'
             '<div class="pay-l">'
             '<div class="pay-k">订阅 · 每日定制选题</div>'
-            '<div class="pay-t">9.9 元 / 月</div>'
-            '<div class="pay-d">每天一封：<b>你这个题材</b>里正在涨、加架率高、你还没推过的 3 本书，各带一句口播角度。</div>'
-            '<div class="pay-s">内测中，暂未开放收款。想先试用，发邮件到 xiaomo_mini@foxmail.com，写清题材和更新频率。</div>'
+            '<div class="pay-t">内测免费 <span style="font-size:13px;color:var(--dim2);font-weight:400">正式版 9.9 元/月</span></div>'
+            '<div class="pay-d">每天一封邮件：<b>你选的题材</b>里正在涨、14 天加架率高、你还没推过的 3 本书，各带一句口播角度。</div>'
+            '<div class="pay-s">想先试用：<a href="mailto:xiaomo_mini@foxmail.com?subject=申请内测">发邮件申请内测</a>，写清题材 + 每周更几条。退订同样回邮件即可。</div>'
             '</div>'
             '</div>'
         )
