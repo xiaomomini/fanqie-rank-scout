@@ -126,12 +126,18 @@ def load_api():
     return d
 
 
-def load_api_prev():
-    """上一份接口快照 → (日期, {book_id: (read, shelf, title)}, generated_at)。"""
+def load_api_prev(current_at=None):
+    """上一份接口快照 → (日期, {book_id: (read, shelf, title)}, generated_at)。
+
+    按**当前快照所在日期**排除自身，不能按「今天」：快照跨 UTC 日重建时
+    （如 12-01 的快照在 12-02 手动重建），按今天排除会把自身当上一份 →
+    gap=0 被丢弃 → 页面「在读增量」整段消失。
+    """
     if not os.path.isdir(API_HIST):
         return None, {}, None
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d") + ".json"
-    files = sorted(f for f in os.listdir(API_HIST) if f.endswith(".json") and f != today)
+    cur = current_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    self_file = cur[:10] + ".json"
+    files = sorted(f for f in os.listdir(API_HIST) if f.endswith(".json") and f != self_file)
     if not files:
         return None, {}, None
     try:
@@ -499,6 +505,9 @@ code{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radiu
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--body)}
 footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid var(--line2);padding-top:20px;line-height:1.9}
 .note{color:var(--dim2);font-size:12.5px;letter-spacing:-.05px}
+.svc{margin:20px 0 0;padding:12px 15px;border:1px solid var(--line);border-left:2px solid var(--acc);border-radius:8px;background:var(--panel);color:var(--dim);font-size:13px;line-height:1.8;max-width:74ch}
+.svc b{color:var(--fg);font-weight:590}
+.svc .svc-n{color:var(--dim2);font-size:12px}
 
 *::-webkit-scrollbar{width:10px;height:10px}
 *::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:6px}
@@ -544,6 +553,10 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
   <div class="cta">
     <a class="btn primary" href="check.html">查题材可行性</a>
     <a class="btn" href="data/api/latest.json">原始数据</a>
+  </div>
+  <div class="svc">
+    <b>数据订阅（可选）</b>每日 JSON/CSV（10 榜 × TOP50 全量）+ 历史快照（任意两天可回算增量）+ 定制监控（新上榜 / 掉榜 / 单日涨幅超阈值，邮件或 webhook 推送）。199 元/月起，先给 7 天免费样例 · <a href="mailto:xiaomo_mini@foxmail.com">xiaomo_mini@foxmail.com</a><br>
+    <span class="svc-n">这个页面和开源工具是免费的；订阅买的是机器可读的历史数据与主动推送。</span>
   </div>
 </div>
 %(api)s
@@ -644,7 +657,7 @@ def main():
     api = load_api()
     api_html = ""
     if api:
-        api_prev_day, api_prev_idx, api_prev_at = load_api_prev()
+        api_prev_day, api_prev_idx, api_prev_at = load_api_prev(api.get("generated_at"))
         # 同一份快照（或间隔不足 1 小时）不算「日增」：否则页面会把 0 当成一天没涨，
         # 实际是两次构建用了同一个 generated_at（UTC 跨日时会遇到）。
         _g0 = _gap_hours(api.get("generated_at", ""), api_prev_at or "")
