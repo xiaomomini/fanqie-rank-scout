@@ -38,7 +38,10 @@ def fmt(n):
     return f"{n/10000:.1f}万" if abs(n) >= 10000 else f"{n:,}"
 
 
-def hook(g, rate):
+def hook(g, rate, rank=99):
+    if rank == 1: return "今天全站涨得最快的一本"
+    if rank <= 3: return "今天涨幅前五，先看这本"
+
     g = g or ""
     if "悬疑" in g or "灵异" in g: return "适合熬夜，越看越精神"
     if "都市" in g: return "通勤路上能追，不用动脑"
@@ -80,11 +83,12 @@ def build():
           <div class="main">
             <div class="t">{b['title']}</div>
             <div class="m">{b.get('author','')} · {g} · {b.get('chapters','-')} 章</div>
-            <div class="h">{hook(g, b.get('_r'))}</div>
+            <div class="h">{hook(g, b.get('_r'), i)}</div>
           </div>
           <div class="r">
             <div class="d">+{fmt(b['_d'])}</div>
-            <div class="s">24h 在读</div>
+            <div class="go">去读 →</div>
+            <div class="s">24h 增量</div>
           </div>
         </a>""")
     html = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -120,6 +124,7 @@ h1{{font-size:38px;line-height:1.15;margin:14px 0 10px;letter-spacing:-1.1px;fon
 .r{{text-align:right;flex:0 0 auto}}
 .d{{color:var(--up);font-size:14px;font-weight:590;font-variant-numeric:tabular-nums}}
 .s{{color:var(--dim2);font-size:10.5px;letter-spacing:.06em;margin-top:2px}}
+.go{{color:var(--acc2);font-size:11.5px;margin-top:6px}}
 .foot{{margin-top:40px;color:var(--dim2);font-size:12.5px;border-top:1px solid var(--line2);padding-top:16px;line-height:1.9}}
 @media(max-width:760px){{h1{{font-size:28px}}.wrap{{padding:0 14px 60px}}.hero{{padding:34px 0 4px}}}}
 </style></head><body>
