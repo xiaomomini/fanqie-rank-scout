@@ -9,6 +9,7 @@
 输出: docs/g/*.html, docs/sitemap.xml 重建
 """
 import json, os, sys, html, collections
+from urllib.parse import quote
 
 ROOT = "/home/chengxu/projects/fanqie-rank-scout"
 API = f"{ROOT}/docs/data/api/latest.json"
@@ -107,7 +108,7 @@ def main():
                    f"{words:.0f}", f"{per:.0f}", fmt(r.get("read")), esc(r.get("status")))
             )
         others = [x for x, _ in genres if x != g][:14]
-        chips = "".join('<a class="chip" href="./%s.html">%s</a>' % (esc(x), esc(x)) for x in others)
+        chips = "".join('<a class="chip" href="./%s.html">%s</a>' % (esc(quote(x)), esc(x)) for x in others)
         date = (api.get("generated_at") or "")[:10]
         title = f"{g}番茄小说榜单 · 每日更新"
         desc = (f"{g}题材现有 {len(rows)} 本在番茄各榜 TOP50 内，在读中位数 {fmt(med)}，"
@@ -115,7 +116,7 @@ def main():
         page = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{BASE}/g/{esc(g)}.html">
+<link rel="canonical" href="{BASE}/g/{esc(quote(g))}.html">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <style>{CSS}</style></head><body>
 <div class="top"><div class="in"><span class="dot"></span><span class="brand">小墨实验室</span>
@@ -140,7 +141,7 @@ def main():
     items = "".join(
         '<a class="row" href="./%s.html"><div class="main"><div class="t">%s</div>'
         '<div class="m">%d 本在榜 · 在读中位数 %s</div></div>'
-        '<div class="r"><div class="d">→</div></div></a>' % (esc(fn[:-5]), esc(g), n, fmt(med))
+        '<div class="r"><div class="d">→</div></div></a>' % (esc(quote(fn[:-5])), esc(g), n, fmt(med))
         for g, n, med, fn in made
     )
     date = (api.get("generated_at") or "")[:10]
@@ -168,7 +169,7 @@ def main():
 
     # sitemap：首页 + 读者页 + 题材总览 + 每个题材页 + 数据快照
     urls = [f"{BASE}/", f"{BASE}/read.html", f"{BASE}/check.html", f"{BASE}/g/index.html"]
-    urls += [f"{BASE}/g/{g}.html" for g, _, _, _ in made]
+    urls += [f"{BASE}/g/{quote(g)}.html" for g, _, _, _ in made]
     urls.append(f"{BASE}/data/api/latest.json")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     for u in urls:
