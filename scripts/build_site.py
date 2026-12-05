@@ -586,6 +586,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
   <div class="brand"><span class="dot"></span>小墨实验室</div>
   <div class="meta">
     <span>%(day)s</span>
+    <a href="read.html">今天读什么</a>
     <a href="check.html">题材体检</a>
     <a class="hide-s" href="https://github.com/xiaomomini/fanqie-rank-scout">GitHub</a>
   </div>
