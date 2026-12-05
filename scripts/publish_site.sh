@@ -13,6 +13,7 @@ if python3 scripts/needs_api_refresh.py; then
 fi
 
 python3 scripts/build_site.py
+python3 scripts/build_genre_pages.py --quiet
 git add docs
 if git diff --cached --quiet; then
   echo "no change"
