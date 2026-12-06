@@ -587,7 +587,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
   <div class="meta">
     <span>%(day)s</span>
     <a href="read.html">今天读什么</a>
-    <a href="check.html">题材体检</a>
+    <a href="checkup.html">题材体检</a>
     <a class="hide-s" href="https://github.com/xiaomomini/fanqie-rank-scout">GitHub</a>
   </div>
 </div></div>
@@ -598,7 +598,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
   <h1>今天，多少人在读这些书</h1>
   <p class="lede">10 个榜单、每榜 TOP50，按平台名次排列。每本书附 14 天在读、加架率、近期强度——榜单页上没有的几列。</p>
   <div class="cta">
-    <a class="btn primary" href="check.html">查题材可行性</a>
+    <a class="btn primary" href="checkup.html">查题材可行性</a>
     <a class="btn" href="data/api/latest.json">原始数据</a>
   </div>
   <div class="svc">
