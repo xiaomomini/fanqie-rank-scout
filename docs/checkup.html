@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题材体检 · 番茄</title>
+<style>
+  :root{
+    --bg:#0b0c0f; --card:#14161b; --line:#242833; --fg:#f2f4f8;
+    --dim:#9aa4b6; --acc:#7c6cff; --up:#3fb950; --dn:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;padding:28px 18px 60px}
+  .wrap{max-width:680px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:14px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  label{display:block;font-size:13px;color:var(--dim);margin:14px 0 6px}
+  input,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+    background:#0f1115;color:var(--fg);font-size:16px;outline:none}
+  input:focus,select:focus{border-color:var(--acc)}
+  button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:10px;
+    background:var(--acc);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+  button:active{transform:translateY(1px)}
+  .muted{color:var(--dim);font-size:12px}
+  #out{display:none;margin-top:22px}
+  .ctx{font-size:13px;color:var(--dim);margin:0 0 10px}
+  .ctx b{color:var(--fg);font-size:15px}
+  .verdict{font-size:22px;font-weight:800;line-height:1.45;margin:0 0 18px;
+    padding:12px 0 12px 14px;border-left:4px solid var(--acc)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .stat{background:#0f1115;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .stat .k{font-size:12px;color:var(--dim)}
+  .stat .v{font-size:20px;font-weight:700;margin-top:2px}
+  .up{color:var(--up)} .dn{color:var(--dn)}
+  h3{font-size:14px;color:var(--dim);font-weight:600;margin:18px 0 8px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .row:last-child{border:0}
+  .row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .n{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .copy{margin-top:16px;background:transparent;border:1px solid var(--line);color:var(--dim);font-size:13px;padding:10px}
+  .foot{margin-top:26px;color:#5b6475;font-size:12px;text-align:center}
+  a{color:var(--acc);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>题材体检</h1>
+  <div class="sub">输入你在写的书，或选一个题材。10 秒告诉你：这个题材还能不能写。</div>
+
+  <div class="card">
+    <label for="title">书名（选填，自动识别题材）</label>
+    <input id="title" list="titles" placeholder="例如：我在旧厂街造黑科技">
+    <datalist id="titles"></datalist>
+
+    <label for="genre">题材</label>
+    <select id="genre"><option value="">选择题材…</option></select>
+
+    <button id="go">开始体检</button>
+    <div class="muted" id="hint"></div>
+  </div>
+
+  <div id="out">
+    <div class="card">
+      <div class="ctx" id="ctx"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="stats" id="stats"></div>
+      <h3>同题材在榜前 5</h3>
+      <div id="top"></div>
+      <button class="copy" id="copy">复制结论</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    数据：番茄 10 榜 · 每日快照 · <span id="day"></span><br>
+    中位在读 = 该题材在榜作品的典型水位；趋势 = 近 7 天同批书中位变化
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => n >= 10000 ? (n/10000).toFixed(1) + '万' : (n||0).toLocaleString();
+let DATA = null;
+
+fetch('data/checkup.json').then(r => r.json()).then(d => {
+  DATA = d;
+  $('#day').textContent = d.day;
+  const sel = $('#genre');
+  d.genres.slice().sort((a,b)=>a.name.localeCompare(b.name,'zh')).forEach(g => {
+    const o = document.createElement('option');
+    o.value = g.name; o.textContent = `${g.name}（${g.n} 本）`;
+    sel.appendChild(o);
+  });
+  const dl = $('#titles');
+  d.books.slice(0, 300).forEach(b => {
+    const o = document.createElement('option'); o.value = b.title; dl.appendChild(o);
+  });
+}).catch(e => { $('#hint').textContent = '数据加载失败：' + e.message; });
+
+function findBook(t) {
+  if (!t || !DATA) return null;
+  const q = t.trim();
+  return DATA.books.find(b => b.title === q)
+      || DATA.books.find(b => b.title.includes(q))
+      || DATA.books.find(b => q.includes(b.title));
+}
+
+function verdictOf(g) {
+  let score = 0;
+  if (g.trend7_pct >= 5) score += 2; else if (g.trend7_pct <= -5) score -= 2;
+  if (g.median_delta_pct >= 1) score += 1; else if (g.median_delta_pct <= -1) score -= 1;
+  if (g.new_share >= 15) score += 1;   // 新书占比只在明显高时加分，0% 多是在榜书偏老，不扣分
+  if (score >= 2) return {t:'在涨——可以进场，但别跟风写同款', c:'up'};
+  if (score <= -2) return {t:'在退——谨慎进场，先想差异化', c:'dn'};
+  return {t:'持平或分化——靠差异化，别跟风', c:''};
+}
+
+$('#go').onclick = () => {
+  const book = findBook($('#title').value);
+  let genre = $('#genre').value;
+  if (book && book.genres.length) genre = book.genres[0];
+  const g = DATA && DATA.genres.find(x => x.name === genre);
+  if (!g) { $('#hint').textContent = '先选一个题材，或输入榜单里的书名'; return; }
+  $('#hint').textContent = '';
+
+  const v = verdictOf(g);
+  $('#ctx').innerHTML = `题材 <b>${g.name}</b> · ${g.n} 本在榜 · 数据 ${DATA.day}`;
+  $('#verdict').textContent = v.t;
+  $('#verdict').className = 'verdict ' + v.c;
+
+  const s = [
+    ['同题材在榜', g.n + ' 本'],
+    ['中位在读', fmt(g.median_read)],
+    ['近 7 天趋势', (g.trend7_pct>0?'+':'') + g.trend7_pct + '%'],
+    ['新书占比（≤100章）', g.new_share + '%'],
+  ];
+  $('#stats').innerHTML = s.map(([k,val]) => {
+    let cls = '';
+    if (k.includes('趋势')) cls = g.trend7_pct > 0 ? 'up' : (g.trend7_pct < 0 ? 'dn' : '');
+    return `<div class="stat"><div class="k">${k}</div><div class="v ${cls}">${val}</div></div>`;
+  }).join('');
+
+  $('#top').innerHTML = g.top.map((b,i) =>
+    `<div class="row"><span class="t">${i+1}. ${b.title}</span><span class="n">${fmt(b.read)}</span></div>`
+  ).join('');
+
+  const lines = [
+    `【题材体检】${g.name}`,
+    `${v.t}`,
+    `在榜 ${g.n} 本 · 中位在读 ${fmt(g.median_read)} · 7 天 ${g.trend7_pct>0?'+':''}${g.trend7_pct}% · 新书占比 ${g.new_share}%`,
+    book ? `我的书：${book.title}（${fmt(book.read)} 在读）` : '',
+    '数据：番茄 10 榜每日快照',
+  ].filter(Boolean);
+  $('#copy').onclick = () => {
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
+      $('#copy').textContent = '已复制';
+      setTimeout(() => $('#copy').textContent = '复制结论', 1500);
+    });
+  };
+
+  $('#out').style.display = 'block';
+  $('#out').scrollIntoView({behavior:'smooth', block:'start'});
+};
+</script>
+</body>
+</html>
