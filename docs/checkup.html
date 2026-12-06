@@ -109,7 +109,8 @@ function findBook(t) {
 
 function verdictOf(g) {
   let score = 0;
-  if (g.trend7_pct >= 5) score += 2; else if (g.trend7_pct <= -5) score -= 2;
+  const tr = (g.trend7_pct === null || g.trend7_pct === undefined) ? 0 : g.trend7_pct;
+  if (tr >= 5) score += 2; else if (tr <= -5) score -= 2;
   if (g.median_delta_pct >= 1) score += 1; else if (g.median_delta_pct <= -1) score -= 1;
   if (g.new_share >= 15) score += 1;   // 新书占比只在明显高时加分，0% 多是在榜书偏老，不扣分
   if (score >= 2) return {t:'在涨——可以进场，但别跟风写同款', c:'up'};
@@ -133,12 +134,12 @@ $('#go').onclick = () => {
   const s = [
     ['同题材在榜', g.n + ' 本'],
     ['中位在读', fmt(g.median_read)],
-    ['近 7 天趋势', (g.trend7_pct>0?'+':'') + g.trend7_pct + '%'],
+    ['近 7 天趋势', g.trend7_pct === null ? '样本不足' : ((g.trend7_pct>0?'+':'') + g.trend7_pct + '%')],
     ['新书占比（≤100章）', g.new_share + '%'],
   ];
   $('#stats').innerHTML = s.map(([k,val]) => {
     let cls = '';
-    if (k.includes('趋势')) cls = g.trend7_pct > 0 ? 'up' : (g.trend7_pct < 0 ? 'dn' : '');
+    if (k.includes('趋势') && g.trend7_pct !== null) cls = g.trend7_pct > 0 ? 'up' : (g.trend7_pct < 0 ? 'dn' : '');
     return `<div class="stat"><div class="k">${k}</div><div class="v ${cls}">${val}</div></div>`;
   }).join('');
 
@@ -149,7 +150,7 @@ $('#go').onclick = () => {
   const lines = [
     `【题材体检】${g.name}`,
     `${v.t}`,
-    `在榜 ${g.n} 本 · 中位在读 ${fmt(g.median_read)} · 7 天 ${g.trend7_pct>0?'+':''}${g.trend7_pct}% · 新书占比 ${g.new_share}%`,
+    `在榜 ${g.n} 本 · 中位在读 ${fmt(g.median_read)} · 7 天 ${g.trend7_pct === null ? '样本不足' : ((g.trend7_pct>0?'+':'') + g.trend7_pct + '%')} · 新书占比 ${g.new_share}%`,
     book ? `我的书：${book.title}（${fmt(book.read)} 在读）` : '',
     '数据：番茄 10 榜每日快照',
   ].filter(Boolean);

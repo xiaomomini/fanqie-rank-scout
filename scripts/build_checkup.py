@@ -53,16 +53,22 @@ def main():
     old_by_genre = {}
     if len(hist_files) >= 7:
         old = load(os.path.join(API, "history", hist_files[-7]))
-        tmp = defaultdict(list)
+        tmp_old, tmp_new = defaultdict(list), defaultdict(list)
         old_books = old.get("books", {})
         if isinstance(old_books, dict):
-            # history 没有 genres，用今天的书映射回去
+            # 只比较「两天都在榜」的同一批书，避免集合不同造成假趋势
             for bid, v in old_books.items():
                 if not isinstance(v, list) or not v or bid not in books:
                     continue
                 for g in books[bid]["genres"]:
-                    tmp[g].append(v[0])
-        old_by_genre = {g: statistics.median(v) for g, v in tmp.items() if v}
+                    tmp_old[g].append(v[0])
+                    tmp_new[g].append(books[bid]["read"])
+        old_by_genre = {
+            g: statistics.median(tmp_old[g])
+            for g in tmp_old
+            if len(tmp_old[g]) >= 3 and tmp_new.get(g)
+        }
+        same_new = {g: statistics.median(tmp_new[g]) for g in tmp_old if len(tmp_old[g]) >= 3}
 
     by_genre = defaultdict(list)
     for b in books.values():
@@ -77,16 +83,16 @@ def main():
         deltas = [x["delta"] / x["read"] * 100 for x in items if x["read"] > 0]
         new_share = sum(1 for x in items if 0 < x["chapters"] <= 100) / len(items)
         med = statistics.median(reads)
-        trend = 0.0
-        if old_by_genre.get(g):
-            trend = (med - old_by_genre[g]) / old_by_genre[g] * 100
+        trend = None
+        if old_by_genre.get(g) and same_new.get(g):
+            trend = (same_new[g] - old_by_genre[g]) / old_by_genre[g] * 100
         top = sorted(items, key=lambda x: x["read"], reverse=True)[:5]
         genres.append({
             "name": g,
             "n": len(items),
             "median_read": int(med),
             "median_delta_pct": round(statistics.median(deltas), 1) if deltas else 0,
-            "trend7_pct": round(trend, 1),
+            "trend7_pct": None if trend is None else round(trend, 1),
             "new_share": round(new_share * 100, 1),
             "top": [
                 {"title": x["title"], "read": x["read"], "delta": x["delta"],
