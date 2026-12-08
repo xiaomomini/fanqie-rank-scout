@@ -67,10 +67,18 @@ for p in / /health /scout /rank/ /rank/data/latest.json /rank/data/api/latest.js
   curl -s -m 15 -o /dev/null -w "%{http_code} %{size_download}B\n" "$BASE$p"
 done
 
-echo "4/4 页面一致性"
-curl -s -m 15 "$PUBLIC_URL" -o /tmp/rank-mirror.html
+echo "4/4 文件一致性（以 VPS 磁盘为准，公网入口单列）"
 LOCAL_SUM=$(python3 -c "import hashlib;print(hashlib.md5(open('docs/index.html','rb').read()).hexdigest())")
-REMOTE_SUM=$(md5sum /tmp/rank-mirror.html | cut -d' ' -f1)
-echo "  local  $LOCAL_SUM"
-echo "  mirror $REMOTE_SUM"
-[ "$LOCAL_SUM" = "$REMOTE_SUM" ] && echo "  OK 一致" || { echo "  MISMATCH"; exit 1; }
+REMOTE_SUM=$("${SSH[@]}" "md5sum '$REMOTE_DIR/index.html' 2>/dev/null | cut -d' ' -f1")
+echo "  local $LOCAL_SUM"
+echo "  vps   ${REMOTE_SUM:-missing}"
+if [ "$LOCAL_SUM" != "$REMOTE_SUM" ]; then
+  echo "  MISMATCH（rsync 未落地）"
+  exit 1
+fi
+echo "  OK 文件一致"
+
+# 公网入口单独报：CF Always Use HTTPS + 443 由 Xray fallback 接管 → 目前 301→404，
+# 这是入口层问题，不影响上面的同步结论，也不该让本脚本 exit 1。
+PUB_CODE=$(curl -s -m 15 -o /dev/null -w "%{http_code}" "$PUBLIC_URL" || echo "000")
+echo "5/5 公网入口 $PUBLIC_URL -> $PUB_CODE（已知断点：CF 301 → https 443 Xray fallback 404）"
