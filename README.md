@@ -9,11 +9,11 @@
 
 | 你是 | 怎么用 | 要装什么 |
 |---|---|---|
-| 只想看看题材还能不能写 | [**题材体检**](https://xiaomomini.github.io/fanqie-rank-scout/checkup.html)：输入书名或选题材，10 秒出结论 | 不用装，打开就用 |
+| 只想看看题材还能不能写 | [**题材体检**](https://xiaomomini.github.io/fanqie-rank-scout/checkup.html)（[国内镜像](http://47.254.78.206/rank/checkup.html)）：输入书名或选题材，10 秒出结论 | 不用装，打开就用 |
 | 想看完整榜单数据 | [**每日榜单页**](https://xiaomomini.github.io/fanqie-rank-scout/)：10 榜 × TOP50 + 74 个分类中位数 | 不用装 |
 | 想让 AI 帮你查 | `npx skills add xiaomomini/fanqie-rank-scout` | 一条命令 |
 
-国内访问 `github.io` 不通时，用镜像：**http://byaway.cc.cd/rank/**
+国内访问 `github.io` 不通时，用镜像：**http://47.254.78.206/rank/**（体检页 `http://47.254.78.206/rank/checkup.html`）
 
 ## 它回答三个问题
 
