@@ -3,6 +3,7 @@ __pycache__/
 samples/
 var_*.csv
 *.csv
+!docs/data/samples.csv
 
 # E4 free-sample artifacts (generated, attach-only)
 var/e4-sample/

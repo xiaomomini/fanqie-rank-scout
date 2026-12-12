@@ -14,6 +14,7 @@ fi
 
 python3 scripts/build_site.py
 python3 scripts/build_genre_pages.py --quiet
+python3 scripts/export_samples.py --quiet
 python3 scripts/build_checkup.py
 git add docs
 if git diff --cached --quiet; then
