@@ -8,7 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VPS="${VPS:-root@47.254.78.206}"
-KEY="${KEY:-$HOME/.ssh/vps-panel}"
+KEY="${KEY:-$(ls -t "$HOME"/.ssh/vps-panel* 2>/dev/null | grep -v '\.pub$' | head -1)}"
 REMOTE_DIR="${REMOTE_DIR:-/var/www/rank}"
 PUBLIC_URL="${PUBLIC_URL:-http://byaway.cc.cd/rank/}"
 SSH=(ssh -i "$KEY" -o ConnectTimeout=10 -o BatchMode=yes "$VPS")
