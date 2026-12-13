@@ -1,0 +1,6 @@
+file '/home/chengxu/projects/fanqie-rank-scout/demo/build/c01.mp4'
+file '/home/chengxu/projects/fanqie-rank-scout/demo/build/c02.mp4'
+file '/home/chengxu/projects/fanqie-rank-scout/demo/build/c03.mp4'
+file '/home/chengxu/projects/fanqie-rank-scout/demo/build/c04.mp4'
+file '/home/chengxu/projects/fanqie-rank-scout/demo/build/c05.mp4'
+file '/home/chengxu/projects/fanqie-rank-scout/demo/build/c99.mp4'

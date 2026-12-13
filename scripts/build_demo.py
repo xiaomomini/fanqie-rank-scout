@@ -50,19 +50,10 @@ def end_card(path):
     f1, f2, f3 = font(FONT_B, 96), font(FONT_R, 42), font(FONT_R, 34)
     d.text((90, 300), "题材体检", font=f1, fill=(242, 244, 248))
     d.text((90, 440), "输入书名，10 秒知道这个题材还能不能写", font=f2, fill=(154, 166, 187))
-    try:
-        import qrcode
-        qr = qrcode.QRCode(border=2, box_size=10)
-        qr.add_data(URL)
-        qr.make(fit=True)
-        img = qr.make_image(fill_color="black", back_color="white").convert("RGB")
-        img = img.resize((520, 520))
-        im.paste(img, ((W - 520) // 2, 700))
-    except Exception as e:
-        print("qr fail:", e)
-    d.text((90, 1300), "扫码打开", font=f3, fill=(154, 166, 187))
-    d.text((90, 1360), "xiaomomini.github.io/fanqie-rank-scout", font=f3, fill=(124, 108, 255))
-    d.text((90, 1420), "/checkup.html", font=f3, fill=(124, 108, 255))
+    # 抖音对二维码敏感：片尾改为搜索关键词，不放 QR
+    d.text((90, 760), "抖音 / 小红书", font=f3, fill=(154, 166, 187))
+    d.text((90, 820), "搜索：题材体检", font=font(FONT_B, 72), fill=(124, 108, 255))
+    d.text((90, 960), "免费 · 每天更新", font=f3, fill=(154, 166, 187))
     im.save(path)
 
 
