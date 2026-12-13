@@ -608,7 +608,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
   <div class="svc">
     <b>给工具作者</b>全量 JSON/CSV 与每日历史快照（10 榜 × TOP50，含 24h 增量与掉榜）可直接接进你的工具，开源项目免费。需要定制监控或私有部署，来信说明用途与频率：<a href="mailto:xiaomo_mini@foxmail.com?subject=数据接入">xiaomo_mini@foxmail.com</a><br>
     <span class="svc-n">只有平台公开展示的计数（在读、书架、评分、字数），不含正文。</span><br>
-    <span class="svc-n">先看样例：<a href="data/samples.csv">samples.csv</a>（180 行真实在榜书）· <a href="data/samples.json">samples.json</a>（同款 JSON，含 sha256 前 12 位）</span>
+    <span class="svc-n">先看样例：<a href="data/samples.csv">data/samples.csv</a>（180 行真实在榜书）· <a href="data/samples.json">data/samples.json</a>（同款 JSON，含 sha256 前 12 位）</span>
   </div>
 </div>
 %(api)s
