@@ -159,10 +159,19 @@ $('#go').onclick = () => {
       `7天变化：${d === null ? '样本不足' : (d > 0 ? '+' : '') + fmt(Math.abs(d)) + (d > 0 ? ' ↑' : d < 0 ? ' ↓' : '')}`,
       `在同题材池子：第 ${book.rank ?? '?'} 名 / 共 ${g.n} 本在榜`, 
     ];
+    // 一句话判断（从三个数字推，不拍脑袋）
+    let judge;
+    if (ratio === null) judge = '样本不足';
+    else if (ratio >= 3 && d !== null && d > 0) judge = '远超中位、还在涨——同类里的头部件';
+    else if (ratio >= 3 && d !== null && d < 0) judge = '远超中位但在回落——头部在退';
+    else if (ratio >= 1 && d !== null && d > 0) judge = '高于中位、还在涨——中上水位';
+    else if (ratio >= 1) judge = '高于中位，但近 7 天在跌';
+    else judge = '低于中位——同类里偏后，先改差异化再看';
     const el = document.createElement('div');
     el.className = 'stats';
     el.style.marginBottom = '14px';
-    el.innerHTML = lines2.map(x => `<div class="stat" style="grid-column:1/-1"><div class="k">${x}</div></div>`).join('');
+    el.innerHTML = `<div class="verdict" style="grid-column:1/-1;font-size:17px;padding:8px 0 8px 12px">${judge}</div>` +
+      lines2.map(x => `<div class="stat" style="grid-column:1/-1"><div class="k">${x}</div></div>`).join('');
     $('#stats').parentNode.insertBefore(el, $('#stats').nextSibling);
   }
 
