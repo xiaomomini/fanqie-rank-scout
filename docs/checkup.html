@@ -143,7 +143,7 @@ $('#go').onclick = () => {
   const s = [
     ['同题材在榜', g.n + ' 本'],
     ['中位在读', fmt(g.median_read)],
-    ['近 7 天趋势', g.trend7_pct === null ? '样本不足' : ((g.trend7_pct>0?'+':'') + g.trend7_pct + '%')],
+    [`近 ${DATA.trend_days||7} 天趋势`, g.trend7_pct === null ? '样本不足' : ((g.trend7_pct>0?'+':'') + g.trend7_pct + '%')],
     ['新书占比（≤100章）', g.new_share + '%'],
   ];
   $('#stats').innerHTML = s.map(([k,val]) => {
