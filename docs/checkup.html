@@ -163,7 +163,7 @@ $('#go').onclick = () => {
     const d = book.delta === null || book.delta === undefined ? null : book.delta;
     const lines2 = [
       `比同题材中位：${ratio === null ? '—' : (ratio >= 1 ? '高' : '低') + ' ' + ratio.toFixed(2) + ' 倍'}（你 ${fmt(book.read)} / 中位 ${fmt(g.median_read)}）`,
-      `7天变化：${d === null ? '样本不足' : (d > 0 ? '+' : '') + fmt(Math.abs(d)) + (d > 0 ? ' ↑' : d < 0 ? ' ↓' : '')}`,
+      `${(DATA.delta_days||'')}天变化：${d === null ? '样本不足' : (d > 0 ? '+' : '') + fmt(Math.abs(d)) + (d > 0 ? ' ↑' : d < 0 ? ' ↓' : '')}`,
       `在同题材池子：第 ${book.rank ?? '?'} 名 / 共 ${g.n} 本在榜`, 
     ];
     // 一句话判断（从三个数字推，不拍脑袋）
