@@ -28,10 +28,18 @@ def main():
         f for f in os.listdir(os.path.join(API, "history")) if f.endswith(".json")
     )
     prev = {}
+    delta_days = 0
     if len(hist_files) >= 2:
         h = load(os.path.join(API, "history", hist_files[-2]))
         if isinstance(h.get("books"), dict):
             prev = {k: v[0] for k, v in h["books"].items() if isinstance(v, list) and v}
+        try:
+            from datetime import date as _date
+            d_prev = _date.fromisoformat(hist_files[-2][:10])
+            d_cur = _date.fromisoformat(day[:10])
+            delta_days = (d_cur - d_prev).days
+        except Exception:
+            delta_days = 0
 
     books = {}
     for b in latest["boards"]:
@@ -105,6 +113,7 @@ def main():
     payload = {
         "generated_at": latest["generated_at"],
         "day": day,
+        "delta_days": delta_days,
         "total_books": len(books),
         "genres": genres,
         "books": sorted(books.values(), key=lambda x: x["read"], reverse=True),
