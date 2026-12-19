@@ -57,10 +57,28 @@ def main():
                 "delta": (r.get("read") or 0) - prev.get(r["id"], r.get("read") or 0),
             }
 
-    # 7 天前的中位数（用于趋势）
+    # 7 天前的中位数（用于趋势）—— 按日期找「7 天前」，找不到就找最接近的那份
     old_by_genre = {}
-    if len(hist_files) >= 7:
-        old = load(os.path.join(API, "history", hist_files[-7]))
+    trend_days = None
+    _hist = [f for f in hist_files if f[:-5] <= day]
+    _picked = None
+    try:
+        from datetime import date as _d2
+        _today = _d2.fromisoformat(day)
+        for f in _hist:
+            try:
+                dd = _d2.fromisoformat(f[:10])
+            except Exception:
+                continue
+            if ( _today - dd ).days >= 7:
+                _picked = f  # 取最晚的 7 天之前那份
+                trend_days = (_today - dd).days
+    except Exception:
+        pass
+    if _picked is None and len(_hist) >= 7:
+        _picked = _hist[-7]
+    if _picked:
+        old = load(os.path.join(API, "history", _picked))
         tmp_old, tmp_new = defaultdict(list), defaultdict(list)
         old_books = old.get("books", {})
         if isinstance(old_books, dict):
@@ -114,6 +132,7 @@ def main():
         "generated_at": latest["generated_at"],
         "day": day,
         "delta_days": delta_days,
+        "trend_days": trend_days,
         "total_books": len(books),
         "genres": genres,
         "books": sorted(books.values(), key=lambda x: x["read"], reverse=True),
