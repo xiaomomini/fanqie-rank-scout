@@ -133,6 +133,7 @@ def main():
         "day": day,
         "delta_days": delta_days,
         "trend_days": trend_days,
+        "_schema": "https://github.com/xiaomomini/fanqie-rank-scout/blob/main/docs/data/SCHEMA.md",
         "total_books": len(books),
         "genres": genres,
         "books": sorted(books.values(), key=lambda x: x["read"], reverse=True),
