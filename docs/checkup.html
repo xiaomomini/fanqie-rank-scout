@@ -82,7 +82,7 @@
 
   <div class="foot">
     数据：番茄 10 榜 · 每日快照 · <span id="day"></span><br>
-    中位在读 = 该题材在榜作品的典型水位；趋势 = 近 7 天同批书中位变化<br>
+    中位在读 = 该题材在榜作品的典型水位；趋势 = 近 <span id='td'>7</span> 天同批书中位变化<br>
     这份数字是免费的。想要「这本书该改哪儿」的书面判断 →
     <a href="mailto:xiaomo_mini@foxmail.com?subject=题材体检追问&body=书名或题材%3A%0A现在写到第几章%3A%0A">发一封邮件</a>
   </div>
@@ -96,6 +96,7 @@ let DATA = null;
 fetch('data/checkup.json').then(r => r.json()).then(d => {
   DATA = d;
   $('#day').textContent = d.day;
+  if (d.trend_days) { const td=document.getElementById('td'); if (td) td.textContent = d.trend_days; }
   const sel = $('#genre');
   d.genres.slice().sort((a,b)=>a.name.localeCompare(b.name,'zh')).forEach(g => {
     const o = document.createElement('option');
@@ -172,7 +173,7 @@ $('#go').onclick = () => {
     else if (ratio >= 3 && d !== null && d > 0) judge = '远超中位、还在涨——同类里的头部件';
     else if (ratio >= 3 && d !== null && d < 0) judge = '远超中位但在回落——头部在退';
     else if (ratio >= 1 && d !== null && d > 0) judge = '高于中位、还在涨——中上水位';
-    else if (ratio >= 1) judge = '高于中位，但近 7 天在跌';
+    else if (ratio >= 1) judge = '高于中位，但近 ' + (DATA.trend_days||7) + ' 天在跌';
     else judge = '低于中位——同类里偏后，先改差异化再看';
     const el = document.createElement('div');
     el.className = 'stats';
@@ -185,7 +186,7 @@ $('#go').onclick = () => {
   const lines = [
     `【题材体检】${g.name}`,
     `${v.t}`,
-    `在榜 ${g.n} 本 · 中位在读 ${fmt(g.median_read)} · 7 天 ${g.trend7_pct === null ? '样本不足' : ((g.trend7_pct>0?'+':'') + g.trend7_pct + '%')} · 新书占比 ${g.new_share}%`,
+    `在榜 ${g.n} 本 · 中位在读 ${fmt(g.median_read)} · ${(DATA.trend_days||7)} 天 ${g.trend7_pct === null ? '样本不足' : ((g.trend7_pct>0?'+':'') + g.trend7_pct + '%')} · 新书占比 ${g.new_share}%`,
     book ? `我的书：${book.title}（${fmt(book.read)} 在读）` : '',
     '数据：番茄 10 榜每日快照',
   ].filter(Boolean);
