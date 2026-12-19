@@ -150,6 +150,22 @@ $('#go').onclick = () => {
     `<div class="row"><span class="t">${i+1}. ${b.title}</span><span class="n">${fmt(b.read)}</span></div>`
   ).join('');
 
+  // 我的书诊断：与同题材中位比、7天变化、在榜名次
+  if (book) {
+    const ratio = g.median_read ? book.read / g.median_read : null;
+    const d = book.delta === null || book.delta === undefined ? null : book.delta;
+    const lines2 = [
+      `比同题材中位：${ratio === null ? '—' : (ratio >= 1 ? '高' : '低') + ' ' + ratio.toFixed(2) + ' 倍'}（你 ${fmt(book.read)} / 中位 ${fmt(g.median_read)}）`,
+      `7天变化：${d === null ? '样本不足' : (d > 0 ? '+' : '') + fmt(Math.abs(d)) + (d > 0 ? ' ↑' : d < 0 ? ' ↓' : '')}`,
+      `在同题材池子：第 ${book.rank ?? '?'} 名 / 共 ${g.n} 本在榜`, 
+    ];
+    const el = document.createElement('div');
+    el.className = 'stats';
+    el.style.marginBottom = '14px';
+    el.innerHTML = lines2.map(x => `<div class="stat" style="grid-column:1/-1"><div class="k">${x}</div></div>`).join('');
+    $('#stats').parentNode.insertBefore(el, $('#stats').nextSibling);
+  }
+
   const lines = [
     `【题材体检】${g.name}`,
     `${v.t}`,
