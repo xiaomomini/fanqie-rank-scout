@@ -146,9 +146,10 @@ $('#go').onclick = () => {
     return `<div class="stat"><div class="k">${k}</div><div class="v ${cls}">${val}</div></div>`;
   }).join('');
 
-  $('#top').innerHTML = g.top.map((b,i) =>
-    `<div class="row"><span class="t">${i+1}. ${b.title}</span><span class="n">${fmt(b.read)}</span></div>`
-  ).join('');
+  $('#top').innerHTML = g.top.map((b,i) => {
+    const dd = (b.delta === null || b.delta === undefined) ? '' : (b.delta > 0 ? ' ↑' : b.delta < 0 ? ' ↓' : '');
+    return `<div class="row"><span class="t">${i+1}. ${b.title}${dd}</span><span class="n">${fmt(b.read)}</span></div>`;
+  }).join('');
 
   // 我的书诊断：与同题材中位比、7天变化、在榜名次
   if (book) {
