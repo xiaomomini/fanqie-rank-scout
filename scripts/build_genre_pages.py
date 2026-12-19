@@ -168,7 +168,7 @@ def main():
             os.remove(os.path.join(OUTDIR, f))
 
     # sitemap：首页 + 读者页 + 题材总览 + 每个题材页 + 数据快照
-    urls = [f"{BASE}/", f"{BASE}/read.html", f"{BASE}/check.html", f"{BASE}/g/index.html"]
+    urls = [f"{BASE}/", f"{BASE}/read.html", f"{BASE}/check.html", f"{BASE}/checkup.html", f"{BASE}/g/index.html"]
     urls += [f"{BASE}/g/{quote(g)}.html" for g, _, _, _ in made]
     urls.append(f"{BASE}/data/api/latest.json")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
