@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:22:28Z",
+ "generated_at": "2026-12-20T20:23:09Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -611,15 +611,15 @@
     },
     {
      "category": "都市修真",
-     "median_read": 257500,
-     "sum_read": 3012000,
+     "median_read": 256500,
+     "sum_read": 3010000,
      "top_read": 556000,
-     "delta": -9500
+     "delta": -10500
     },
     {
      "category": "抗战谍战",
      "median_read": 215000,
-     "sum_read": 2215000,
+     "sum_read": 2227000,
      "top_read": 339000,
      "delta": 3000
     },
@@ -722,7 +722,7 @@
     {
      "category": "西方奇幻",
      "median_read": 98500,
-     "sum_read": 1229000,
+     "sum_read": 1237000,
      "top_read": 280000,
      "delta": -37000
     },
@@ -757,7 +757,7 @@
     {
      "category": "传统玄幻",
      "median_read": 56000,
-     "sum_read": 804000,
+     "sum_read": 803000,
      "top_read": 196000,
      "delta": -3000
     },
@@ -838,10 +838,10 @@
     },
     {
      "category": "青春甜宠",
-     "median_read": 173500,
-     "sum_read": 2074000,
+     "median_read": 172500,
+     "sum_read": 2067000,
      "top_read": 366000,
-     "delta": 3000
+     "delta": 2000
     },
     {
      "category": "种田",
