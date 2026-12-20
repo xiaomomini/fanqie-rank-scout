@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:34:13Z",
+ "generated_at": "2026-12-20T20:35:16Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -535,16 +535,16 @@
     {
      "category": "都市日常",
      "median_read": 465000,
-     "sum_read": 5327000,
+     "sum_read": 5373000,
      "top_read": 797000,
      "delta": 0
     },
     {
      "category": "科幻末世",
-     "median_read": 425000,
-     "sum_read": 5264000,
+     "median_read": 427500,
+     "sum_read": 5269000,
      "top_read": 1098000,
-     "delta": -1500
+     "delta": 1000
     },
     {
      "category": "玄幻脑洞",
@@ -589,17 +589,17 @@
      "delta": -3500
     },
     {
+     "category": "悬疑灵异",
+     "median_read": 272000,
+     "sum_read": 3958000,
+     "top_read": 826000,
+     "delta": 4000
+    },
+    {
      "category": "动漫衍生",
      "median_read": 270500,
      "sum_read": 2900000,
      "top_read": 441000,
-     "delta": 0
-    },
-    {
-     "category": "悬疑灵异",
-     "median_read": 268000,
-     "sum_read": 3950000,
-     "top_read": 826000,
      "delta": 0
     },
     {
@@ -722,7 +722,7 @@
     {
      "category": "西方奇幻",
      "median_read": 98500,
-     "sum_read": 1229000,
+     "sum_read": 1237000,
      "top_read": 280000,
      "delta": -37000
     },
@@ -1005,7 +1005,7 @@
     {
      "category": "悬疑脑洞",
      "median_read": 45000,
-     "sum_read": 550000,
+     "sum_read": 553000,
      "top_read": 125000,
      "delta": 1500
     },
@@ -1033,7 +1033,7 @@
     {
      "category": "女频悬疑",
      "median_read": 17000,
-     "sum_read": 239000,
+     "sum_read": 238000,
      "top_read": 69000,
      "delta": -500
     },
