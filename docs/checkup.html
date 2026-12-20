@@ -133,7 +133,7 @@ function verdictOf(g) {
 $('#go').onclick = () => {
   const book = findBook($('#title').value);
   let genre = $('#genre').value;
-  if (book && book.genres.length) genre = book.genres[0];
+  if (book && book.genres.length) genre = (book.genres.find(x => DATA.genres.some(g => g.name === x)) || book.genres[0]);
   const g = DATA && DATA.genres.find(x => x.name === genre);
   if (!g) { $('#hint').textContent = '先选一个题材，或输入榜单里的书名'; return; }
   $('#hint').textContent = '';
