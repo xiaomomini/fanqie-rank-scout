@@ -167,7 +167,7 @@ $('#go').onclick = () => {
     const lines2 = [
       `比同题材中位：${ratio === null ? '—' : (ratio >= 1 ? '高' : '低') + ' ' + ratio.toFixed(2) + ' 倍'}（你 ${fmt(book.read)} / 中位 ${fmt(g.median_read)}）`,
       `${(DATA.delta_days||'')}天变化：${d === null ? '样本不足' : (d > 0 ? '+' : '') + fmt(Math.abs(d)) + (d > 0 ? ' ↑' : d < 0 ? ' ↓' : '')}`,
-      `在同题材池子：第 ${book.rank ?? '?'} 名 / 共 ${g.n} 本在榜`,
+      `在「${book.board||'榜单'}」：第 ${book.rank ?? '?'} 名（同题材在榜共 ${g.n} 本）`,
       `每章在读：${book.chapters ? Math.round(book.read / book.chapters).toLocaleString() : '—'}（${book.chapters ?? '?'} 章）`,
     ];
     // 一句话判断（从三个数字推，不拍脑袋）
