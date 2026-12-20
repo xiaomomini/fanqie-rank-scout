@@ -15,6 +15,8 @@
 
 国内访问 `github.io` 不通时，用镜像 http://47.254.78.206/rank/ （体检页 `http://47.254.78.206/rank/checkup.html`）
 
+**DSH（DeepSeek Harness）用户**：把本仓库 `.dsh/skills/fanqie-rank-scan/` 整个目录复制到 `~/.dsh/skills/` 即可（`cp -r .dsh/skills/fanqie-rank-scan ~/.dsh/skills/`）。DSH 会扫 `<project>/.dsh/skills`（rank 100）和 `~/.dsh/skills`（rank 400）、`~/.agents/skills`（rank 500），顶层 `<name>/SKILL.md` 是它的 skill 格式（frontmatter 含 `whenToUse`）；项目 root 里直接跑也会被发现。其它 agent 照旧 `npx skills add`。
+
 **支持这个项目**：[爱发电 · 小墨实验室](https://afdian.com/a/xiaomo-lab) —— 每日题材订阅（5 元/月）。免费的东西不变：榜单、体检、数据 JSON 照旧公开。
 
 ## 它回答三个问题
