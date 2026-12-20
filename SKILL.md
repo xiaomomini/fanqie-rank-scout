@@ -19,7 +19,7 @@ metadata:
 
 1. **每日快照 JSON（最快，带榜单页没有的列）**
    `https://xiaomomini.github.io/fanqie-rank-scout/data/api/latest.json`
-   11 个榜单 × TOP50；每本字段：`id` `title` `author` `read`（14 天在读） `read_all`（累计人次） `shelf`（14 天书架） `shelf_hist`（累计加书架） `listen` `words` `score` `status` `chapters` `last_ch` `last_at` `tags` `genres` `rank`。
+   11 个榜单 × TOP50；每本字段：`id` `title` `author` `read`（14 天在读） `read_all`（累计人次） `shelf`（14 天书架） `shelf_hist`（累计加书架） `listen` `words` `score` `status` `chapters` `last_ch` `last_at` `tags` `genres` `rank` `delta_read`（24h 在读变化：正=涨，0=没变/没对上昨天，可直接按它找「正在涨的」）。
    轻量版（70KB）：`data/api/latest.min.json`，只有 `id title read chapters rank genres`。
    `data/api/delta.json` 给 `gap_hours` + `up` / `down` / `dropped`（有两份快照后才有）。
    国内打不开 `github.io` 时用镜像 `http://47.254.78.206/rank/data/api/latest.json`。

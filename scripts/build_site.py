@@ -755,6 +755,14 @@ def main():
         if api_prev_idx:
             pay = delta_payload(api, api_prev_idx)
             gap = _gap_hours(api["generated_at"], api_prev_at or "")
+            # 把 24h 增量直接写进 latest.json 每行（delta_read）—— 客户端只拉 latest 也能看到变化
+            _dm = {x["id"]: x["delta"] for x in pay["up"] + pay["down"]}
+            for _b in api.get("boards", []):
+                for _r in _b.get("rows", []):
+                    if _r.get("id"):
+                        _r["delta_read"] = _dm.get(_r["id"], 0)
+            with open(os.path.join(DATA, "api", "latest.json"), "w", encoding="utf-8") as fh:
+                json.dump(api, fh, ensure_ascii=False)
             with open(os.path.join(DATA, "api", "delta.json"), "w", encoding="utf-8") as fh:
                 json.dump({"generated_at": api["generated_at"],
                            "prev_generated_at": api_prev_at,
