@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T19:39:50Z",
+ "generated_at": "2026-12-20T19:41:31Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -244,12 +244,12 @@
      "rank": 10,
      "title": "???旅宣传，?拍盗笔???约",
      "author": "夏洛啊",
-     "read_text": "13.9万",
+     "read_text": "16.5万",
      "status": "连载中",
      "last_chapter": "第69章 考勤和作业，怎么同时来了",
      "last_update": "2026-12-20 23:55",
      "word_count_wan": null,
-     "read_num": 139000,
+     "read_num": 165000,
      "ratio": null
     }
    ]
@@ -400,12 +400,12 @@
      "rank": 2,
      "title": "艳寡",
      "author": "落梅横笛",
-     "read_text": "19.4万",
+     "read_text": "19.9万",
      "status": "连载中",
      "last_chapter": "第98章 暗记",
      "last_update": "2026-12-20 07:06",
      "word_count_wan": null,
-     "read_num": 194000,
+     "read_num": 199000,
      "ratio": null
     },
     {
@@ -605,7 +605,7 @@
     {
      "category": "都市种田",
      "median_read": 263000,
-     "sum_read": 2764000,
+     "sum_read": 2768000,
      "top_read": 366000,
      "delta": -2000
     },
@@ -640,7 +640,7 @@
     {
      "category": "战神赘婿",
      "median_read": 123000,
-     "sum_read": 1466000,
+     "sum_read": 1465000,
      "top_read": 217000,
      "delta": -11000
     }
@@ -649,6 +649,13 @@
   {
    "board": "男频新书榜",
    "rows": [
+    {
+     "category": "都市高武",
+     "median_read": 228000,
+     "sum_read": 2868000,
+     "top_read": 788000,
+     "delta": -8500
+    },
     {
      "category": "都市脑洞",
      "median_read": 209000,
@@ -701,7 +708,7 @@
     {
      "category": "悬疑脑洞",
      "median_read": 112500,
-     "sum_read": 1314000,
+     "sum_read": 1311000,
      "top_read": 203000,
      "delta": 5000
     },
@@ -755,6 +762,13 @@
      "delta": -3000
     },
     {
+     "category": "都市修真",
+     "median_read": 47500,
+     "sum_read": 693000,
+     "top_read": 211000,
+     "delta": -1000
+    },
+    {
      "category": "悬疑灵异",
      "median_read": 24500,
      "sum_read": 308000,
@@ -783,7 +797,7 @@
     {
      "category": "年代",
      "median_read": 307500,
-     "sum_read": 3145000,
+     "sum_read": 3137000,
      "top_read": 364000,
      "delta": 2000
     },
@@ -797,14 +811,14 @@
     {
      "category": "宫斗宅斗",
      "median_read": 258000,
-     "sum_read": 3014000,
+     "sum_read": 3013000,
      "top_read": 578000,
      "delta": 0
     },
     {
      "category": "玄幻言情",
      "median_read": 210500,
-     "sum_read": 2337000,
+     "sum_read": 2325000,
      "top_read": 368000,
      "delta": 1500
     },
@@ -888,7 +902,7 @@
     {
      "category": "女频悬疑",
      "median_read": 79000,
-     "sum_read": 838000,
+     "sum_read": 837000,
      "top_read": 155000,
      "delta": 0
     },
@@ -976,15 +990,22 @@
     },
     {
      "category": "星光璀璨",
-     "median_read": 53000,
-     "sum_read": 663000,
+     "median_read": 52500,
+     "sum_read": 659000,
      "top_read": 199000,
-     "delta": 1000
+     "delta": 500
+    },
+    {
+     "category": "玄幻言情",
+     "median_read": 50000,
+     "sum_read": 919000,
+     "top_read": 270000,
+     "delta": -29000
     },
     {
      "category": "悬疑脑洞",
      "median_read": 45000,
-     "sum_read": 547000,
+     "sum_read": 553000,
      "top_read": 125000,
      "delta": 1500
     },
@@ -998,7 +1019,7 @@
     {
      "category": "古风世情",
      "median_read": 33000,
-     "sum_read": 865000,
+     "sum_read": 860000,
      "top_read": 324000,
      "delta": -1500
     },
