@@ -429,7 +429,8 @@ def render(data, api_html=""):
             '<div class="pay-k">订阅 · 每日定制选题</div>'
             '<div class="pay-t">5 元 / 月</div>'
             '<div class="pay-d">每天一封：<b>你这个题材</b>里正在涨、加架率高、你还没推过的 3 本书，各带一句口播角度。退订回邮件即可。</div>'
-            '<div class="pay-s"><a href="%s" target="_blank" rel="noopener">在爱发电订阅 →</a></div>'
+            '<div class="pay-s"><a href="%s" target="_blank" rel="noopener">在爱发电订阅 →</a>'
+            ' · 订阅时在爱发电的「留言」里写 2–3 个题材 + 你的邮箱（发到哪）</div>'
             '</div>'
             '</div>'
         ) % esc(afdian_url)
