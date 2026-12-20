@@ -37,6 +37,9 @@ python3 - "$TMP" "$OUT" <<'PY'
 import json, os, sys
 src, dst = sys.argv[1], sys.argv[2]
 d = json.load(open(src, encoding="utf-8"))
+# 署名：这份数据是谁给的（给拿到 json 的程序用户一个找回来的路）
+d["homepage"] = "http://47.254.78.206/rank/"
+d["repo"] = "https://github.com/xiaomomini/fanqie-rank-scout"
 boards = d.get("boards") or []
 rows = sum(len(b.get("rows") or []) for b in boards)
 if len(boards) < 8 or rows < 200:
