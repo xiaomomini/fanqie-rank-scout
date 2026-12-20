@@ -135,7 +135,14 @@ $('#go').onclick = () => {
   let genre = $('#genre').value;
   if (book && book.genres.length) genre = (book.genres.find(x => DATA.genres.some(g => g.name === x)) || book.genres[0]);
   const g = DATA && DATA.genres.find(x => x.name === genre);
-  if (!g) { $('#hint').textContent = '先选一个题材，或输入榜单里的书名'; return; }
+  if (!g) {
+    const q = ($('#title').value || '').trim();
+    $('#hint').textContent = q
+      ? `没在 ${DATA.day} 的榜单里找到「${q}」（共 ${DATA.books.length} 本）——换个书名，或直接选一个题材`
+      : '先选一个题材，或输入榜单里的书名';
+    $('#out').style.display = 'none';
+    return;
+  }
   $('#hint').textContent = '';
 
   const v = verdictOf(g);
