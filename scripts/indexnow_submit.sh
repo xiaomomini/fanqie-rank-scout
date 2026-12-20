@@ -12,3 +12,12 @@ code=$(curl -s -o /dev/null -w '%{http_code}' -m 15 -X POST "https://api.indexno
   -d "{\"host\":\"47.254.78.206\",\"key\":\"$KEY\",\"keyLocation\":\"$BASE/$KEY.txt\",\"urlList\":[$URLS]}")
 echo "indexnow submit -> $code"
 [ "$code" = "200" ] || [ "$code" = "202" ]
+
+# 也给 github.io 提交（host 不同，需各自 keyLocation）
+GKEY=$(basename "$(ls docs/*.txt 2>/dev/null | grep -E 'docs/[0-9a-f]{32}\.txt$' | head -1)" .txt)
+GBASE="https://xiaomomini.github.io/fanqie-rank-scout"
+GURLS="\"$GBASE/\",\"$GBASE/checkup.html\",\"$GBASE/read.html\""
+gcode=$(curl -s -o /dev/null -w '%{http_code}' -m 15 -X POST "https://api.indexnow.org/indexnow" \
+  -H "Content-Type: application/json; charset=utf-8" \
+  -d "{\"host\":\"xiaomomini.github.io\",\"key\":\"$GKEY\",\"keyLocation\":\"$GBASE/$GKEY.txt\",\"urlList\":[$GURLS]}")
+echo "indexnow submit github.io -> $gcode"
