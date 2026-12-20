@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>数据接口 · fanqie-rank-scout</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{background:#08090a;color:#d0d6e0;font:15px/1.7 -apple-system,'PingFang SC',sans-serif;max-width:720px;margin:40px auto;padding:0 16px}
+a{color:#7170ff}code{background:#161a22;padding:2px 6px;border-radius:4px;color:#e6edf3}</style></head>
+<body><h1>番茄榜单 · 数据接口</h1>
+<p>每天 UTC 02:00 / 10:00 左右更新。全部 JSON，无需登录。</p>
+<ul>
+<li><a href="latest.json"><code>latest.json</code></a> — 10 榜 × TOP50 精确字段（在读/加书架/章节/名次）</li>
+<li><a href="delta.json"><code>delta.json</code></a> — 与上一日对比：涨跌、掉榜</li>
+<li><a href="history/"><code>history/</code></a> — 每日历史快照（按日期，如 <code>2026-12-20.json</code>）</li>
+</ul>
+<p>字段口径见 <a href="../SCHEMA.md">SCHEMA.md</a>。机器读：<a href="latest.json">latest.json</a></p>
+<p style="color:#62666d;font-size:13px">其它接口：<a href="../checkup.json">../checkup.json</a>（题材体检聚合）、<a href="../latest.json">../latest.json</a>（分类热度）</p>
+</body></html>
