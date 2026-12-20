@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T19:37:25Z",
+ "generated_at": "2026-12-20T19:39:50Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -400,12 +400,12 @@
      "rank": 2,
      "title": "艳寡",
      "author": "落梅横笛",
-     "read_text": "19.9万",
+     "read_text": "19.4万",
      "status": "连载中",
      "last_chapter": "第98章 暗记",
      "last_update": "2026-12-20 07:06",
      "word_count_wan": null,
-     "read_num": 199000,
+     "read_num": 194000,
      "ratio": null
     },
     {
@@ -650,13 +650,6 @@
    "board": "男频新书榜",
    "rows": [
     {
-     "category": "都市高武",
-     "median_read": 228000,
-     "sum_read": 2868000,
-     "top_read": 788000,
-     "delta": -8500
-    },
-    {
      "category": "都市脑洞",
      "median_read": 209000,
      "sum_read": 2567000,
@@ -762,13 +755,6 @@
      "delta": -3000
     },
     {
-     "category": "都市修真",
-     "median_read": 47500,
-     "sum_read": 693000,
-     "top_read": 211000,
-     "delta": -1000
-    },
-    {
      "category": "悬疑灵异",
      "median_read": 24500,
      "sum_read": 308000,
@@ -811,7 +797,7 @@
     {
      "category": "宫斗宅斗",
      "median_read": 258000,
-     "sum_read": 3013000,
+     "sum_read": 3014000,
      "top_read": 578000,
      "delta": 0
     },
@@ -902,16 +888,16 @@
     {
      "category": "女频悬疑",
      "median_read": 79000,
-     "sum_read": 839000,
+     "sum_read": 838000,
      "top_read": 155000,
      "delta": 0
     },
     {
      "category": "民国言情",
-     "median_read": 62500,
-     "sum_read": 604000,
+     "median_read": 63000,
+     "sum_read": 605000,
      "top_read": 102000,
-     "delta": -2500
+     "delta": -2000
     }
    ]
   },
@@ -949,7 +935,7 @@
     {
      "category": "现言脑洞",
      "median_read": 103000,
-     "sum_read": 1769000,
+     "sum_read": 1766000,
      "top_read": 491000,
      "delta": -8500
     },
@@ -996,16 +982,9 @@
      "delta": 1000
     },
     {
-     "category": "玄幻言情",
-     "median_read": 50000,
-     "sum_read": 919000,
-     "top_read": 270000,
-     "delta": -29000
-    },
-    {
      "category": "悬疑脑洞",
      "median_read": 45000,
-     "sum_read": 553000,
+     "sum_read": 547000,
      "top_read": 125000,
      "delta": 1500
     },
@@ -1019,7 +998,7 @@
     {
      "category": "古风世情",
      "median_read": 33000,
-     "sum_read": 860000,
+     "sum_read": 865000,
      "top_read": 324000,
      "delta": -1500
     },
