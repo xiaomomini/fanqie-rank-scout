@@ -29,7 +29,7 @@
 
 - **[题材体检](https://xiaomomini.github.io/fanqie-rank-scout/checkup.html)** —— 输入书名或题材，一句话结论 + 四个数字（在榜数 / 中位在读 / 7 天趋势 / 新书占比）。附 32 秒演示视频。
 - **[每日榜单](https://xiaomomini.github.io/fanqie-rank-scout/)** —— 11 个榜单各 TOP50（推荐/新书/阅读/追更/黑马/完本/巅峰/口碑/听书/短篇/精品小说）+ 74 个分类的在读中位数，每天刷新。
-- **机器可读**：`/data/latest.json`（分类热度）、`/data/api/latest.json`（11 榜精确字段）、`/data/api/delta.json`（24h 涨跌与掉榜）、`/data/checkup.json`（题材体检聚合）。
+- **机器可读**：`/data/latest.json`（分类热度）、`/data/api/latest.json`（11 榜精确字段）、`/data/api/latest.min.json`（70KB 轻量版：id/title/read/chapters/rank/genres）、`/data/api/delta.json`（24h 涨跌与掉榜）、`/data/checkup.json`（题材体检聚合）。
 
 数据每天 12:15 左右更新一版；页面顶部显示的是真实抓取时间，不是写死的日期。
 
