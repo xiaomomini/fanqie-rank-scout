@@ -16,7 +16,10 @@ python3 scripts/build_site.py
 python3 scripts/build_genre_pages.py --quiet
 python3 scripts/export_samples.py --quiet
 python3 scripts/build_checkup.py
-git add docs
+# DSH 发现路径的 SKILL.md 副本：始终与根 SKILL.md 同步（否则会两份不一致）
+mkdir -p .dsh/skills/fanqie-rank-scan
+cp SKILL.md .dsh/skills/fanqie-rank-scan/SKILL.md
+git add docs .dsh
 if git diff --cached --quiet; then
   echo "no change"
   exit 0

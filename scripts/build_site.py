@@ -650,7 +650,8 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
 
 <footer>
 数据取自番茄小说公开榜单页（无需登录），在读为平台口径，每天刷新一版快照。<br>
-机器可读：<a href="data/latest.json">data/latest.json</a>（分类热度）· <a href="data/api/latest.json">data/api/latest.json</a>（11 榜 TOP50 精确字段）
+机器可读：<a href="data/latest.json">data/latest.json</a>（分类热度）· <a href="data/api/latest.json">data/api/latest.json</a>（11 榜 TOP50 精确字段）<br>
+缺字段 / 数据不对 / 想加一个榜？<a href="https://github.com/xiaomomini/fanqie-rank-scout/issues">提个 issue</a>（公开的，不用私信）
 </footer>
 </div>
 <script>
