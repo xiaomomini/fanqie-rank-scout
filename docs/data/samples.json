@@ -1,7 +1,7 @@
 {
  "note": "番茄公开榜单每日快照样例（非全量）。全量含 54 题材 / 700+ 在榜书 / 每日快照历史，见 README 的获取方式。",
  "rows": 180,
- "sha256_head": "692d18652302",
+ "sha256_head": "95c4df7db645",
  "samples": [
   {
    "title": "旅行搭子，遇上兄弟女朋友",
@@ -56,8 +56,8 @@
   {
    "title": "废土黑作坊：从造一级弹开始",
    "author": "狗儿书",
-   "genre": "求生",
-   "board": "阅读榜",
+   "genre": "科幻末世",
+   "board": "推荐榜",
    "words_wan": 40,
    "readers": "109.8万",
    "readers_per_wanzi": 27334,
@@ -94,6 +94,16 @@
    "status": "完结"
   },
   {
+   "title": "诡域出租，我是副本原住民",
+   "author": "一一五七",
+   "genre": "悬疑脑洞",
+   "board": "新书榜",
+   "words_wan": 35,
+   "readers": "80.4万",
+   "readers_per_wanzi": 22957,
+   "status": "连载"
+  },
+  {
    "title": "全民领主：抽到人族，但来自战锤",
    "author": "幽思长存",
    "genre": "穿越",
@@ -127,7 +137,7 @@
    "title": "中奖一个亿，回县城躺平香艳人生",
    "author": "会飞的猪zz",
    "genre": "多女主",
-   "board": "推荐榜",
+   "board": "阅读榜",
    "words_wan": 35,
    "readers": "72.0万",
    "readers_per_wanzi": 20545,
@@ -147,31 +157,11 @@
    "title": "撞见黑白无常后，我成了走阴人",
    "author": "亓宜",
    "genre": "悬疑灵异",
-   "board": "推荐榜",
+   "board": "阅读榜",
    "words_wan": 42,
    "readers": "82.6万",
    "readers_per_wanzi": 19462,
    "status": "连载"
-  },
-  {
-   "title": "有丧尸请保持安静",
-   "author": "心有浩然气",
-   "genre": "末世",
-   "board": "新书榜",
-   "words_wan": 27,
-   "readers": "48.6万",
-   "readers_per_wanzi": 18067,
-   "status": "连载"
-  },
-  {
-   "title": "菀菀错逢春",
-   "author": "黎莯涴",
-   "genre": "古代言情",
-   "board": "短篇榜",
-   "words_wan": 2,
-   "readers": "3.0万",
-   "readers_per_wanzi": 16760,
-   "status": "完结"
   },
   {
    "title": "罪名不朽",
@@ -214,16 +204,6 @@
    "status": "完结"
   },
   {
-   "title": "开局放弃选调？组织不允许",
-   "author": "我饿饿饿饿饿了",
-   "genre": "仕途",
-   "board": "阅读榜",
-   "words_wan": 51,
-   "readers": "64.5万",
-   "readers_per_wanzi": 12669,
-   "status": "连载"
-  },
-  {
    "title": "完美犯罪：死无对证",
    "author": "午涧屿",
    "genre": "家庭",
@@ -254,6 +234,16 @@
    "status": "连载"
   },
   {
+   "title": "开局放弃选调？组织不允许",
+   "author": "我饿饿饿饿饿了",
+   "genre": "仕途",
+   "board": "阅读榜",
+   "words_wan": 51,
+   "readers": "59.9万",
+   "readers_per_wanzi": 11776,
+   "status": "连载"
+  },
+  {
    "title": "我的植物人老婆醒后，咋成病娇了",
    "author": "三桂今天只想摆烂",
    "genre": "穿越",
@@ -261,26 +251,6 @@
    "words_wan": 45,
    "readers": "51.6万",
    "readers_per_wanzi": 11421,
-   "status": "连载"
-  },
-  {
-   "title": "乖乖女回家相亲后，太子爷悔疯了",
-   "author": "折耳根的猫",
-   "genre": "校园",
-   "board": "短篇榜",
-   "words_wan": 1,
-   "readers": "1.2万",
-   "readers_per_wanzi": 11414,
-   "status": "完结"
-  },
-  {
-   "title": "开局地摊卖灵偶，女长老绷不住了",
-   "author": "爱喝82年可乐",
-   "genre": "东方仙侠",
-   "board": "新书榜",
-   "words_wan": 22,
-   "readers": "24.6万",
-   "readers_per_wanzi": 11303,
    "status": "连载"
   },
   {
@@ -334,14 +304,14 @@
    "status": "连载"
   },
   {
-   "title": "同事夸我老婆好看，隐婚妻子就在身后",
-   "author": "山湖650380",
-   "genre": "打脸逆袭",
-   "board": "短篇榜",
-   "words_wan": 1,
-   "readers": "1.4万",
-   "readers_per_wanzi": 9319,
-   "status": "完结"
+   "title": "大唐：报告陛下，太子爷杀疯了",
+   "author": "七月观雨",
+   "genre": "历史脑洞",
+   "board": "新书榜",
+   "words_wan": 25,
+   "readers": "23.3万",
+   "readers_per_wanzi": 9366,
+   "status": "连载"
   },
   {
    "title": "游历诸天神话，归来你说鬼怪复苏",
@@ -424,24 +394,14 @@
    "status": "连载"
   },
   {
-   "title": "什么叫我成了灭世级怪谈？",
-   "author": "狂拽酷炫鲨",
-   "genre": "悬疑脑洞",
-   "board": "新书榜",
-   "words_wan": 36,
-   "readers": "28.0万",
-   "readers_per_wanzi": 7827,
-   "status": "连载"
-  },
-  {
-   "title": "彩票中了一个亿，非说我是重生者",
-   "author": "醉半夏",
-   "genre": "神豪",
-   "board": "新书榜",
-   "words_wan": 31,
-   "readers": "23.5万",
-   "readers_per_wanzi": 7510,
-   "status": "连载"
+   "title": "冷战第八天，妻子压着出国名额，第二天我人走楼空",
+   "author": "愔悦",
+   "genre": "男生生活",
+   "board": "短篇榜",
+   "words_wan": 3,
+   "readers": "2.0万",
+   "readers_per_wanzi": 7629,
+   "status": "完结"
   },
   {
    "title": "天亮了，你就回来了（新增4个番外）",
@@ -464,13 +424,23 @@
    "status": "完结"
   },
   {
-   "title": "神豪：每月十选二，我躺成了大佬",
-   "author": "晚上不吃宵夜",
-   "genre": "神豪",
+   "title": "救命！谁家景区npc全是大妖啊",
+   "author": "杳杳青云",
+   "genre": "穿越",
    "board": "新书榜",
-   "words_wan": 29,
-   "readers": "20.0万",
-   "readers_per_wanzi": 6951,
+   "words_wan": 37,
+   "readers": "25.4万",
+   "readers_per_wanzi": 6822,
+   "status": "连载"
+  },
+  {
+   "title": "四合院：1948年开局暴富躺平",
+   "author": "喜欢蓝地柏的黑蛇魂",
+   "genre": "穿越",
+   "board": "新书榜",
+   "words_wan": 54,
+   "readers": "34.5万",
+   "readers_per_wanzi": 6417,
    "status": "连载"
   },
   {
@@ -482,6 +452,16 @@
    "readers": "7.7万",
    "readers_per_wanzi": 6367,
    "status": "完结"
+  },
+  {
+   "title": "年代：我是全村唯一男知青",
+   "author": "头大的蟹",
+   "genre": "空间",
+   "board": "新书榜",
+   "words_wan": 34,
+   "readers": "21.6万",
+   "readers_per_wanzi": 6319,
+   "status": "连载"
   },
   {
    "title": "都玩轮椅号了，还带什么脑子？",
@@ -496,7 +476,7 @@
   {
    "title": "我能看到所有奇遇",
    "author": "我想下海",
-   "genre": "无女主",
+   "genre": "架空",
    "board": "阅读榜",
    "words_wan": 168,
    "readers": "103.7万",
@@ -534,6 +514,16 @@
    "status": "连载"
   },
   {
+   "title": "诡异求生：开局一座保安亭",
+   "author": "牧南",
+   "genre": "悬疑脑洞",
+   "board": "新书榜",
+   "words_wan": 48,
+   "readers": "27.2万",
+   "readers_per_wanzi": 5612,
+   "status": "连载"
+  },
+  {
    "title": "神雕：我有九阴九阳，凭啥断臂？",
    "author": "边庭雪",
    "genre": "穿越",
@@ -541,16 +531,6 @@
    "words_wan": 75,
    "readers": "41.9万",
    "readers_per_wanzi": 5560,
-   "status": "连载"
-  },
-  {
-   "title": "火影：第七班拜错师，全忍界疯了",
-   "author": "成风起",
-   "genre": "系统",
-   "board": "新书榜",
-   "words_wan": 34,
-   "readers": "18.7万",
-   "readers_per_wanzi": 5497,
    "status": "连载"
   },
   {
@@ -562,6 +542,16 @@
    "readers": "1.6万",
    "readers_per_wanzi": 5401,
    "status": "完结"
+  },
+  {
+   "title": "穿越李元霸：大唐最强皇叔",
+   "author": "砚染星河",
+   "genre": "历史脑洞",
+   "board": "新书榜",
+   "words_wan": 38,
+   "readers": "20.2万",
+   "readers_per_wanzi": 5281,
+   "status": "连载"
   },
   {
    "title": "雪粒镇",
@@ -577,7 +567,7 @@
    "title": "慈航市",
    "author": "巡山主神",
    "genre": "悬疑脑洞",
-   "board": "阅读榜",
+   "board": "推荐榜",
    "words_wan": 137,
    "readers": "70.6万",
    "readers_per_wanzi": 5161,
@@ -614,43 +604,13 @@
    "status": "连载"
   },
   {
-   "title": "每天到账2亿，我成女总裁邻居",
-   "author": "一落神",
-   "genre": "神豪",
+   "title": "年代真少爷重生了？可我是假少爷",
+   "author": "文顺",
+   "genre": "空间",
    "board": "新书榜",
-   "words_wan": 37,
-   "readers": "18.1万",
-   "readers_per_wanzi": 4848,
-   "status": "连载"
-  },
-  {
-   "title": "女频窝囊主角，你们的魔王护来了",
-   "author": "沙漠里的驴",
-   "genre": "穿越",
-   "board": "新书榜",
-   "words_wan": 58,
-   "readers": "27.3万",
-   "readers_per_wanzi": 4717,
-   "status": "连载"
-  },
-  {
-   "title": "我捞偏门十三年",
-   "author": "壳火刀",
-   "genre": "悬疑灵异",
-   "board": "新书榜",
-   "words_wan": 41,
-   "readers": "18.7万",
-   "readers_per_wanzi": 4577,
-   "status": "连载"
-  },
-  {
-   "title": "镇魔狱签到：每天白嫖一年功力！",
-   "author": "陈不语",
-   "genre": "玄幻脑洞",
-   "board": "新书榜",
-   "words_wan": 31,
-   "readers": "14.2万",
-   "readers_per_wanzi": 4570,
+   "words_wan": 35,
+   "readers": "15.5万",
+   "readers_per_wanzi": 4405,
    "status": "连载"
   },
   {
@@ -664,9 +624,29 @@
    "status": "连载"
   },
   {
+   "title": "纨绔小侯爷？他可是镇国武侯！",
+   "author": "六界三道",
+   "genre": "东方玄幻",
+   "board": "新书榜",
+   "words_wan": 27,
+   "readers": "11.1万",
+   "readers_per_wanzi": 4138,
+   "status": "连载"
+  },
+  {
+   "title": "随手救人，我便无敌江湖",
+   "author": "墨水有些香",
+   "genre": "玄幻脑洞",
+   "board": "新书榜",
+   "words_wan": 72,
+   "readers": "29.7万",
+   "readers_per_wanzi": 4120,
+   "status": "连载"
+  },
+  {
    "title": "持械入宋",
    "author": "茶根儿",
-   "genre": "历史古代",
+   "genre": "乡村",
    "board": "阅读榜",
    "words_wan": 207,
    "readers": "83.3万",
@@ -682,6 +662,16 @@
    "readers": "7,794",
    "readers_per_wanzi": 3908,
    "status": "完结"
+  },
+  {
+   "title": "网游：永久1级的我怎么就无敌了",
+   "author": "子昂的星",
+   "genre": "游戏体育",
+   "board": "新书榜",
+   "words_wan": 42,
+   "readers": "15.9万",
+   "readers_per_wanzi": 3814,
+   "status": "连载"
   },
   {
    "title": "潮汐看见月亮",
@@ -714,6 +704,16 @@
    "status": "完结"
   },
   {
+   "title": "全民穿越，只有我选龙珠",
+   "author": "忘川zealot7",
+   "genre": "诸天万界",
+   "board": "新书榜",
+   "words_wan": 38,
+   "readers": "14.2万",
+   "readers_per_wanzi": 3730,
+   "status": "连载"
+  },
+  {
    "title": "我被挖去仙骨后师尊后悔了",
    "author": "七有渡",
    "genre": "古代言情",
@@ -722,6 +722,36 @@
    "readers": "3,688",
    "readers_per_wanzi": 3632,
    "status": "完结"
+  },
+  {
+   "title": "回到二战，我成了美国大兵",
+   "author": "秋风江",
+   "genre": "历史古代",
+   "board": "新书榜",
+   "words_wan": 46,
+   "readers": "16.1万",
+   "readers_per_wanzi": 3532,
+   "status": "连载"
+  },
+  {
+   "title": "酒店走错房，她竟是我大学老师",
+   "author": "暴君不暴君",
+   "genre": "单女主",
+   "board": "新书榜",
+   "words_wan": 45,
+   "readers": "15.8万",
+   "readers_per_wanzi": 3516,
+   "status": "连载"
+  },
+  {
+   "title": "住别墅开路虎，你说东北穷？",
+   "author": "纳闷的木子",
+   "genre": "系统",
+   "board": "新书榜",
+   "words_wan": 62,
+   "readers": "21.3万",
+   "readers_per_wanzi": 3454,
+   "status": "连载"
   },
   {
    "title": "我叫九江，李景隆那个九江！",
@@ -734,20 +764,20 @@
    "status": "连载"
   },
   {
-   "title": "龙族：什么叫神州来个王？",
-   "author": "养只小狗叫港港",
-   "genre": "穿越",
+   "title": "选择求生：只有我能看到正确答案",
+   "author": "念淑云",
+   "genre": "多女主",
    "board": "新书榜",
-   "words_wan": 65,
-   "readers": "21.6万",
-   "readers_per_wanzi": 3328,
+   "words_wan": 62,
+   "readers": "20.5万",
+   "readers_per_wanzi": 3329,
    "status": "连载"
   },
   {
    "title": "我不是戏神",
    "author": "三九音域",
    "genre": "穿越",
-   "board": "阅读榜",
+   "board": "推荐榜",
    "words_wan": 400,
    "readers": "132.7万",
    "readers_per_wanzi": 3314,
@@ -764,13 +794,33 @@
    "status": "完结"
   },
   {
-   "title": "揍这个明星犯法，但真不犯毛病",
-   "author": "像思念的枫",
-   "genre": "系统",
+   "title": "野史未必假",
+   "author": "王磊",
+   "genre": "历史",
+   "board": "精品小说榜",
+   "words_wan": 15,
+   "readers": "5.0万",
+   "readers_per_wanzi": 3276,
+   "status": "完结"
+  },
+  {
+   "title": "刚拜完把子，兄弟说他叫李世民",
+   "author": "大唐彦祖",
+   "genre": "历史古代",
    "board": "新书榜",
-   "words_wan": 64,
-   "readers": "21.0万",
-   "readers_per_wanzi": 3284,
+   "words_wan": 50,
+   "readers": "14.9万",
+   "readers_per_wanzi": 2977,
+   "status": "连载"
+  },
+  {
+   "title": "凡人修仙，我的熟练度无限升级",
+   "author": "吃了就躺",
+   "genre": "架空",
+   "board": "新书榜",
+   "words_wan": 58,
+   "readers": "17.2万",
+   "readers_per_wanzi": 2970,
    "status": "连载"
   },
   {
@@ -784,6 +834,16 @@
    "status": "完结"
   },
   {
+   "title": "儒道：我以华夏诗词文章成圣",
+   "author": "流光之羽",
+   "genre": "传统玄幻",
+   "board": "推荐榜",
+   "words_wan": 49,
+   "readers": "13.9万",
+   "readers_per_wanzi": 2824,
+   "status": "连载"
+  },
+  {
    "title": "诡舍",
    "author": "夜来风雨声丶",
    "genre": "悬疑",
@@ -792,16 +852,6 @@
    "readers": "58.8万",
    "readers_per_wanzi": 2773,
    "status": "完结"
-  },
-  {
-   "title": "开局满级速度，欧冠世界杯杀疯了",
-   "author": "纯牛菜",
-   "genre": "游戏体育",
-   "board": "新书榜",
-   "words_wan": 59,
-   "readers": "16.0万",
-   "readers_per_wanzi": 2700,
-   "status": "连载"
   },
   {
    "title": "别看这本书我怕你逆天改命",
@@ -821,6 +871,46 @@
    "words_wan": 162,
    "readers": "43.3万",
    "readers_per_wanzi": 2673,
+   "status": "连载"
+  },
+  {
+   "title": "大结局后，我捡走了没人要的反派",
+   "author": "爱吃的小蜗牛",
+   "genre": "架空",
+   "board": "短篇榜",
+   "words_wan": 2,
+   "readers": "4,060",
+   "readers_per_wanzi": 2656,
+   "status": "完结"
+  },
+  {
+   "title": "重生10年：手搓第六代战机模型",
+   "author": "小小一只马",
+   "genre": "系统",
+   "board": "推荐榜",
+   "words_wan": 68,
+   "readers": "17.5万",
+   "readers_per_wanzi": 2583,
+   "status": "连载"
+  },
+  {
+   "title": "刚大一，和美女老师同居了",
+   "author": "原神小A",
+   "genre": "单女主",
+   "board": "新书榜",
+   "words_wan": 75,
+   "readers": "19.1万",
+   "readers_per_wanzi": 2567,
+   "status": "连载"
+  },
+  {
+   "title": "铁血长征：我把失散的红军捡回来",
+   "author": "小苏打不掺水",
+   "genre": "抗战谍战",
+   "board": "新书榜",
+   "words_wan": 29,
+   "readers": "7.3万",
+   "readers_per_wanzi": 2541,
    "status": "连载"
   },
   {
@@ -844,13 +934,13 @@
    "status": "完结"
   },
   {
-   "title": "我都齐天大圣了，你们怎么才先天",
-   "author": "星垂梦野",
+   "title": "秘境管理员：从让圣女挖矿开始",
+   "author": "清尘指",
    "genre": "玄幻脑洞",
    "board": "新书榜",
-   "words_wan": 34,
-   "readers": "8.4万",
-   "readers_per_wanzi": 2445,
+   "words_wan": 21,
+   "readers": "5.0万",
+   "readers_per_wanzi": 2410,
    "status": "连载"
   },
   {
@@ -862,6 +952,16 @@
    "readers": "4,627",
    "readers_per_wanzi": 2408,
    "status": "完结"
+  },
+  {
+   "title": "七零下乡，我靠拼夕夕大鱼大肉！",
+   "author": "梦回戏剧",
+   "genre": "系统",
+   "board": "新书榜",
+   "words_wan": 61,
+   "readers": "14.6万",
+   "readers_per_wanzi": 2398,
+   "status": "连载"
   },
   {
    "title": "食人羊",
@@ -894,23 +994,23 @@
    "status": "完结"
   },
   {
-   "title": "异星开拓：从一张开拓者卡开始",
-   "author": "万顷春风",
-   "genre": "科幻末世",
+   "title": "拍卖圣人修为，我万倍返还大帝境",
+   "author": "水无鸾佑",
+   "genre": "玄幻脑洞",
    "board": "新书榜",
-   "words_wan": 63,
-   "readers": "14.0万",
-   "readers_per_wanzi": 2231,
+   "words_wan": 79,
+   "readers": "17.9万",
+   "readers_per_wanzi": 2264,
    "status": "连载"
   },
   {
-   "title": "开局迎娶女神捕，奖励天外飞仙",
-   "author": "中年肥老虎",
-   "genre": "玄幻脑洞",
+   "title": "让你后山守墓，你把宗主拿下了？",
+   "author": "小断断",
+   "genre": "传统玄幻",
    "board": "新书榜",
-   "words_wan": 72,
-   "readers": "15.7万",
-   "readers_per_wanzi": 2185,
+   "words_wan": 33,
+   "readers": "7.5万",
+   "readers_per_wanzi": 2245,
    "status": "连载"
   },
   {
@@ -924,16 +1024,6 @@
    "status": "连载"
   },
   {
-   "title": "主角道路太卷，我弯道超车成反派",
-   "author": "家养了只肥兔",
-   "genre": "玄幻脑洞",
-   "board": "新书榜",
-   "words_wan": 42,
-   "readers": "8.8万",
-   "readers_per_wanzi": 2110,
-   "status": "连载"
-  },
-  {
    "title": "照金枝",
    "author": "栗子",
    "genre": "精品小说",
@@ -942,16 +1032,6 @@
    "readers": "28.4万",
    "readers_per_wanzi": 2089,
    "status": "完结"
-  },
-  {
-   "title": "碎玉起手！请勿暴露你的耐久",
-   "author": "弈青锋",
-   "genre": "天才",
-   "board": "新书榜",
-   "words_wan": 70,
-   "readers": "14.3万",
-   "readers_per_wanzi": 2052,
-   "status": "连载"
   },
   {
    "title": "她上岸提分手，我转身成领导秘书",
@@ -974,6 +1054,16 @@
    "status": "完结"
   },
   {
+   "title": "两京十五日",
+   "author": "马伯庸",
+   "genre": "历史",
+   "board": "精品小说榜",
+   "words_wan": 48,
+   "readers": "9.5万",
+   "readers_per_wanzi": 2006,
+   "status": "完结"
+  },
+  {
    "title": "桃花案",
    "author": "月落",
    "genre": "精品小说",
@@ -984,13 +1074,13 @@
    "status": "完结"
   },
   {
-   "title": "刚上大学，绝美女教授喊你老公？",
-   "author": "梦醉长安",
-   "genre": "单女主",
-   "board": "推荐榜",
-   "words_wan": 76,
-   "readers": "14.9万",
-   "readers_per_wanzi": 1950,
+   "title": "让你御兽，你进化一支动物杀手团",
+   "author": "九重焰",
+   "genre": "玄幻脑洞",
+   "board": "新书榜",
+   "words_wan": 50,
+   "readers": "9.6万",
+   "readers_per_wanzi": 1930,
    "status": "连载"
   },
   {
@@ -1004,13 +1094,13 @@
    "status": "完结"
   },
   {
-   "title": "权游：人在多斯拉克，骑马砍杀！",
-   "author": "骑猪大仙",
-   "genre": "系统",
-   "board": "新书榜",
-   "words_wan": 46,
-   "readers": "8.6万",
-   "readers_per_wanzi": 1882,
+   "title": "海关同志，我卖的真是高压锅",
+   "author": "v桔梗",
+   "genre": "都市种田",
+   "board": "推荐榜",
+   "words_wan": 134,
+   "readers": "24.7万",
+   "readers_per_wanzi": 1847,
    "status": "连载"
   },
   {
@@ -1024,23 +1114,13 @@
    "status": "连载"
   },
   {
-   "title": "大冒险玩脱？校花惨遭献祭换魅魔",
-   "author": "兵法指南",
+   "title": "洲：比赛报错名，我竟成了大魔王",
+   "author": "阿糖炒栗子",
    "genre": "天才",
-   "board": "推荐榜",
-   "words_wan": 176,
-   "readers": "31.8万",
-   "readers_per_wanzi": 1803,
-   "status": "连载"
-  },
-  {
-   "title": "斩妖爆词条，一身妖词条独尊万古",
-   "author": "辣椒土豆泥",
-   "genre": "玄幻脑洞",
    "board": "新书榜",
-   "words_wan": 65,
-   "readers": "11.7万",
-   "readers_per_wanzi": 1800,
+   "words_wan": 59,
+   "readers": "10.5万",
+   "readers_per_wanzi": 1790,
    "status": "连载"
   },
   {
@@ -1054,6 +1134,16 @@
    "status": "连载"
   },
   {
+   "title": "喝了我的酒以后，古神赖着不走了",
+   "author": "愤怒的肥鱼",
+   "genre": "科幻末世",
+   "board": "新书榜",
+   "words_wan": 51,
+   "readers": "8.9万",
+   "readers_per_wanzi": 1745,
+   "status": "连载"
+  },
+  {
    "title": "三个前妻：重生的我怎么选",
    "author": "雨时梅花",
    "genre": "多女主",
@@ -1064,73 +1154,23 @@
    "status": "连载"
   },
   {
-   "title": "杨二驴：与东北精怪一同修行",
-   "author": "东北冒泡油豆角",
-   "genre": "神医",
-   "board": "新书榜",
-   "words_wan": 63,
-   "readers": "10.8万",
-   "readers_per_wanzi": 1698,
-   "status": "连载"
-  },
-  {
    "title": "灵异复苏，永夜降临",
    "author": "庆元职高小天才",
    "genre": "悬疑",
-   "board": "追更榜",
+   "board": "黑马榜",
    "words_wan": 253,
    "readers": "41.6万",
    "readers_per_wanzi": 1647,
    "status": "完结"
   },
   {
-   "title": "修真规则怪谈？这分明是祖国！",
-   "author": "大王请吃饭",
-   "genre": "玄幻脑洞",
+   "title": "封神：反出西岐，我立圣朝镇诸神",
+   "author": "一千元",
+   "genre": "开局",
    "board": "新书榜",
-   "words_wan": 75,
-   "readers": "12.3万",
-   "readers_per_wanzi": 1640,
-   "status": "连载"
-  },
-  {
-   "title": "末世降临，我的小队全都是重生者",
-   "author": "清纯萌妹",
-   "genre": "末世",
-   "board": "新书榜",
-   "words_wan": 15,
-   "readers": "2.5万",
-   "readers_per_wanzi": 1633,
-   "status": "连载"
-  },
-  {
-   "title": "签到召唤：我的宗门尽是禁区大佬",
-   "author": "西红柿土豆马铃薯面",
-   "genre": "玄幻脑洞",
-   "board": "新书榜",
-   "words_wan": 68,
-   "readers": "11.0万",
-   "readers_per_wanzi": 1619,
-   "status": "连载"
-  },
-  {
-   "title": "驱逐个炼气废物，怎么全宗瘫痪了",
-   "author": "天运如意",
-   "genre": "玄幻脑洞",
-   "board": "新书榜",
-   "words_wan": 40,
-   "readers": "6.2万",
-   "readers_per_wanzi": 1553,
-   "status": "完结"
-  },
-  {
-   "title": "绝密猎杀",
-   "author": "梦知隅",
-   "genre": "抗战谍战",
-   "board": "推荐榜",
-   "words_wan": 95,
-   "readers": "14.7万",
-   "readers_per_wanzi": 1550,
+   "words_wan": 110,
+   "readers": "16.9万",
+   "readers_per_wanzi": 1532,
    "status": "连载"
   },
   {
@@ -1142,6 +1182,26 @@
    "readers": "45.0万",
    "readers_per_wanzi": 1520,
    "status": "完结"
+  },
+  {
+   "title": "赃款给我，您先进去",
+   "author": "稻河",
+   "genre": "系统",
+   "board": "新书榜",
+   "words_wan": 60,
+   "readers": "9.1万",
+   "readers_per_wanzi": 1512,
+   "status": "连载"
+  },
+  {
+   "title": "耗空体能天赋加1，我能无限刷新",
+   "author": "挥剑的兔子",
+   "genre": "系统",
+   "board": "推荐榜",
+   "words_wan": 116,
+   "readers": "17.4万",
+   "readers_per_wanzi": 1502,
+   "status": "连载"
   },
   {
    "title": "大唐辟珠记（田曦薇、宋威龙主演同名影视原著）",
@@ -1174,26 +1234,6 @@
    "status": "连载"
   },
   {
-   "title": "神人千千万：我的身边占大半",
-   "author": "谭无颜",
-   "genre": "系统",
-   "board": "新书榜",
-   "words_wan": 69,
-   "readers": "10.2万",
-   "readers_per_wanzi": 1479,
-   "status": "连载"
-  },
-  {
-   "title": "每天属性翻倍，第10天一拳碎星",
-   "author": "我真是祝某某啊",
-   "genre": "无敌",
-   "board": "新书榜",
-   "words_wan": 73,
-   "readers": "10.6万",
-   "readers_per_wanzi": 1452,
-   "status": "连载"
-  },
-  {
    "title": "序列公路：不要掉队！",
    "author": "山海呼啸",
    "genre": "悬疑",
@@ -1204,33 +1244,33 @@
    "status": "连载"
   },
   {
-   "title": "主宰原始社会，我享受享受怎么了",
-   "author": "时在念中",
-   "genre": "系统",
+   "title": "让你当干爹，这孝心怎么全变质了",
+   "author": "一剑向西",
+   "genre": "多女主",
+   "board": "新书榜",
+   "words_wan": 77,
+   "readers": "10.8万",
+   "readers_per_wanzi": 1400,
+   "status": "连载"
+  },
+  {
+   "title": "被赶出家门那天，我获得了空间",
+   "author": "松花有蛋",
+   "genre": "多女主",
    "board": "新书榜",
    "words_wan": 72,
-   "readers": "10.0万",
-   "readers_per_wanzi": 1393,
+   "readers": "9.9万",
+   "readers_per_wanzi": 1391,
    "status": "连载"
   },
   {
-   "title": "归国1950：我的图纸领先世界",
-   "author": "椒盐烤鸡翅",
-   "genre": "系统",
+   "title": "抗战：黄埔元老，升的快点怎么了",
+   "author": "钱兔似锦大展鸿兔",
+   "genre": "抗战谍战",
    "board": "新书榜",
-   "words_wan": 96,
-   "readers": "13.3万",
-   "readers_per_wanzi": 1386,
-   "status": "连载"
-  },
-  {
-   "title": "拒白月光不做冤大头七零留城享福",
-   "author": "霖狐",
-   "genre": "空间",
-   "board": "新书榜",
-   "words_wan": 114,
-   "readers": "15.5万",
-   "readers_per_wanzi": 1358,
+   "words_wan": 60,
+   "readers": "8.2万",
+   "readers_per_wanzi": 1368,
    "status": "连载"
   },
   {
@@ -1241,6 +1281,16 @@
    "words_wan": 237,
    "readers": "32.1万",
    "readers_per_wanzi": 1354,
+   "status": "连载"
+  },
+  {
+   "title": "你管这叫警察？重炮都架租界口了",
+   "author": "吾叹逍遥",
+   "genre": "抗战谍战",
+   "board": "新书榜",
+   "words_wan": 75,
+   "readers": "9.7万",
+   "readers_per_wanzi": 1283,
    "status": "连载"
   },
   {
@@ -1264,6 +1314,26 @@
    "status": "完结"
   },
   {
+   "title": "开局被迫下乡，我靠高考重回燕京",
+   "author": "锅包肉要加醋",
+   "genre": "乡村",
+   "board": "新书榜",
+   "words_wan": 59,
+   "readers": "7.5万",
+   "readers_per_wanzi": 1275,
+   "status": "连载"
+  },
+  {
+   "title": "从流民到大唐第一将",
+   "author": "土财主",
+   "genre": "历史脑洞",
+   "board": "新书榜",
+   "words_wan": 52,
+   "readers": "6.6万",
+   "readers_per_wanzi": 1275,
+   "status": "连载"
+  },
+  {
    "title": "欺神演出！",
    "author": "暴力紫皮人",
    "genre": "悬疑",
@@ -1274,33 +1344,23 @@
    "status": "连载"
   },
   {
-   "title": "全球宝箱：我的奖励只有神话！",
-   "author": "天狼北望",
-   "genre": "诸天万界",
+   "title": "高武圈传来噩耗",
+   "author": "肌肉海鸥",
+   "genre": "穿越",
+   "board": "完本榜",
+   "words_wan": 284,
+   "readers": "34.8万",
+   "readers_per_wanzi": 1226,
+   "status": "完结"
+  },
+  {
+   "title": "宗门争仙，看我一个杂役干什么？",
+   "author": "大珠子",
+   "genre": "东方仙侠",
    "board": "新书榜",
-   "words_wan": 66,
-   "readers": "8.1万",
-   "readers_per_wanzi": 1224,
-   "status": "连载"
-  },
-  {
-   "title": "编外法医：重案组抢疯了！",
-   "author": "Joye喵",
-   "genre": "悬疑脑洞",
-   "board": "推荐榜",
-   "words_wan": 92,
-   "readers": "11.2万",
-   "readers_per_wanzi": 1216,
-   "status": "连载"
-  },
-  {
-   "title": "退伍归来，我的身份被妹妹曝光了",
-   "author": "我本沉默本飞扬",
-   "genre": "家庭",
-   "board": "追更榜",
-   "words_wan": 188,
-   "readers": "22.7万",
-   "readers_per_wanzi": 1211,
+   "words_wan": 37,
+   "readers": "4.4万",
+   "readers_per_wanzi": 1191,
    "status": "连载"
   },
   {
@@ -1324,6 +1384,16 @@
    "status": "连载"
   },
   {
+   "title": "重生80：赶山打猎，富养俏前妻",
+   "author": "又是一年花惊寒食",
+   "genre": "多女主",
+   "board": "新书榜",
+   "words_wan": 47,
+   "readers": "5.4万",
+   "readers_per_wanzi": 1152,
+   "status": "连载"
+  },
+  {
    "title": "快穿：职业嫂子，时薪万万千",
    "author": "萧执月",
    "genre": "系统",
@@ -1331,6 +1401,16 @@
    "words_wan": 147,
    "readers": "16.9万",
    "readers_per_wanzi": 1147,
+   "status": "连载"
+  },
+  {
+   "title": "念慈庵的男护院",
+   "author": "山地鲜",
+   "genre": "多女主",
+   "board": "新书榜",
+   "words_wan": 51,
+   "readers": "5.9万",
+   "readers_per_wanzi": 1142,
    "status": "连载"
   },
   {
@@ -1344,23 +1424,23 @@
    "status": "连载"
   },
   {
-   "title": "觉醒即无敌，无限收割属性点",
-   "author": "愛吃炸土豆",
-   "genre": "开局",
-   "board": "新书榜",
-   "words_wan": 79,
-   "readers": "8.7万",
-   "readers_per_wanzi": 1102,
+   "title": "官场：从绝境逆袭到仕途如虹",
+   "author": "后不后悔",
+   "genre": "仕途",
+   "board": "推荐榜",
+   "words_wan": 134,
+   "readers": "15.2万",
+   "readers_per_wanzi": 1137,
    "status": "连载"
   },
   {
-   "title": "失明的她遇上盗神的我",
-   "author": "爱收集邮票的飞鸟",
-   "genre": "单女主",
-   "board": "完本榜",
-   "words_wan": 127,
-   "readers": "13.9万",
-   "readers_per_wanzi": 1099,
+   "title": "明朝那些事儿",
+   "author": "当年明月",
+   "genre": "历史",
+   "board": "精品小说榜",
+   "words_wan": 147,
+   "readers": "16.5万",
+   "readers_per_wanzi": 1121,
    "status": "完结"
   },
   {
@@ -1384,24 +1464,24 @@
    "status": "完结"
   },
   {
-   "title": "崛起1934：从破局东南开始",
-   "author": "佩兰公子",
-   "genre": "抗战谍战",
+   "title": "九藏雷帝",
+   "author": "黑白土豆",
+   "genre": "东方玄幻",
    "board": "推荐榜",
-   "words_wan": 159,
-   "readers": "17.3万",
-   "readers_per_wanzi": 1091,
+   "words_wan": 181,
+   "readers": "19.6万",
+   "readers_per_wanzi": 1083,
    "status": "连载"
   },
   {
-   "title": "混沌龙主：每级觉醒一头神话龙",
-   "author": "风雨西楼",
-   "genre": "都市高武",
-   "board": "完本榜",
-   "words_wan": 102,
-   "readers": "11.0万",
-   "readers_per_wanzi": 1078,
-   "status": "完结"
+   "title": "LOL：主教练真的在热身了",
+   "author": "青椒我超兽王",
+   "genre": "游戏体育",
+   "board": "新书榜",
+   "words_wan": 77,
+   "readers": "8.2万",
+   "readers_per_wanzi": 1073,
+   "status": "连载"
   },
   {
    "title": "混账，谁说我不是阉党",
@@ -1424,16 +1504,6 @@
    "status": "连载"
   },
   {
-   "title": "天道酬勤？原来是杀得越勤越强！",
-   "author": "院有枇杷树",
-   "genre": "传统玄幻",
-   "board": "推荐榜",
-   "words_wan": 142,
-   "readers": "14.7万",
-   "readers_per_wanzi": 1039,
-   "status": "连载"
-  },
-  {
    "title": "一首从军行，震碎天下儒道",
    "author": "手捧月亮",
    "genre": "东方仙侠",
@@ -1442,6 +1512,16 @@
    "readers": "9.9万",
    "readers_per_wanzi": 993,
    "status": "完结"
+  },
+  {
+   "title": "谍战：这个医生藏得太深了",
+   "author": "红尘阡陌客",
+   "genre": "抗战谍战",
+   "board": "推荐榜",
+   "words_wan": 210,
+   "readers": "20.8万",
+   "readers_per_wanzi": 991,
+   "status": "连载"
   },
   {
    "title": "测字有术",
@@ -1454,53 +1534,23 @@
    "status": "完结"
   },
   {
-   "title": "幻境国战：开局哥布林领主",
-   "author": "夏士奇",
-   "genre": "都市高武",
+   "title": "我也不想救国足，卡牌系统非要！",
+   "author": "空手套白熊",
+   "genre": "天才",
    "board": "新书榜",
-   "words_wan": 49,
-   "readers": "4.9万",
-   "readers_per_wanzi": 987,
+   "words_wan": 115,
+   "readers": "11.3万",
+   "readers_per_wanzi": 985,
    "status": "连载"
   },
   {
-   "title": "这不可能是异世界",
-   "author": "独孤喝水",
-   "genre": "系统",
-   "board": "新书榜",
-   "words_wan": 76,
-   "readers": "7.5万",
-   "readers_per_wanzi": 984,
-   "status": "连载"
-  },
-  {
-   "title": "绝区零：身边感情怎么这么扭曲啊",
-   "author": "cggvjj",
-   "genre": "系统",
-   "board": "新书榜",
-   "words_wan": 83,
-   "readers": "8.1万",
-   "readers_per_wanzi": 979,
-   "status": "连载"
-  },
-  {
-   "title": "赴汤蹈火啊，道爷！",
-   "author": "一叶飞花",
-   "genre": "悬疑",
+   "title": "谢图南升官笔记",
+   "author": "于彼疏桐",
+   "genre": "都市日常",
    "board": "追更榜",
-   "words_wan": 151,
-   "readers": "14.7万",
-   "readers_per_wanzi": 976,
-   "status": "连载"
-  },
-  {
-   "title": "骂我披毛戴角，你三清还想成圣？",
-   "author": "流行路人",
-   "genre": "玄幻脑洞",
-   "board": "新书榜",
-   "words_wan": 97,
-   "readers": "9.3万",
-   "readers_per_wanzi": 955,
+   "words_wan": 219,
+   "readers": "21.5万",
+   "readers_per_wanzi": 980,
    "status": "连载"
   },
   {
@@ -1514,63 +1564,33 @@
    "status": "连载"
   },
   {
-   "title": "一气化三清，我镇压文坛一个时代",
-   "author": "千里零零一",
-   "genre": "天才",
-   "board": "追更榜",
-   "words_wan": 83,
-   "readers": "7.8万",
-   "readers_per_wanzi": 937,
-   "status": "连载"
-  },
-  {
-   "title": "都市民俗：你们拜神啊，拜我干嘛",
-   "author": "九月十三",
-   "genre": "多女主",
+   "title": "全班在西游受苦受难，你左拥右抱",
+   "author": "南宫北风",
+   "genre": "玄幻脑洞",
    "board": "新书榜",
-   "words_wan": 116,
-   "readers": "10.8万",
-   "readers_per_wanzi": 929,
+   "words_wan": 72,
+   "readers": "6.6万",
+   "readers_per_wanzi": 917,
    "status": "连载"
   },
   {
-   "title": "穿越1914：每月结算拯救德二",
-   "author": "葫芦开小花",
-   "genre": "抗战谍战",
+   "title": "让你赚稿费，没让你震动文坛",
+   "author": "外卖法师",
+   "genre": "乡村",
    "board": "新书榜",
-   "words_wan": 127,
-   "readers": "11.8万",
-   "readers_per_wanzi": 929,
+   "words_wan": 115,
+   "readers": "10.4万",
+   "readers_per_wanzi": 905,
    "status": "连载"
   },
   {
-   "title": "我即怪谈",
-   "author": "祝你快乐呀",
-   "genre": "悬疑",
-   "board": "追更榜",
-   "words_wan": 196,
-   "readers": "18.1万",
-   "readers_per_wanzi": 922,
-   "status": "连载"
-  },
-  {
-   "title": "病娇仙子：以为转世就想逃？",
-   "author": "碗里加块肉啊",
-   "genre": "玄幻",
-   "board": "追更榜",
-   "words_wan": 101,
-   "readers": "8.9万",
-   "readers_per_wanzi": 874,
-   "status": "连载"
-  },
-  {
-   "title": "恋综女友是京圈大小姐！",
-   "author": "心有浩然气",
-   "genre": "都市",
+   "title": "孤城长弓",
+   "author": "长弓丘",
+   "genre": "历史古代",
    "board": "完本榜",
-   "words_wan": 101,
-   "readers": "8.7万",
-   "readers_per_wanzi": 858,
+   "words_wan": 52,
+   "readers": "4.5万",
+   "readers_per_wanzi": 867,
    "status": "完结"
   },
   {
@@ -1614,23 +1634,23 @@
    "status": "连载"
   },
   {
-   "title": "我的舅舅是万历皇帝",
-   "author": "大唐彦祖",
-   "genre": "历史古代",
-   "board": "完本榜",
-   "words_wan": 108,
-   "readers": "8.7万",
-   "readers_per_wanzi": 807,
-   "status": "完结"
+   "title": "在身上开门？你这空间系太阴了吧",
+   "author": "步响上班",
+   "genre": "系统",
+   "board": "追更榜",
+   "words_wan": 135,
+   "readers": "10.9万",
+   "readers_per_wanzi": 809,
+   "status": "连载"
   },
   {
-   "title": "双山村的女人们",
-   "author": "海东流",
-   "genre": "神医",
-   "board": "推荐榜",
-   "words_wan": 133,
-   "readers": "10.6万",
-   "readers_per_wanzi": 800,
+   "title": "东莞打工妹",
+   "author": "扫地僧是非多",
+   "genre": "多女主",
+   "board": "新书榜",
+   "words_wan": 148,
+   "readers": "11.5万",
+   "readers_per_wanzi": 778,
    "status": "连载"
   },
   {
@@ -1644,33 +1664,23 @@
    "status": "连载"
   },
   {
-   "title": "万倍返还：徒弟下山后全宗门慌了",
-   "author": "大咸粮湿",
-   "genre": "玄幻脑洞",
-   "board": "新书榜",
-   "words_wan": 54,
-   "readers": "4.1万",
-   "readers_per_wanzi": 757,
+   "title": "九代缝尸人：我缝的都是世间大凶",
+   "author": "藏匿于诗",
+   "genre": "悬疑",
+   "board": "推荐榜",
+   "words_wan": 194,
+   "readers": "14.2万",
+   "readers_per_wanzi": 733,
    "status": "连载"
   },
   {
-   "title": "神话西部：开局获得诅咒词条",
-   "author": "松散的烟灰",
-   "genre": "都市高武",
-   "board": "新书榜",
-   "words_wan": 93,
-   "readers": "6.9万",
-   "readers_per_wanzi": 746,
-   "status": "连载"
-  },
-  {
-   "title": "高考后，我靠透视赚疯了",
-   "author": "用户44083690",
-   "genre": "都市日常",
-   "board": "新书榜",
-   "words_wan": 92,
-   "readers": "6.5万",
-   "readers_per_wanzi": 703,
+   "title": "修仙界第一符修",
+   "author": "晨光熹微",
+   "genre": "古代言情",
+   "board": "推荐榜",
+   "words_wan": 299,
+   "readers": "21.1万",
+   "readers_per_wanzi": 705,
    "status": "连载"
   },
   {
@@ -1694,24 +1704,24 @@
    "status": "连载"
   },
   {
-   "title": "风水之王",
-   "author": "紫梦游龙",
-   "genre": "悬疑",
-   "board": "阅读榜",
-   "words_wan": 1054,
-   "readers": "70.4万",
+   "title": "水浒：穿成蔡京学生，这波赢麻了",
+   "author": "彩云归照",
+   "genre": "历史古代",
+   "board": "追更榜",
+   "words_wan": 137,
+   "readers": "9.2万",
    "readers_per_wanzi": 668,
    "status": "连载"
   },
   {
-   "title": "网游：我的毒能屠神",
-   "author": "星梦辰缘",
-   "genre": "游戏体育",
+   "title": "风水之王",
+   "author": "紫梦游龙",
+   "genre": "悬疑",
    "board": "推荐榜",
-   "words_wan": 151,
-   "readers": "10.1万",
-   "readers_per_wanzi": 665,
-   "status": "完结"
+   "words_wan": 1054,
+   "readers": "70.4万",
+   "readers_per_wanzi": 668,
+   "status": "连载"
   },
   {
    "title": "我在天牢，长生不死",
@@ -1724,23 +1734,13 @@
    "status": "连载"
   },
   {
-   "title": "东莞迷情",
-   "author": "川北耗子",
-   "genre": "多女主",
-   "board": "完本榜",
-   "words_wan": 108,
-   "readers": "7.0万",
-   "readers_per_wanzi": 655,
-   "status": "完结"
-  },
-  {
-   "title": "人在码头：开局肝铁砂掌拳碎高武",
-   "author": "爱吃豆奶茶的项王",
-   "genre": "架空",
+   "title": "摊牌了！这实习医生啥手术都能做",
+   "author": "ai小花猫",
+   "genre": "神医",
    "board": "新书榜",
-   "words_wan": 113,
-   "readers": "7.3万",
-   "readers_per_wanzi": 648,
+   "words_wan": 93,
+   "readers": "6.1万",
+   "readers_per_wanzi": 649,
    "status": "连载"
   },
   {
@@ -1751,16 +1751,6 @@
    "words_wan": 115,
    "readers": "7.3万",
    "readers_per_wanzi": 632,
-   "status": "完结"
-  },
-  {
-   "title": "凌天剑帝",
-   "author": "别碰我的鱼",
-   "genre": "传统玄幻",
-   "board": "推荐榜",
-   "words_wan": 256,
-   "readers": "16.1万",
-   "readers_per_wanzi": 631,
    "status": "完结"
   },
   {
@@ -1794,13 +1784,23 @@
    "status": "连载"
   },
   {
-   "title": "凡人修仙之符祖",
-   "author": "番茄蘸大酱",
-   "genre": "东方仙侠",
-   "board": "黑马榜",
-   "words_wan": 394,
+   "title": "一起堕落吗神明",
+   "author": "清楼贵客",
+   "genre": "单女主",
+   "board": "追更榜",
+   "words_wan": 376,
    "readers": "22.8万",
-   "readers_per_wanzi": 579,
+   "readers_per_wanzi": 607,
+   "status": "连载"
+  },
+  {
+   "title": "全民神祇，亿点狂信徒，日产百亿",
+   "author": "白金之资夜不能寐",
+   "genre": "都市高武",
+   "board": "新书榜",
+   "words_wan": 80,
+   "readers": "4.9万",
+   "readers_per_wanzi": 606,
    "status": "连载"
   }
  ]

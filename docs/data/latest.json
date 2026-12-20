@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:20:42Z",
+ "generated_at": "2026-12-20T20:22:28Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -611,15 +611,15 @@
     },
     {
      "category": "都市修真",
-     "median_read": 256500,
-     "sum_read": 3010000,
+     "median_read": 257500,
+     "sum_read": 3012000,
      "top_read": 556000,
-     "delta": -10500
+     "delta": -9500
     },
     {
      "category": "抗战谍战",
      "median_read": 215000,
-     "sum_read": 2227000,
+     "sum_read": 2215000,
      "top_read": 339000,
      "delta": 3000
     },
@@ -711,6 +711,13 @@
      "sum_read": 1311000,
      "top_read": 203000,
      "delta": 5000
+    },
+    {
+     "category": "抗战谍战",
+     "median_read": 101000,
+     "sum_read": 1076000,
+     "top_read": 197000,
+     "delta": 0
     },
     {
      "category": "西方奇幻",
@@ -942,7 +949,7 @@
     {
      "category": "现言脑洞",
      "median_read": 103000,
-     "sum_read": 1761000,
+     "sum_read": 1768000,
      "top_read": 491000,
      "delta": -8500
     },
