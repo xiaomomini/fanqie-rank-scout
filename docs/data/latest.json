@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T18:59:22Z",
+ "generated_at": "2026-12-20T19:04:04Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -230,18 +230,6 @@
     },
     {
      "rank": 9,
-     "title": "????，绑?返?系统浪?完?",
-     "author": "盛",
-     "read_text": "15.6万",
-     "status": "连载中",
-     "last_chapter": "第76章 被妹纸围了",
-     "last_update": "2026-12-20 10:30",
-     "word_count_wan": null,
-     "read_num": 156000,
-     "ratio": null
-    },
-    {
-     "rank": 10,
      "title": "????，?暴富财务???",
      "author": "爆火龙夏",
      "read_text": "15.4万",
@@ -250,6 +238,18 @@
      "last_update": "2026-12-20 23:31",
      "word_count_wan": null,
      "read_num": 154000,
+     "ratio": null
+    },
+    {
+     "rank": 10,
+     "title": "????，绑?返?系统浪?完?",
+     "author": "盛",
+     "read_text": "15.6万",
+     "status": "连载中",
+     "last_chapter": "第76章 被妹纸围了",
+     "last_update": "2026-12-20 10:30",
+     "word_count_wan": null,
+     "read_num": 156000,
      "ratio": null
     }
    ]
@@ -549,7 +549,7 @@
     {
      "category": "玄幻脑洞",
      "median_read": 367500,
-     "sum_read": 6154000,
+     "sum_read": 6157000,
      "top_read": 2022000,
      "delta": -21000
     },
@@ -639,10 +639,10 @@
     },
     {
      "category": "战神赘婿",
-     "median_read": 129000,
-     "sum_read": 1478000,
+     "median_read": 123000,
+     "sum_read": 1466000,
      "top_read": 217000,
-     "delta": -5000
+     "delta": -11000
     }
    ]
   },
@@ -666,7 +666,7 @@
     {
      "category": "都市日常",
      "median_read": 189000,
-     "sum_read": 2133000,
+     "sum_read": 2115000,
      "top_read": 406000,
      "delta": -14000
     },
@@ -743,7 +743,7 @@
     {
      "category": "东方仙侠",
      "median_read": 87500,
-     "sum_read": 1177000,
+     "sum_read": 1175000,
      "top_read": 246000,
      "delta": 8000
     },
@@ -790,16 +790,16 @@
     {
      "category": "豪门总裁",
      "median_read": 370000,
-     "sum_read": 4259000,
+     "sum_read": 4237000,
      "top_read": 962000,
      "delta": 17000
     },
     {
      "category": "年代",
-     "median_read": 307000,
-     "sum_read": 3137000,
+     "median_read": 307500,
+     "sum_read": 3138000,
      "top_read": 364000,
-     "delta": 1500
+     "delta": 2000
     },
     {
      "category": "现言脑洞",
@@ -867,7 +867,7 @@
     {
      "category": "古风世情",
      "median_read": 131500,
-     "sum_read": 1557000,
+     "sum_read": 1550000,
      "top_read": 248000,
      "delta": 500
     },
