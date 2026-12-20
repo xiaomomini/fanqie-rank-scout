@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T19:49:24Z",
+ "generated_at": "2026-12-20T19:51:47Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -804,7 +804,7 @@
     {
      "category": "现言脑洞",
      "median_read": 266500,
-     "sum_read": 2821000,
+     "sum_read": 2829000,
      "top_read": 472000,
      "delta": 20000
     },
@@ -832,7 +832,7 @@
     {
      "category": "快穿",
      "median_read": 184000,
-     "sum_read": 1930000,
+     "sum_read": 1929000,
      "top_read": 297000,
      "delta": -3000
     },
@@ -954,6 +954,13 @@
      "delta": -8500
     },
     {
+     "category": "青春甜宠",
+     "median_read": 87500,
+     "sum_read": 1030000,
+     "top_read": 201000,
+     "delta": 3000
+    },
+    {
      "category": "古言脑洞",
      "median_read": 77000,
      "sum_read": 925000,
@@ -969,10 +976,10 @@
     },
     {
      "category": "科幻末世",
-     "median_read": 69500,
-     "sum_read": 648000,
+     "median_read": 67500,
+     "sum_read": 644000,
      "top_read": 97000,
-     "delta": 0
+     "delta": -2000
     },
     {
      "category": "女频衍生",
@@ -998,7 +1005,7 @@
     {
      "category": "悬疑脑洞",
      "median_read": 45000,
-     "sum_read": 553000,
+     "sum_read": 547000,
      "top_read": 125000,
      "delta": 1500
     },
@@ -1018,10 +1025,10 @@
     },
     {
      "category": "游戏体育",
-     "median_read": 33000,
-     "sum_read": 352000,
+     "median_read": 32500,
+     "sum_read": 351000,
      "top_read": 71000,
-     "delta": 0
+     "delta": -500
     },
     {
      "category": "女频悬疑",
