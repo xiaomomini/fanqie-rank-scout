@@ -40,6 +40,11 @@ d = json.load(open(src, encoding="utf-8"))
 # 署名：这份数据是谁给的（给拿到 json 的程序用户一个找回来的路）
 d["homepage"] = "http://47.254.78.206/rank/"
 d["repo"] = "https://github.com/xiaomomini/fanqie-rank-scout"
+# 指路：还有 24h 涨跌文件与体检聚合（拿 latest 的人不知道它们存在）
+d["delta_url"] = "http://47.254.78.206/rank/data/api/delta.json"
+d["checkup_url"] = "http://47.254.78.206/rank/data/checkup.json"
+d["mini_url"] = "http://47.254.78.206/rank/data/api/latest.min.json"
+d["schema_url"] = "https://github.com/xiaomomini/fanqie-rank-scout/blob/main/docs/data/SCHEMA.md"
 boards = d.get("boards") or []
 rows = sum(len(b.get("rows") or []) for b in boards)
 if len(boards) < 8 or rows < 200:
