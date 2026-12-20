@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T19:49:19Z",
+ "generated_at": "2026-12-20T19:49:24Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -708,7 +708,7 @@
     {
      "category": "悬疑脑洞",
      "median_read": 112500,
-     "sum_read": 1311000,
+     "sum_read": 1314000,
      "top_read": 203000,
      "delta": 5000
     },
@@ -811,14 +811,14 @@
     {
      "category": "宫斗宅斗",
      "median_read": 258000,
-     "sum_read": 3013000,
+     "sum_read": 3014000,
      "top_read": 578000,
      "delta": 0
     },
     {
      "category": "玄幻言情",
      "median_read": 210500,
-     "sum_read": 2337000,
+     "sum_read": 2325000,
      "top_read": 368000,
      "delta": 1500
     },
@@ -832,7 +832,7 @@
     {
      "category": "快穿",
      "median_read": 184000,
-     "sum_read": 1929000,
+     "sum_read": 1930000,
      "top_read": 297000,
      "delta": -3000
     },
@@ -880,10 +880,10 @@
     },
     {
      "category": "悬疑脑洞",
-     "median_read": 123000,
-     "sum_read": 1751000,
+     "median_read": 126000,
+     "sum_read": 1757000,
      "top_read": 516000,
-     "delta": -2500
+     "delta": 500
     },
     {
      "category": "星光璀璨",
@@ -902,7 +902,7 @@
     {
      "category": "女频悬疑",
      "median_read": 79000,
-     "sum_read": 837000,
+     "sum_read": 839000,
      "top_read": 155000,
      "delta": 0
     },
@@ -952,13 +952,6 @@
      "sum_read": 1766000,
      "top_read": 491000,
      "delta": -8500
-    },
-    {
-     "category": "青春甜宠",
-     "median_read": 87500,
-     "sum_read": 1030000,
-     "top_read": 201000,
-     "delta": 3000
     },
     {
      "category": "古言脑洞",
@@ -1025,10 +1018,10 @@
     },
     {
      "category": "游戏体育",
-     "median_read": 32500,
-     "sum_read": 351000,
+     "median_read": 33000,
+     "sum_read": 352000,
      "top_read": 71000,
-     "delta": -500
+     "delta": 0
     },
     {
      "category": "女频悬疑",
@@ -1040,7 +1033,7 @@
     {
      "category": "民国言情",
      "median_read": 15500,
-     "sum_read": 232775,
+     "sum_read": 238775,
      "top_read": 55000,
      "delta": 2000
     }
