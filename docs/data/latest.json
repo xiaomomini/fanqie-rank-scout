@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:11:07Z",
+ "generated_at": "2026-12-20T20:13:27Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -605,7 +605,7 @@
     {
      "category": "都市种田",
      "median_read": 263000,
-     "sum_read": 2764000,
+     "sum_read": 2770000,
      "top_read": 366000,
      "delta": -2000
     },
@@ -683,6 +683,13 @@
      "sum_read": 2340000,
      "top_read": 424000,
      "delta": -4000
+    },
+    {
+     "category": "动漫衍生",
+     "median_read": 159500,
+     "sum_read": 1971000,
+     "top_read": 349000,
+     "delta": -8000
     },
     {
      "category": "历史脑洞",
@@ -797,7 +804,7 @@
     {
      "category": "现言脑洞",
      "median_read": 266500,
-     "sum_read": 2829000,
+     "sum_read": 2821000,
      "top_read": 472000,
      "delta": 20000
     },
