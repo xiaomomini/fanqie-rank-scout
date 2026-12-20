@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://xiaomomini.github.io/fanqie-rank-scout/sitemap.xml
+Sitemap: http://47.254.78.206/rank/sitemap-ip.xml
