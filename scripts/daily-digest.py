@@ -110,6 +110,8 @@ def build(genres=None, top=3):
 
 
 def render(d):
+    pick_n = len(d["pick"])
+    pick_head = f"今天可以推这 {pick_n} 本" if pick_n else "今天这个题材没有可推的书（数据见下方新上榜/掉榜）"
     rows = []
     for i, b in enumerate(d["pick"], 1):
         g = (b.get("genres") or ["未分类"])[0]
@@ -132,8 +134,8 @@ def render(d):
   <div style="color:#f7f8f8;font-size:22px;font-weight:600;margin:8px 0 4px">{d['today']}</div>
   <div style="color:#8a8f98;font-size:13px">收录 {d['total']} 本 · 对比 {d['prev_day'] or '无'} 快照</div>
 
-  <div style="color:#f7f8f8;font-size:15px;font-weight:600;margin:22px 0 6px">今天可以推这 3 本</div>
-  <table style="width:100%;border-collapse:collapse">{''.join(rows)}</table>
+  <div style="color:#f7f8f8;font-size:15px;font-weight:600;margin:22px 0 6px">{pick_head}</div>
+  {('<table style="width:100%;border-collapse:collapse">' + ''.join(rows) + '</table>') if rows else ''}
 
   <div style="color:#f7f8f8;font-size:15px;font-weight:600;margin:22px 0 6px">新上榜</div>
   <ul style="margin:0;padding-left:18px;font-size:13px;color:#d0d6e0">{fresh}</ul>
