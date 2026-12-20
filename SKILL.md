@@ -53,3 +53,4 @@ metadata:
 - 平台每天 15:00 前更新数据；同一天多次抓取只保留当天第一份快照，否则「日增」会变成几小时的增量却被当成一天。
 
 数据页（含掉榜表与日增）：<https://xiaomomini.github.io/fanqie-rank-scout/>
+每日题材订阅（5 元/月，每天一封：你这个题材在涨的 3 本 + 一句角度）：<https://afdian.com/a/xiaomo-lab>（免费的数据照旧公开，订阅不改变任何免费内容）
