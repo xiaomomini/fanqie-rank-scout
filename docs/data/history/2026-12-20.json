@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:40:35Z",
+ "generated_at": "2026-12-20T20:43:02Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -535,7 +535,7 @@
     {
      "category": "都市日常",
      "median_read": 465000,
-     "sum_read": 5373000,
+     "sum_read": 5327000,
      "top_read": 797000,
      "delta": 0
     },
@@ -701,7 +701,7 @@
     {
      "category": "科幻末世",
      "median_read": 114000,
-     "sum_read": 1599000,
+     "sum_read": 1603000,
      "top_read": 486000,
      "delta": -2000
     },
@@ -838,10 +838,10 @@
     },
     {
      "category": "青春甜宠",
-     "median_read": 172500,
-     "sum_read": 2067000,
+     "median_read": 173500,
+     "sum_read": 2074000,
      "top_read": 366000,
-     "delta": 2000
+     "delta": 3000
     },
     {
      "category": "种田",
@@ -931,6 +931,13 @@
      "sum_read": 1753000,
      "top_read": 295000,
      "delta": 4000
+    },
+    {
+     "category": "快穿",
+     "median_read": 147500,
+     "sum_read": 1717000,
+     "top_read": 253000,
+     "delta": -7000
     },
     {
      "category": "宫斗宅斗",
