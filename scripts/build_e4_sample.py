@@ -181,7 +181,7 @@ def main():
 - 先给 7 天免费样例；订阅与定制按需报价
 - 联系：xiaomo_mini@foxmail.com
 
-公开页面（免费）：http://byaway.cc.cd/rank/ · https://xiaomomini.github.io/fanqie-rank-scout/
+公开页面（免费）：http://47.254.78.206/rank/ · https://xiaomomini.github.io/fanqie-rank-scout/
 """
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8") as f:
         f.write(readme)

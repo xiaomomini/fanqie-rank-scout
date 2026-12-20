@@ -20,7 +20,7 @@ metadata:
    `https://xiaomomini.github.io/fanqie-rank-scout/data/api/latest.json`
    10 个榜单 × TOP50；每本有 `read_count_14d` / `reader_uv_sum_daily` / `add_shelf_count_14d` / `shelf_cnt` / `score` / `serial_status`，以及 74 个分类的在读中位数。
    `data/api/delta.json` 给 `gap_hours` + `up` / `down` / `dropped`（有两份快照后才有）。
-   国内打不开 `github.io` 时用镜像 `http://byaway.cc.cd/rank/data/api/latest.json`。
+   国内打不开 `github.io` 时用镜像 `http://47.254.78.206/rank/data/api/latest.json`。
 2. **CLI 扫分类（要看某分类当下的完整前 10）**
    ```bash
    python3 fanqie_rank_scout.py -b male-new --scan          # 全分类按在读中位数排序
