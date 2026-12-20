@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:28:04Z",
+ "generated_at": "2026-12-20T20:30:28Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -535,16 +535,16 @@
     {
      "category": "都市日常",
      "median_read": 465000,
-     "sum_read": 5327000,
+     "sum_read": 5373000,
      "top_read": 797000,
      "delta": 0
     },
     {
      "category": "科幻末世",
-     "median_read": 425000,
-     "sum_read": 5264000,
+     "median_read": 427500,
+     "sum_read": 5269000,
      "top_read": 1098000,
-     "delta": -1500
+     "delta": 1000
     },
     {
      "category": "玄幻脑洞",
@@ -596,13 +596,6 @@
      "delta": 4000
     },
     {
-     "category": "动漫衍生",
-     "median_read": 270500,
-     "sum_read": 2900000,
-     "top_read": 441000,
-     "delta": 0
-    },
-    {
      "category": "都市种田",
      "median_read": 263000,
      "sum_read": 2770000,
@@ -611,15 +604,15 @@
     },
     {
      "category": "都市修真",
-     "median_read": 256500,
-     "sum_read": 3010000,
+     "median_read": 257500,
+     "sum_read": 3012000,
      "top_read": 556000,
-     "delta": -10500
+     "delta": -9500
     },
     {
      "category": "抗战谍战",
      "median_read": 215000,
-     "sum_read": 2215000,
+     "sum_read": 2227000,
      "top_read": 339000,
      "delta": 3000
     },
@@ -722,7 +715,7 @@
     {
      "category": "西方奇幻",
      "median_read": 98500,
-     "sum_read": 1229000,
+     "sum_read": 1237000,
      "top_read": 280000,
      "delta": -37000
     },
@@ -757,7 +750,7 @@
     {
      "category": "传统玄幻",
      "median_read": 56000,
-     "sum_read": 803000,
+     "sum_read": 804000,
      "top_read": 196000,
      "delta": -3000
     },
@@ -935,7 +928,7 @@
     {
      "category": "快穿",
      "median_read": 147500,
-     "sum_read": 1717000,
+     "sum_read": 1716000,
      "top_read": 253000,
      "delta": -7000
     },
@@ -1028,13 +1021,6 @@
      "median_read": 32500,
      "sum_read": 351000,
      "top_read": 71000,
-     "delta": -500
-    },
-    {
-     "category": "女频悬疑",
-     "median_read": 17000,
-     "sum_read": 239000,
-     "top_read": 69000,
      "delta": -500
     },
     {
