@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>题材体检 · 番茄</title>
-<meta name="description" content="输入题材或书名，得到一句话结论 + 四个数字：这个题材现在是在涨还是在退、竞品密度、你的书在同类里排第几、7 天在涨还是在跌。数据来自番茄 10 榜每日快照。">
+<meta name="description" content="输入题材或书名，得到一句话结论 + 四个数字：这个题材现在是在涨还是在退、竞品密度、你的书在同类里排第几、7 天在涨还是在跌。数据来自番茄 11 榜每日快照。">
 <meta property="og:title" content="题材体检 · 番茄">
 <meta property="og:description" content="输入题材或书名，一句话结论 + 四个数字：在涨还是在退、竞品密度、你的书在同类里的位置。">
 <meta property="og:type" content="website">
@@ -86,7 +86,7 @@
   </div>
 
   <div class="foot">
-    数据：番茄 10 榜 · 每日快照 · <span id="day"></span><br>
+    数据：番茄 11 榜 · 每日快照 · <span id="day"></span><br>
     中位在读 = 该题材在榜作品的典型水位；趋势 = 近 <span id='td'>7</span> 天同批书中位变化<br>
     这份数字是免费的。想要「这本书该改哪儿」的书面判断 →
     <a href="mailto:xiaomo_mini@foxmail.com?subject=题材体检追问&body=书名或题材%3A%0A现在写到第几章%3A%0A">发一封邮件</a><br>
@@ -203,7 +203,7 @@ $('#go').onclick = () => {
     `${v.t}`,
     `在榜 ${g.n} 本 · 中位在读 ${fmt(g.median_read)} · ${(DATA.trend_days||7)} 天 ${g.trend7_pct === null ? '样本不足' : ((g.trend7_pct>0?'+':'') + g.trend7_pct + '%')} · 新书占比 ${g.new_share}%`,
     book ? `我的书：${book.title}（${fmt(book.read)} 在读）` : '',
-    '数据：番茄 10 榜每日快照',
+    '数据：番茄 11 榜每日快照',
   ].filter(Boolean);
   $('#copy').onclick = () => {
     navigator.clipboard.writeText(lines.join('\n')).then(() => {
