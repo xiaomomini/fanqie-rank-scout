@@ -417,8 +417,23 @@ def render(data, api_html=""):
                     "<th>在读中位</th><th>日变化</th><th>榜首在读</th></tr></thead><tbody>%s</tbody></table></div>"
                     % (esc(s["board"]), "".join(trs)))
 
+    afdian_url = ""
+    afdian_file = os.path.join(os.path.dirname(OUT), "afdian.txt")
+    if os.path.exists(afdian_file):
+        afdian_url = open(afdian_file, encoding="utf-8").read().strip()
     pay_path = os.path.join(OUT, "assets", "pay.png")
-    if os.path.exists(pay_path):
+    if afdian_url:
+        pay_html = (
+            '<div class="pay">'
+            '<div class="pay-l">'
+            '<div class="pay-k">订阅 · 每日定制选题</div>'
+            '<div class="pay-t">9.9 元 / 月</div>'
+            '<div class="pay-d">每天一封：<b>你这个题材</b>里正在涨、加架率高、你还没推过的 3 本书，各带一句口播角度。退订回邮件即可。</div>'
+            '<div class="pay-s"><a href="%s" target="_blank" rel="noopener">在爱发电订阅 →</a></div>'
+            '</div>'
+            '</div>'
+        ) % esc(afdian_url)
+    elif os.path.exists(pay_path):
         pay_html = (
             '<div class="pay">'
             '<div class="pay-l">'
