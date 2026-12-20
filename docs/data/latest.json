@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T21:07:46Z",
+ "generated_at": "2026-12-20T21:10:06Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -131,128 +131,7 @@
   {
    "board": "男频新书榜",
    "category": "都市脑洞",
-   "rows": [
-    {
-     "rank": 1,
-     "title": "??苦?????殴?黄毛",
-     "author": "吞萝卜",
-     "read_text": "47.4万",
-     "status": "连载中",
-     "last_chapter": "第106章 这个斌斌就是逊啦～",
-     "last_update": "2026-12-20 01:20",
-     "word_count_wan": null,
-     "read_num": 474000,
-     "ratio": null
-    },
-    {
-     "rank": 2,
-     "title": "???厨?怎?混?恋综??？",
-     "author": "墨",
-     "read_text": "41.4万",
-     "status": "连载中",
-     "last_chapter": "第112章 只怕自己的措辞不够犀利",
-     "last_update": "2026-12-18 09:40",
-     "word_count_wan": null,
-     "read_num": 414000,
-     "ratio": null
-    },
-    {
-     "rank": 3,
-     "title": "?局架空班??，?管??八?？",
-     "author": "蓝",
-     "read_text": "33.9万",
-     "status": "连载中",
-     "last_chapter": "第72章 通缉犯真的出现了",
-     "last_update": "2026-12-19 23:57",
-     "word_count_wan": null,
-     "read_num": 339000,
-     "ratio": null
-    },
-    {
-     "rank": 4,
-     "title": "????：嘉宾怎??????？",
-     "author": "调",
-     "read_text": "25万",
-     "status": "连载中",
-     "last_chapter": "第105章 两封信与《此生不换》！两块五的冰啤酒实锤了！",
-     "last_update": "2026-12-20 10:40",
-     "word_count_wan": null,
-     "read_num": 250000,
-     "ratio": null
-    },
-    {
-     "rank": 5,
-     "title": "????！???卡签?系统！",
-     "author": "木木二爷",
-     "read_text": "21.8万",
-     "status": "连载中",
-     "last_chapter": "第090章 第一道门：外羡门",
-     "last_update": "2026-12-20 18:58",
-     "word_count_wan": null,
-     "read_num": 218000,
-     "ratio": null
-    },
-    {
-     "rank": 6,
-     "title": "?豪：???选二，?躺???佬",
-     "author": "晚宵夜",
-     "read_text": "20万",
-     "status": "连载中",
-     "last_chapter": "第119章 ：被一颗星撞坏了好事",
-     "last_update": "2026-12-20 23:54",
-     "word_count_wan": null,
-     "read_num": 200000,
-     "ratio": null
-    },
-    {
-     "rank": 7,
-     "title": "?局契约?婚，?婆?????抱",
-     "author": "墨客",
-     "read_text": "19.1万",
-     "status": "连载中",
-     "last_chapter": "第130章 誓死保护秦朗安危",
-     "last_update": "2026-12-18 13:56",
-     "word_count_wan": null,
-     "read_num": 191000,
-     "ratio": null
-    },
-    {
-     "rank": 8,
-     "title": "????医，怎?混?恋综?？",
-     "author": "幻苹",
-     "read_text": "17.4万",
-     "status": "连载中",
-     "last_chapter": "第113章 荒岛找水源比赛，雷烈挖出苦咸水 vs 陈牧看草挖甘泉！",
-     "last_update": "2026-12-19 23:08",
-     "word_count_wan": null,
-     "read_num": 174000,
-     "ratio": null
-    },
-    {
-     "rank": 9,
-     "title": "????，?暴富财务???",
-     "author": "爆火龙夏",
-     "read_text": "16.8万",
-     "status": "连载中",
-     "last_chapter": "第93章 大小姐21万的礼物",
-     "last_update": "2026-12-20 23:31",
-     "word_count_wan": null,
-     "read_num": 168000,
-     "ratio": null
-    },
-    {
-     "rank": 10,
-     "title": "???旅宣传，?拍盗笔???约",
-     "author": "夏洛啊",
-     "read_text": "16.5万",
-     "status": "连载中",
-     "last_chapter": "第69章 考勤和作业，怎么同时来了",
-     "last_update": "2026-12-20 23:55",
-     "word_count_wan": null,
-     "read_num": 165000,
-     "ratio": null
-    }
-   ]
+   "rows": []
   },
   {
    "board": "女频阅读榜",
@@ -556,7 +435,7 @@
     {
      "category": "历史古代",
      "median_read": 362500,
-     "sum_read": 4024000,
+     "sum_read": 4043000,
      "top_read": 833000,
      "delta": -3000
     },
@@ -591,7 +470,7 @@
     {
      "category": "悬疑灵异",
      "median_read": 272000,
-     "sum_read": 3957000,
+     "sum_read": 3958000,
      "top_read": 826000,
      "delta": 4000
     },
@@ -804,16 +683,16 @@
     {
      "category": "现言脑洞",
      "median_read": 266500,
-     "sum_read": 2815000,
+     "sum_read": 2821000,
      "top_read": 472000,
      "delta": 20000
     },
     {
      "category": "宫斗宅斗",
-     "median_read": 258000,
-     "sum_read": 3014000,
+     "median_read": 259500,
+     "sum_read": 3017000,
      "top_read": 578000,
-     "delta": 0
+     "delta": 1500
     },
     {
      "category": "玄幻言情",
@@ -832,7 +711,7 @@
     {
      "category": "快穿",
      "median_read": 184000,
-     "sum_read": 1929000,
+     "sum_read": 1927000,
      "top_read": 297000,
      "delta": -3000
     },
