@@ -9,11 +9,11 @@
 
 | 你是 | 怎么用 | 要装什么 |
 |---|---|---|
-| 只想看看题材还能不能写 | [**题材体检**](https://xiaomomini.github.io/fanqie-rank-scout/checkup.html)（[国内镜像](http://47.254.78.206/rank/checkup.html)）：输入书名或选题材，10 秒出结论 | 不用装，打开就用 |
+| 只想看看题材还能不能写 | [**题材体检**](https://xiaomomini.github.io/fanqie-rank-scout/checkup.html)（[国内镜像](http://xiaomo-mini.cc.cd/rank/checkup.html)）：输入书名或选题材，10 秒出结论 | 不用装，打开就用 |
 | 想看完整榜单数据 | [**每日榜单页**](https://xiaomomini.github.io/fanqie-rank-scout/)：11 榜 × TOP50 + 74 个分类中位数 | 不用装 |
 | 想让 AI 帮你查 | `npx skills add xiaomomini/fanqie-rank-scout` | 一条命令 |
 
-国内访问 `github.io` 不通时，用镜像 http://47.254.78.206/rank/ （体检页 `http://47.254.78.206/rank/checkup.html`）
+国内访问 `github.io` 不通时，用镜像 **http://xiaomo-mini.cc.cd/rank/**（体检页 `http://xiaomo-mini.cc.cd/rank/checkup.html`）—— 同一份数据，VPS 主机。
 
 **DSH（DeepSeek Harness）用户**：把本仓库 `.dsh/skills/fanqie-rank-scan/` 整个目录复制到 `~/.dsh/skills/` 即可（`cp -r .dsh/skills/fanqie-rank-scan ~/.dsh/skills/`）。DSH 会扫 `<project>/.dsh/skills`（rank 100）和 `~/.dsh/skills`（rank 400）、`~/.agents/skills`（rank 500），顶层 `<name>/SKILL.md` 是它的 skill 格式（frontmatter 含 `whenToUse`）；项目 root 里直接跑也会被发现。其它 agent 照旧 `npx skills add`。
 
