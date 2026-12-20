@@ -33,8 +33,10 @@
 ## 其他接口
 
 - `data/latest.json` — 分类热度（74 分类）
-- `data/api/latest.json` — 10 榜 × TOP50 精确字段
-- `data/api/delta.json` — 24h 涨跌与掉榜（隔多久看 `interval_hours`）
+- `data/api/latest.json` — 11 榜 × TOP50 精确字段，**每行带 `delta_read`**（24h 在读变化，正=涨；0=没变或没对上昨天）· 顶层带 `delta_url` / `checkup_url` / `mini_url` / `schema_url` 指路（相对路径）
+- `data/api/latest.min.json` — 70KB 轻量版（id/title/read/chapters/rank/genres）
+- `data/api/delta.json` — 24h 涨跌与掉榜（隔多久看 `gap_hours`）
+- `data/checkup.json` — 题材体检聚合（52 题材 / 357 本）
 - `data/api/history/YYYY-MM-DD.json` — 每日快照
 
 ## 数据来源

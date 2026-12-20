@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:32:48Z",
+ "generated_at": "2026-12-20T20:34:13Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -535,16 +535,16 @@
     {
      "category": "都市日常",
      "median_read": 465000,
-     "sum_read": 5373000,
+     "sum_read": 5327000,
      "top_read": 797000,
      "delta": 0
     },
     {
      "category": "科幻末世",
-     "median_read": 427500,
-     "sum_read": 5269000,
+     "median_read": 425000,
+     "sum_read": 5264000,
      "top_read": 1098000,
-     "delta": 1000
+     "delta": -1500
     },
     {
      "category": "玄幻脑洞",
@@ -701,7 +701,7 @@
     {
      "category": "科幻末世",
      "median_read": 114000,
-     "sum_read": 1603000,
+     "sum_read": 1599000,
      "top_read": 486000,
      "delta": -2000
     },
@@ -722,7 +722,7 @@
     {
      "category": "西方奇幻",
      "median_read": 98500,
-     "sum_read": 1237000,
+     "sum_read": 1229000,
      "top_read": 280000,
      "delta": -37000
     },
@@ -838,15 +838,15 @@
     },
     {
      "category": "青春甜宠",
-     "median_read": 172500,
-     "sum_read": 2067000,
+     "median_read": 173500,
+     "sum_read": 2074000,
      "top_read": 366000,
-     "delta": 2000
+     "delta": 3000
     },
     {
      "category": "种田",
      "median_read": 152000,
-     "sum_read": 1517000,
+     "sum_read": 1519000,
      "top_read": 255000,
      "delta": -1000
     },
@@ -1005,7 +1005,7 @@
     {
      "category": "悬疑脑洞",
      "median_read": 45000,
-     "sum_read": 553000,
+     "sum_read": 550000,
      "top_read": 125000,
      "delta": 1500
     },
