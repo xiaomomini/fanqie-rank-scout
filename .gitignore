@@ -8,3 +8,5 @@ var_*.csv
 # E4 free-sample artifacts (generated, attach-only)
 var/e4-sample/
 var/e4-sample.zip
+*.bak-*
+docs/*.bak*
