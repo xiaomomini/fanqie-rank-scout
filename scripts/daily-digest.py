@@ -69,13 +69,29 @@ def pct(x):
 
 
 def angle(g, delta, rate):
-    g = (g or "")[:6]
+    """一句口播角度 —— 优先用这本书自己的数字，不用模板句（避免 5 本都一样）。"""
+    parts = []
+    if rate is not None and rate >= 0.12:
+        parts.append("加架率 %.0f%%（高于常见水位）" % (rate * 100))
+    elif rate is not None and rate >= 0.05:
+        parts.append("加架率 %.0f%%（在正常水位）" % (rate * 100))
+    if delta is not None and delta > 0:
+        if delta >= 30000:
+            parts.append("24h +%s 万" % round(delta / 10000, 1))
+        elif delta >= 1000:
+            parts.append("24h +%s" % f"{delta:,}")
+    g = (g or "").strip()
+    if parts:
+        base = "·".join(parts)
+        if g:
+            return f"{base}｜这个题材有人看（{g}）"
+        return base
+    # 兜底：没有数字信号就说一句题材话
     if "悬疑" in g or "灵异" in g: return "熬夜党吃这一口"
     if "都市" in g: return "通勤路上能追"
     if "玄幻" in g or "仙侠" in g: return "老书虫的口味"
     if "历史" in g: return "男频硬通货"
     if "豪门" in g or "言情" in g: return "女频情绪价值"
-    if rate and rate >= 0.08: return "读者点进来还愿意收藏"
     return "在读在涨，值得一试"
 
 
