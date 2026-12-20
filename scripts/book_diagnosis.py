@@ -40,7 +40,7 @@ def main():
     lines = [
         f"# {b['title']}",
         f"- 题材 {g['name']} · 在榜 {g['n']} 本 · 中位在读 {g['median_read']:,}",
-        f"- 在读 {b['read']:,}（第 {b['rank']} 名）· 相对中位 {ratio:.1f}x",
+        f"- 在读 {b['read']:,}（{b.get('board') or '榜单'} 第 {b['rank']} 名）· 相对中位 {ratio:.1f}x · 同题材在榜 {g['n']} 本",
         f"- 近 {days} 天 {dd:+,}" if dd is not None else "- delta 未知",
         f"- 章节 {b['chapters']} · 每章 {b['read']/max(b['chapters'],1):,.0f} 在读",
         f"- 题材 {days} 天趋势 {g.get('trend7_pct')}%（{g['n']} 本同批）",
