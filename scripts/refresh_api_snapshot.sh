@@ -8,7 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 KIT_DIR="${KIT_DIR:-$HOME/projects/inkflow/vendor/fanqie-hongguo-api-kit}"
-BOARDS="${1:-101,108,111,109,102,100,200,104,201,601}"
+BOARDS="${1:-101,108,111,109,102,100,200,104,201,601,113}"
 OUT="docs/data/api/latest.json"
 TMP="$(mktemp -t rank-api.XXXXXX.json)"
 BUN="$HOME/.bun/bin/bun"

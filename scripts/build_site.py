@@ -102,7 +102,7 @@ API_HIST = os.path.join(DATA, "api", "history")
 
 
 def load_api():
-    """读本地接口快照（10 榜 × TOP50 精确字段）；没有就跳过整段。"""
+    """读本地接口快照（11 榜 × TOP50 精确字段）；没有就跳过整段。"""
     if not os.path.isfile(API_LATEST):
         return None
     try:
@@ -225,7 +225,7 @@ def delta_payload(api, prev_idx, dropped_floor=10000, dropped_rank=25):
 
 
 def render_api(api, prev_day, prev_idx, prev_at=None):
-    """精确字段区：10 个榜 × TOP50，含 14 天在读 / 累计阅读人次 / 加书架 / 收藏率，以及日增量榜。
+    """精确字段区：11 个榜 × TOP50，含 14 天在读 / 累计阅读人次 / 加书架 / 收藏率，以及日增量榜。
 
     口径（2026-11-28 用 12 本书对 detail 接口逐项核对过）：
       read=read_count=reader_uv_14day（14 天在读 UV，不是瞬时在读数）
@@ -334,7 +334,7 @@ def render_api(api, prev_day, prev_idx, prev_at=None):
                       "<tbody>%s</tbody></table></div>" % mrows(pay["dropped"][:12], False))
         if cards:
             movers = (
-                "<h2>在读增量 <small>· %s（同一本书 read_count 差值，10 榜去重后 %d 本）</small></h2>"
+                "<h2>在读增量 <small>· %s（同一本书 read_count 差值，11 榜去重后 %d 本）</small></h2>"
                 "<div class=grid>%s</div>"
                 '<p class=note>「掉出榜单」= 上一份快照名次在前 25、本次不在任何一个榜（榜尾消失的多半是'
                 "榜单变短，已排除）。仍可能受平台返回条数波动影响，别当唯一证据。</p>" % (
@@ -464,9 +464,9 @@ def render(data, api_html=""):
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>番茄榜单 · %(day)s · 每日快照</title>
-<meta name="description" content="番茄小说 10 个榜单各 TOP50、74 个分类在读热度，每天自动更新。每本书给 14 天在读、14 天加架率、24 小时增量。">
+<meta name="description" content="番茄小说 11 个榜单各 TOP50、74 个分类在读热度，每天自动更新。每本书给 14 天在读、14 天加架率、24 小时增量。">
 <meta property="og:title" content="番茄榜单 · 每日快照">
-<meta property="og:description" content="10 榜 × TOP50 精确数据 + 74 个分类在读中位数与日变化。">
+<meta property="og:description" content="11 榜 × TOP50 精确数据 + 74 个分类在读中位数与日变化。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -611,7 +611,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
 <div class="hero">
   <div class="kicker">番茄小说 · 每日榜单快照</div>
   <h1>今天，多少人在读这些书</h1>
-  <p class="lede">10 个榜单、每榜 TOP50，按平台名次排列。每本书附 14 天在读、加架率、近期强度——榜单页上没有的几列。</p>
+  <p class="lede">11 个榜单、每榜 TOP50，按平台名次排列。每本书附 14 天在读、加架率、近期强度——榜单页上没有的几列。</p>
   <div class="cta">
     <a class="btn primary" href="checkup.html">查题材可行性</a>
     <a class="btn" href="data/api/latest.json">原始数据</a>
@@ -621,7 +621,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
     <span class="svc-n">页面与开源工具永久免费；诊断是人工判断，不是数据订阅。</span>
   </div>
   <div class="svc">
-    <b>给工具作者</b>全量 JSON/CSV 与每日历史快照（10 榜 × TOP50，含 24h 增量与掉榜）可直接接进你的工具，开源项目免费。需要定制监控或私有部署，来信说明用途与频率：<a href="mailto:xiaomo_mini@foxmail.com?subject=数据接入">xiaomo_mini@foxmail.com</a><br>
+    <b>给工具作者</b>全量 JSON/CSV 与每日历史快照（11 榜 × TOP50，含 24h 增量与掉榜）可直接接进你的工具，开源项目免费。需要定制监控或私有部署，来信说明用途与频率：<a href="mailto:xiaomo_mini@foxmail.com?subject=数据接入">xiaomo_mini@foxmail.com</a><br>
     <span class="svc-n">只有平台公开展示的计数（在读、书架、评分、字数），不含正文。</span><br>
     <span class="svc-n">先看样例：<a href="data/samples.csv">data/samples.csv</a>（180 行真实在榜书）· <a href="data/samples.json">data/samples.json</a>（同款 JSON，含 sha256 前 12 位）</span>
   </div>
@@ -648,7 +648,7 @@ footer{margin-top:64px;color:var(--dim2);font-size:12.5px;border-top:1px solid v
 
 <footer>
 数据取自番茄小说公开榜单页（无需登录），在读为平台口径，每天刷新一版快照。<br>
-机器可读：<a href="data/latest.json">data/latest.json</a>（分类热度）· <a href="data/api/latest.json">data/api/latest.json</a>（10 榜 TOP50 精确字段）
+机器可读：<a href="data/latest.json">data/latest.json</a>（分类热度）· <a href="data/api/latest.json">data/api/latest.json</a>（11 榜 TOP50 精确字段）
 </footer>
 </div>
 <script>

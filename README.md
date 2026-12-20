@@ -1,6 +1,6 @@
 # 番茄小说榜单选材工具
 
-**写之前先看榜。** 10 个榜单每天一份快照，告诉你一个题材还有多少读者、在涨还是在跌、榜上都是谁。
+**写之前先看榜。** 11 个榜单每天一份快照，告诉你一个题材还有多少读者、在涨还是在跌、榜上都是谁。
 
 [![mcpservers.org](https://img.shields.io/badge/mcpservers.org-listed-3fb950?style=flat-square)](https://mcpservers.org/servers/xiaomomini/fanqie-rank-scout)
 [![Awesome MCP ZH](https://img.shields.io/badge/Awesome--MCP--ZH-listed-3fb950?style=flat-square)](https://github.com/yzfly/Awesome-MCP-ZH)
@@ -10,7 +10,7 @@
 | 你是 | 怎么用 | 要装什么 |
 |---|---|---|
 | 只想看看题材还能不能写 | [**题材体检**](https://xiaomomini.github.io/fanqie-rank-scout/checkup.html)（[国内镜像](http://47.254.78.206/rank/checkup.html)）：输入书名或选题材，10 秒出结论 | 不用装，打开就用 |
-| 想看完整榜单数据 | [**每日榜单页**](https://xiaomomini.github.io/fanqie-rank-scout/)：10 榜 × TOP50 + 74 个分类中位数 | 不用装 |
+| 想看完整榜单数据 | [**每日榜单页**](https://xiaomomini.github.io/fanqie-rank-scout/)：11 榜 × TOP50 + 74 个分类中位数 | 不用装 |
 | 想让 AI 帮你查 | `npx skills add xiaomomini/fanqie-rank-scout` | 一条命令 |
 
 国内访问 `github.io` 不通时，用镜像 http://47.254.78.206/rank/ （体检页 `http://47.254.78.206/rank/checkup.html`）
@@ -28,8 +28,8 @@
 ## 网页版
 
 - **[题材体检](https://xiaomomini.github.io/fanqie-rank-scout/checkup.html)** —— 输入书名或题材，一句话结论 + 四个数字（在榜数 / 中位在读 / 7 天趋势 / 新书占比）。附 32 秒演示视频。
-- **[每日榜单](https://xiaomomini.github.io/fanqie-rank-scout/)** —— 10 个榜单各 TOP50（推荐/新书/阅读/追更/黑马/完本/巅峰/口碑/听书/短篇）+ 74 个分类的在读中位数，每天刷新。
-- **机器可读**：`/data/latest.json`（分类热度）、`/data/api/latest.json`（10 榜精确字段）、`/data/api/delta.json`（24h 涨跌与掉榜）、`/data/checkup.json`（题材体检聚合）。
+- **[每日榜单](https://xiaomomini.github.io/fanqie-rank-scout/)** —— 11 个榜单各 TOP50（推荐/新书/阅读/追更/黑马/完本/巅峰/口碑/听书/短篇）+ 74 个分类的在读中位数，每天刷新。
+- **机器可读**：`/data/latest.json`（分类热度）、`/data/api/latest.json`（11 榜精确字段）、`/data/api/delta.json`（24h 涨跌与掉榜）、`/data/checkup.json`（题材体检聚合）。
 
 数据每天 12:15 左右更新一版；页面顶部显示的是真实抓取时间，不是写死的日期。
 
