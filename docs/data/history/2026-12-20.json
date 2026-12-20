@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:27:29Z",
+ "generated_at": "2026-12-20T20:28:04Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -535,16 +535,16 @@
     {
      "category": "都市日常",
      "median_read": 465000,
-     "sum_read": 5373000,
+     "sum_read": 5327000,
      "top_read": 797000,
      "delta": 0
     },
     {
      "category": "科幻末世",
-     "median_read": 427500,
-     "sum_read": 5269000,
+     "median_read": 425000,
+     "sum_read": 5264000,
      "top_read": 1098000,
-     "delta": 1000
+     "delta": -1500
     },
     {
      "category": "玄幻脑洞",
@@ -589,17 +589,17 @@
      "delta": -3500
     },
     {
+     "category": "悬疑灵异",
+     "median_read": 272000,
+     "sum_read": 3958000,
+     "top_read": 826000,
+     "delta": 4000
+    },
+    {
      "category": "动漫衍生",
      "median_read": 270500,
      "sum_read": 2900000,
      "top_read": 441000,
-     "delta": 0
-    },
-    {
-     "category": "悬疑灵异",
-     "median_read": 268000,
-     "sum_read": 3950000,
-     "top_read": 826000,
      "delta": 0
     },
     {
@@ -611,15 +611,15 @@
     },
     {
      "category": "都市修真",
-     "median_read": 257500,
-     "sum_read": 3012000,
+     "median_read": 256500,
+     "sum_read": 3010000,
      "top_read": 556000,
-     "delta": -9500
+     "delta": -10500
     },
     {
      "category": "抗战谍战",
      "median_read": 215000,
-     "sum_read": 2227000,
+     "sum_read": 2215000,
      "top_read": 339000,
      "delta": 3000
     },
@@ -757,7 +757,7 @@
     {
      "category": "传统玄幻",
      "median_read": 56000,
-     "sum_read": 804000,
+     "sum_read": 803000,
      "top_read": 196000,
      "delta": -3000
     },
@@ -921,7 +921,7 @@
     {
      "category": "豪门总裁",
      "median_read": 283000,
-     "sum_read": 2947000,
+     "sum_read": 2939000,
      "top_read": 482000,
      "delta": -28500
     },
@@ -935,7 +935,7 @@
     {
      "category": "快穿",
      "median_read": 147500,
-     "sum_read": 1716000,
+     "sum_read": 1717000,
      "top_read": 253000,
      "delta": -7000
     },
