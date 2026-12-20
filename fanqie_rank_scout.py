@@ -142,6 +142,33 @@ def resolve_book(book_id):
     return out
 
 
+# ── 快照回退：详情页反查拿不到时，用每日快照 latest.json 里同 book_id 的书名/作者/章节 ──
+_SNAP = None
+
+
+def _snapshot_map():
+    global _SNAP
+    if _SNAP is not None:
+        return _SNAP
+    _SNAP = {}
+    import os
+    for cand in (
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data", "api", "latest.json"),
+        "/home/chengxu/projects/fanqie-rank-scout/docs/data/api/latest.json",
+    ):
+        if os.path.exists(cand):
+            try:
+                d = json.load(open(cand, encoding="utf-8"))
+                for b in d.get("boards") or []:
+                    for r in b.get("rows") or []:
+                        if r.get("id"):
+                            _SNAP[str(r["id"])] = r
+                break
+            except Exception:
+                pass
+    return _SNAP
+
+
 def disp_width(text):
     return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
 
@@ -278,6 +305,15 @@ def main(argv=None):
             row["title"] = info.get("title") or row["title"]
             row["author"] = info.get("author") or row["author"]
             row["word_count_wan"] = info.get("word_count_wan")
+            # 详情页反查失败（拿不到书名）→ 用每日快照里同 book_id 的书名/作者兜底
+            if PUA_RE.search(row.get("title") or ""):
+                snap = _snapshot_map().get(str(row.get("book_id")))
+                if snap and snap.get("title"):
+                    row["title"] = snap["title"]
+                    if not row.get("author") or len(row.get("author") or "") <= 4:
+                        row["author"] = snap.get("author") or row.get("author")
+                    if snap.get("chapters"):
+                        row.setdefault("chapters", snap["chapters"])
             return row
 
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -298,6 +334,15 @@ def main(argv=None):
         print(json.dumps(rows, ensure_ascii=False, indent=2))
     else:
         print_table(rows, category, board_name)
+
+    # 如果大量书名是 □ → 说明番茄详情页反查不可用（2026-12 起 /page/<id> 返回 0 字节）
+    pua_n = sum(1 for r in rows if "□" in (r.get("title") or ""))
+    if rows and pua_n > len(rows) // 2:
+        sys.stderr.write(
+            "注意：%d/%d 本书名含 □（详情页反查被平台拦了）。\n"
+            "读数和排名仍来自榜单页，可信；书名请到 https://fanqienovel.com/page/<book_id> 手看，\n"
+            "每日快照 JSON（11 榜 top50，书名完整，但不是全部分类榜）：https://xiaomomini.github.io/fanqie-rank-scout/data/api/latest.json\n"
+            % (pua_n, len(rows)))
 
     if args.csv:
         with open(args.csv, "w", encoding="utf-8-sig", newline="") as fh:
