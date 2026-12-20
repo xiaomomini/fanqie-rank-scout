@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:50:22Z",
+ "generated_at": "2026-12-20T20:52:44Z",
  "source": "https://fanqienovel.com/rank",
  "boards": [
   {
@@ -346,12 +346,12 @@
      "rank": 8,
      "title": "攀?枝",
      "author": "鹭双",
-     "read_text": "12.9万",
+     "read_text": "13万",
      "status": "已完结",
      "last_chapter": "番外 新春番外 故人来信&amp;新年快乐",
      "last_update": "2025-01-22 00:40",
      "word_count_wan": null,
-     "read_num": 129000,
+     "read_num": 130000,
      "ratio": null
     },
     {
@@ -589,17 +589,17 @@
      "delta": -3500
     },
     {
+     "category": "悬疑灵异",
+     "median_read": 272000,
+     "sum_read": 3958000,
+     "top_read": 826000,
+     "delta": 4000
+    },
+    {
      "category": "动漫衍生",
      "median_read": 270500,
      "sum_read": 2900000,
      "top_read": 441000,
-     "delta": 0
-    },
-    {
-     "category": "悬疑灵异",
-     "median_read": 268000,
-     "sum_read": 3950000,
-     "top_read": 826000,
      "delta": 0
     },
     {
@@ -743,7 +743,7 @@
     {
      "category": "东方仙侠",
      "median_read": 87500,
-     "sum_read": 1175000,
+     "sum_read": 1174000,
      "top_read": 246000,
      "delta": 8000
     },
@@ -810,10 +810,10 @@
     },
     {
      "category": "宫斗宅斗",
-     "median_read": 259500,
-     "sum_read": 3017000,
+     "median_read": 258000,
+     "sum_read": 3014000,
      "top_read": 578000,
-     "delta": 1500
+     "delta": 0
     },
     {
      "category": "玄幻言情",
@@ -846,7 +846,7 @@
     {
      "category": "种田",
      "median_read": 152000,
-     "sum_read": 1515000,
+     "sum_read": 1519000,
      "top_read": 255000,
      "delta": -1000
     },
@@ -970,7 +970,7 @@
     {
      "category": "职场婚恋",
      "median_read": 77000,
-     "sum_read": 1144000,
+     "sum_read": 1141000,
      "top_read": 433000,
      "delta": 0
     },
@@ -984,7 +984,7 @@
     {
      "category": "女频衍生",
      "median_read": 57500,
-     "sum_read": 692000,
+     "sum_read": 688000,
      "top_read": 169000,
      "delta": 2000
     },
