@@ -22,7 +22,7 @@ metadata:
    11 个榜单 × TOP50；每本字段：`id` `title` `author` `read`（14 天在读） `read_all`（累计人次） `shelf`（14 天书架） `shelf_hist`（累计加书架） `listen` `words` `score` `status` `chapters` `last_ch` `last_at` `tags` `genres` `rank` `delta_read`（24h 在读变化：正=涨，0=没变/没对上昨天，可直接按它找「正在涨的」）。
    轻量版（70KB）：`data/api/latest.min.json`，只有 `id title read chapters rank genres`。
    `data/api/delta.json` 给 `gap_hours` + `up` / `down` / `dropped`（有两份快照后才有）。
-   国内打不开 `github.io` 时用镜像 `http://47.254.78.206/rank/data/api/latest.json`。
+   国内打不开 `github.io` 时用镜像 `http://xiaomo-mini.cc.cd/rank/data/api/latest.json`。
 2. **CLI 扫分类（要看某分类当下的完整前 10）**
    ```bash
    python3 fanqie_rank_scout.py -b male-new --scan          # 全分类按在读中位数排序
