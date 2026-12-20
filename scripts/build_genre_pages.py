@@ -133,7 +133,7 @@ def main():
 <div class="foot">数据取自番茄小说公开榜单（推荐 / 新书 / 阅读 / 追更 / 黑马 / 完本 / 巅峰 / 口碑 / 听书 / 短篇），
 每本书的在读、字数、状态为平台原始字段，按在读排序；在读/万字 = 在读 ÷ 字数（万字），用来看「同样字数下谁更抓人」。
 每日自动刷新，机器可读快照见 <a href="../data/api/latest.json">latest.json</a>。
-<a href="./index.html">← 全部题材</a></div></div></body></html>"""
+<a href="./index.html">← 全部题材</a> · <a href="https://afdian.com/a/xiaomo-lab" target="_blank" rel="noopener">订阅 · 5 元/月（每天推 3 本 + 一句角度）</a></div></div></body></html>"""
         open(os.path.join(OUTDIR, fn), "w", encoding="utf-8").write(page)
         made.append((g, len(rows), med, fn))
 
@@ -157,7 +157,7 @@ def main():
 <p class="lede">{len(made)} 个题材，按在榜书数排序。每个题材页给该题材的真实在榜书、在读中位数与在读/万字，用来判断一个题材还值不值得写。</p></div>
 <div class="list">{items}</div>
 <div class="foot">口径：只统计出现在番茄公开榜单 TOP50 的书，题材取平台 genres 前三个标签；样本外的小众题材不在表内。
-<a href="../index.html">← 返回榜单首页</a></div></div></body></html>"""
+<a href="../index.html">← 返回榜单首页</a> · <a href="https://afdian.com/a/xiaomo-lab" target="_blank" rel="noopener">订阅 · 5 元/月</a></div></div></body></html>"""
     open(os.path.join(OUTDIR, "index.html"), "w", encoding="utf-8").write(hub)
     old.add("index.html")
 
