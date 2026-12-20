@@ -177,6 +177,9 @@ def main():
         sm += "<changefreq>daily</changefreq><priority>0.8</priority></url>"
     sm += "</urlset>\n"
     open(f"{ROOT}/docs/sitemap.xml", "w", encoding="utf-8").write(sm)
+    # IP 镜像版（同样 URL，host 换 http://47.254.78.206/rank）—— 给抓 IP 的爬虫用
+    sm_ip = sm.replace(BASE, "http://47.254.78.206/rank")
+    open(f"{ROOT}/docs/sitemap-ip.xml", "w", encoding="utf-8").write(sm_ip)
 
     if "--quiet" not in sys.argv:
         print(f"genres={len(made)} sitemap_urls={len(urls)} out={OUTDIR}")
