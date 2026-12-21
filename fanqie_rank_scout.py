@@ -127,9 +127,33 @@ def parse_read_count(text):
 
 
 def resolve_book(book_id):
-    """书籍详情页是普通文本（无字体混淆），用来反查真实书名/作者/字数。"""
-    html = http_get("%s/page/%s" % (BASE, book_id))
+    """反查真实书名/作者/字数。
+    1) 先打公开 JSON 接口 /api/book/info?bookId= （2026-12 起 SSR 详情页返 0 字节，接口还有）；
+    2) 拿不到再退回 SSR 详情页（旧路，可能空）。
+    """
     out = {}
+    try:
+        import urllib.parse
+        raw = http_get("%s/api/book/info?bookId=%s" % (BASE, urllib.parse.quote(str(book_id))))
+        if raw:
+            j = json.loads(raw)
+            d = j.get("data") or {}
+            if d.get("bookName"):
+                out["title"] = clean(d["bookName"]).strip()
+            if d.get("authorName") or d.get("author"):
+                out["author"] = d.get("authorName") or d.get("author")
+            wn = d.get("wordNumber")
+            try:
+                wn = float(wn)          # 接口给字符串 "165339"
+            except (TypeError, ValueError):
+                wn = 0
+            if wn > 0:
+                out["word_count_wan"] = round(wn / 10000.0, 1)
+            if out.get("title"):
+                return out
+    except Exception:
+        pass
+    html = http_get("%s/page/%s" % (BASE, book_id))
     m = re.search(r"<title>(.*?)(?:完整版在线免费阅读|小说)", html)
     if m:
         out["title"] = clean(m.group(1)).strip("_- ")

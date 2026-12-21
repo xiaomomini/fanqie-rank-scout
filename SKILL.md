@@ -50,7 +50,7 @@ metadata:
 ## 坑
 
 - 榜单页 SSR 里的 `book_list` 恒为空，必须走 `/api/rank/category/list`；`category_id` 不能用 1/0，要按分类映射取（脚本已内置）。
-- 榜单页书名做了字体混淆，书名/作者从详情页反查（脚本已处理）。
+- 榜单页书名做了字体混淆，书名/作者从 **`/api/book/info?bookId=<id>`（公开 JSON）** 反查（脚本已处理；2026-12 起详情页 SSR 返 0 字节，旧路作 fallback）。
 - 平台每天 15:00 前更新数据；同一天多次抓取只保留当天第一份快照，否则「日增」会变成几小时的增量却被当成一天。
 
 数据页（含掉榜表与日增）：<https://xiaomomini.github.io/fanqie-rank-scout/>
