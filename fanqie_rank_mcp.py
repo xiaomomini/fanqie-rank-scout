@@ -302,10 +302,19 @@ def err(mid, code, message, data=None):
 
 
 def handle(req):
+    if not isinstance(req, dict):  # 如批量请求里混入 123/"x"/null，不能让整个 server 退出
+        err(None, -32600, "无效请求：JSON-RPC 请求必须是对象")
+        return
     method = req.get("method")
     mid = req.get("id")
-    params = req.get("params") or {}
+    params = req.get("params")
+    if params is None:  # 缺失或显式 null 都按无参数处理（常见客户端写法）
+        params = {}
     is_notification = "id" not in req
+    if not isinstance(params, dict):
+        if not is_notification:
+            err(mid, -32602, "无效参数：params 必须是对象")
+        return
 
     if method == "initialize":
         asked = params.get("protocolVersion")
