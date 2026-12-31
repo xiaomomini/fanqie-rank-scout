@@ -7,6 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import fanqie_rank_scout as scout  # noqa: E402
+import fanqie_rank_mcp as mcp  # noqa: E402
 
 ITEM = '''<div class="rank-book-item"><div class="book-item-index"><h1>01</h1><p>-</p></div>
 <div class="book-item-text">
@@ -54,6 +55,36 @@ class TestScout(unittest.TestCase):
     def test_pad_truncates(self):
         self.assertEqual(scout.disp_width(scout.pad("\u4e2d\u6587\u4e66\u540d", 4)), 4)
         self.assertTrue(scout.pad("a" * 10, 4).endswith("\u2026"))
+
+
+class TestMcpHandle(unittest.TestCase):
+    def _handle(self, req):
+        import contextlib
+        import io
+        import json
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            mcp.handle(req)  # 不应抛异常把 stdio server 带崩
+        return [json.loads(line) for line in buf.getvalue().splitlines()]
+
+    def test_non_object_request_gets_error_not_crash(self):
+        for bad in (123, "x", None, True):
+            out = self._handle(bad)
+            self.assertEqual(out[0]["error"]["code"], -32600)
+
+    def test_non_object_params_gets_error_not_crash(self):
+        out = self._handle({"method": "initialize", "id": 1, "params": "x"})
+        self.assertEqual(out[0]["error"]["code"], -32602)
+        for bad_params in (False, 0, "", []):
+            out = self._handle({"method": "ping", "id": 3, "params": bad_params})
+            self.assertEqual(out[0]["error"]["code"], -32602)
+        # params 为 null 按无参数处理；坏参数的通知不回包
+        self.assertEqual(self._handle({"method": "ping", "id": 4, "params": None})[0]["result"], {})
+        self.assertEqual(self._handle({"method": "notifications/initialized", "params": "x"}), [])
+        # 坏请求之后正常请求仍可处理
+        out = self._handle({"method": "ping", "id": 2})
+        self.assertEqual(out[0]["result"], {})
 
 
 if __name__ == "__main__":
